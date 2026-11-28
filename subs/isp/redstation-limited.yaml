@@ -1,5 +1,15 @@
 proxies:
   - type: vmess
+    name: 4Nika-c3ec06dd64
+    server: vpn.rezapanel.ir
+    port: 42970
+    uuid: 571d56be-1229-4280-b041-9c549dad03bd
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+  - type: vmess
     name: 4Jadi-3ecfc42dd2
     server: vpn.rezapanel.ir
     port: 42970
@@ -14,6 +24,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-c3ec06dd64
       - 4Jadi-3ecfc42dd2
   - name: Auto
     type: url-test
@@ -21,6 +32,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-c3ec06dd64
       - 4Jadi-3ecfc42dd2
 rules:
   - MATCH,Proxy

@@ -1,5 +1,23 @@
 proxies:
   - type: vless
+    name: ConfigV2RayNG
+    server: api.14887277.xyz
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: trx.tools
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /session
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: api.14887277.xyz
+  - type: vless
     name: 🇷🇺139881
     server: 95.129.236.252
     port: 443
@@ -15,15 +33,13 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
-    name: 4Kian-f7ebd3c412
+    name: 4Mohsen-7280882f04
     server: sw-api.telemetryapi.org
     port: 443
     uuid: 6bd1d88f-0a26-4d21-b325-15d85120b883
     udp: true
     tls: true
     client-fingerprint: firefox
-    alpn:
-      - http/1.1
     servername: sw-api.telemetryapi.org
     xudp: true
     network: ws
@@ -31,6 +47,7 @@ proxies:
       path: /api/v2/client/session/connect
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: sw-api.telemetryapi.org
   - type: vless
     name: 4Mohsen-b66a7367f9
     server: 95.129.236.252
@@ -46,39 +63,24 @@ proxies:
       path: /api/v2/camera/events/8f4c2d
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4FreeIran-032f48284f
-    server: pyskyzoc.edgecdn.pro
-    port: 443
-    uuid: f4b08bf1-d9bd-4755-aa88-ba922282c608
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: help.cs-on.ru
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /useraction/collect/33de51ecdc75/
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - ConfigV2RayNG
       - 🇷🇺139881
-      - 4Kian-f7ebd3c412
+      - 4Mohsen-7280882f04
       - 4Mohsen-b66a7367f9
-      - 4FreeIran-032f48284f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - ConfigV2RayNG
       - 🇷🇺139881
-      - 4Kian-f7ebd3c412
+      - 4Mohsen-7280882f04
       - 4Mohsen-b66a7367f9
-      - 4FreeIran-032f48284f
 rules:
   - MATCH,Proxy

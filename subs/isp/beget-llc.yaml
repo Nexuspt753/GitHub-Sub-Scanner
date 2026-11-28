@@ -1,5 +1,16 @@
 proxies:
   - type: trojan
+    name: 4Kian-3030d7f848
+    server: ru-1.krugvpn.me
+    port: 2095
+    password: cWM5aWtWR9
+    udp: true
+    tls: true
+    sni: ru-1.krugvpn.me
+    alpn:
+      - h2
+    client-fingerprint: safari
+  - type: trojan
     name: 4Jadi-90f544fbfc
     server: ru-1.krugvpn.me
     port: 8443
@@ -10,18 +21,31 @@ proxies:
     alpn:
       - h2
     client-fingerprint: chrome
+  - type: vless
+    name: vless
+    server: r2.pythonmakemigreat.wiki
+    port: 8443
+    uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Kian-3030d7f848
       - 4Jadi-90f544fbfc
+      - vless
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-3030d7f848
       - 4Jadi-90f544fbfc
+      - vless
 rules:
   - MATCH,Proxy

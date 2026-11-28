@@ -15,12 +15,42 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: wallweb8.pages.dev
+  - type: vless
+    name: 4Sarina-d2fee2c21a
+    server: 85.206.161.125
+    port: 443
+    uuid: e3021eea-5d80-411d-bb0e-c03cb42b1c3a
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: videos-cloudfront.jwpsrv.com
+    reality-opts:
+      public-key: dygcnAGZCpDid3y0GXMe3DvmKinw1Em8QZjdc425_zQ
+      short-id: b6d4eca2cfde65c4
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-729fac8cc7
+    server: 88.119.165.132
+    port: 443
+    uuid: e3021eea-5d80-411d-bb0e-c03cb42b1c3a
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: hub.docker.com
+    reality-opts:
+      public-key: yGn9sY1jwxRrlXT1XyJFcxQ9C_uy4sPJv7dGCYP5a3Y
+      short-id: 92dbee959909d7dc
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-54d2ebb8e7
+      - 4Sarina-d2fee2c21a
+      - 4FreeIran-729fac8cc7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -28,5 +58,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-54d2ebb8e7
+      - 4Sarina-d2fee2c21a
+      - 4FreeIran-729fac8cc7
 rules:
   - MATCH,Proxy

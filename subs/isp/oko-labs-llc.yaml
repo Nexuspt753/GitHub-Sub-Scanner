@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-8d36612558
+    server: 45.131.184.173
+    port: 8443
+    uuid: 5f2ed397-c31b-47c0-bc99-6301526de308
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: de8.devtalks.pro
+    reality-opts:
+      public-key: FdZlh9FC4ay9OGnKG6K_iNqhz1I3tWDfNZhxrDYuQl8
+      short-id: 7da3ba09a037e956
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-8d36612558
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-8d36612558
+rules:
+  - MATCH,Proxy

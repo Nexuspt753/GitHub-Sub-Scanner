@@ -1,0 +1,29 @@
+proxies:
+  - type: vless
+    name: 4Jadi-3b36d47d8c
+    server: 217.60.14.70
+    port: 6789
+    uuid: 4748fc40-2026-4d6a-a64d-5dba4f7f6ef8
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: orvexe.app
+    reality-opts:
+      public-key: 45XSrBkQt7S1y2XaD51M3dmF4MjBfIrg5vF-56EeeEw
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-3b36d47d8c
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-3b36d47d8c
+rules:
+  - MATCH,Proxy

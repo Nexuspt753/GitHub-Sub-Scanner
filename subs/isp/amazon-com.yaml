@@ -1,65 +1,10 @@
 proxies:
-  - type: hysteria2
-    name: 4Nika-244347df88
-    server: vpn-de-002.fastervpn.world
-    port: 443
-    password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-    skip-cert-verify: true
   - type: ss
     name: 4Mohsen-618bbae1bd
     server: 16.171.44.134
     port: 443
     cipher: 2022-blake3-aes-256-gcm
     password: k8IgRTFAIZdpbdRBVtNQpsYvc9ey30MXxTXzjhRs0Uw=:HaUACYvs7z4EUqvZCtOryKvG02thRCZezfzusIfPlMQ=
-    udp: true
-  - type: ss
-    name: 4Mohsen-605f79a70c
-    server: e.node001.download
-    port: 26899
-    cipher: chacha20-ietf-poly1305
-    password: aqfNMqGyxRTHwXOy
-    udp: true
-  - type: ss
-    name: 4Mohsen-131df2dbb3
-    server: e.node001.download
-    port: 28172
-    cipher: chacha20-ietf-poly1305
-    password: aqfNMqGyxRTHwXOy
-    udp: true
-  - type: ss
-    name: 4Kian-e71c11acae
-    server: e.node001.download
-    port: 33878
-    cipher: chacha20-ietf-poly1305
-    password: aqfNMqGyxRTHwXOy
-    udp: true
-  - type: ss
-    name: 4Mohsen-86e1ae1b55
-    server: e.node001.download
-    port: 35334
-    cipher: chacha20-ietf-poly1305
-    password: aqfNMqGyxRTHwXOy
-    udp: true
-  - type: ss
-    name: 4Mohsen-d2bdce03bf
-    server: e.node001.download
-    port: 42824
-    cipher: chacha20-ietf-poly1305
-    password: aqfNMqGyxRTHwXOy
-    udp: true
-  - type: ss
-    name: 4Kian-34b79e16c9
-    server: e.node001.download
-    port: 49514
-    cipher: chacha20-ietf-poly1305
-    password: aqfNMqGyxRTHwXOy
-    udp: true
-  - type: ss
-    name: 4Jadi-f9b2eb5b98
-    server: e.node001.download
-    port: 49899
-    cipher: chacha20-ietf-poly1305
-    password: aqfNMqGyxRTHwXOy
     udp: true
   - type: vless
     name: 4Nika-d8dc465344
@@ -76,10 +21,26 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vmess
-    name: 4Jadi-b980ac25ca
-    server: 16.28.28.15
+    name: 4Nika-635f916d98
+    server: za-a-zzy.glnyhlgc.com
     port: 443
-    uuid: 8ce18eab-fcc0-4757-b552-dbda5047ea11
+    uuid: 5583af50-f464-4df6-e2ef-34592311e5c6
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /about/7678
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Kian-75981334a1
+    server: za-a-zzy.glnyhlgc.com
+    port: 443
+    uuid: 5583af50-f464-4df6-e2ef-34592311e5c6
     alterId: 0
     cipher: auto
     udp: true
@@ -89,41 +50,28 @@ proxies:
     servername: za-a-zzy.glnyhlgc.com
     network: ws
     ws-opts:
-      path: /7788/about
+      path: /about/7678
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: za-a-zzy.glnyhlgc.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-244347df88
       - 4Mohsen-618bbae1bd
-      - 4Mohsen-605f79a70c
-      - 4Mohsen-131df2dbb3
-      - 4Kian-e71c11acae
-      - 4Mohsen-86e1ae1b55
-      - 4Mohsen-d2bdce03bf
-      - 4Kian-34b79e16c9
-      - 4Jadi-f9b2eb5b98
       - 4Nika-d8dc465344
-      - 4Jadi-b980ac25ca
+      - 4Nika-635f916d98
+      - 4Kian-75981334a1
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-244347df88
       - 4Mohsen-618bbae1bd
-      - 4Mohsen-605f79a70c
-      - 4Mohsen-131df2dbb3
-      - 4Kian-e71c11acae
-      - 4Mohsen-86e1ae1b55
-      - 4Mohsen-d2bdce03bf
-      - 4Kian-34b79e16c9
-      - 4Jadi-f9b2eb5b98
       - 4Nika-d8dc465344
-      - 4Jadi-b980ac25ca
+      - 4Nika-635f916d98
+      - 4Kian-75981334a1
 rules:
   - MATCH,Proxy
