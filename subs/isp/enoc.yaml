@@ -1,5 +1,18 @@
 proxies:
   - type: vless
+    name: 4Kian-f6cf493ca5
+    server: 185.225.195.30
+    port: 8880
+    uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: vms.lifetime18.workers.dev
+  - type: vless
     name: 4Mohsen-3915030562
     server: 185.225.195.7
     port: 8443
@@ -20,6 +33,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Kian-f6cf493ca5
       - 4Mohsen-3915030562
   - name: Auto
     type: url-test
@@ -27,6 +41,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-f6cf493ca5
       - 4Mohsen-3915030562
 rules:
   - MATCH,Proxy

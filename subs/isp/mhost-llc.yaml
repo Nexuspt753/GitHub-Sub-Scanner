@@ -1,26 +1,33 @@
 proxies:
-  - type: vless
-    name: 4Mohsen-6d87bbf9fa
-    server: 194.35.226.113
-    port: 443
-    uuid: e2b2b2bb-1f26-45ab-9a7d-ca6bbcdcd4d2
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: 1mh6g3oj98.stream-book.com
-    xudp: true
+  - type: hysteria2
+    name: 4FreeIran-056500a40f
+    server: 109.107.168.199
+    port: 10543
+    password: 8d70435f-55c2-4ca6-90ad-f107073575a8
+    sni: res.d3x7.biz
+  - type: hysteria2
+    name: 4FreeIran-b33b0aca00
+    server: tw.d3x7.biz
+    port: 10543
+    password: 8d70435f-55c2-4ca6-90ad-f107073575a8
+    sni: res.d3x7.biz
+    skip-cert-verify: false
+    alpn:
+      - h3
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-6d87bbf9fa
+      - 4FreeIran-056500a40f
+      - 4FreeIran-b33b0aca00
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-6d87bbf9fa
+      - 4FreeIran-056500a40f
+      - 4FreeIran-b33b0aca00
 rules:
   - MATCH,Proxy

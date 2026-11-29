@@ -17,63 +17,56 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: subgift3.gcorecdn.com
   - type: vless
-    name: Luxembourg · vless
-    server: 92.223.84.84
+    name: Luxembourg · Join:-01
+    server: subgift2.gcorecdn.com
     port: 443
-    uuid: 41bcd5ea-f90c-4227-ab6f-23de50b0a226
+    uuid: 0c96aeeb-b691-48c9-91e2-8b5de4b29e01
     udp: true
     tls: true
     client-fingerprint: chrome
-    alpn:
-      - h2
-    xudp: true
-  - type: vless
-    name: Luxembourg · 4Nika-6a670a6785
-    server: 92.223.84.84
-    port: 443
-    uuid: 41bcd5ea-f90c-4227-ab6f-23de50b0a226
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - h2
-    xudp: true
-  - type: vless
-    name: Luxembourg · 4Jadi-f577abb9a6
-    server: subgift.gcorecdn.com
-    port: 443
-    uuid: 63242a2a-7bdb-4775-bc3f-65c2f260f224
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: subgift.gcorecdn.com
+    servername: subgift2.gcorecdn.com
+    flow: xtls-rprx-vision
     xudp: true
     network: ws
     ws-opts:
       path: /t.me-SubGift
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: subgift.gcorecdn.com
+        Host: subgift2.gcorecdn.com
   - type: vless
-    name: Luxembourg · 4FreeIran-71cc414a83
-    server: subgift.gcorecdn.com
+    name: Luxembourg · 4Mohsen-b7735d911d
+    server: subgift3.gcorecdn.com
     port: 443
-    uuid: 740b2630-b42d-425c-bacd-37e7e30d78f1
+    uuid: 047020df-f518-4b9b-a2d6-8e86f56f8c6e
     udp: true
     tls: true
     client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: subgift.gcorecdn.com
+    servername: subgift3.gcorecdn.com
+    flow: xtls-rprx-vision
     xudp: true
     network: ws
     ws-opts:
       path: /t.me-SubGift
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: subgift.gcorecdn.com
+        Host: subgift3.gcorecdn.com
+  - type: vless
+    name: Luxembourg · Join:-02
+    server: subgift3.gcorecdn.com
+    port: 443
+    uuid: fda5ee91-5596-4f3b-b1ad-1e8d671f4a5f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: subgift3.gcorecdn.com
+    flow: xtls-rprx-vision
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /t.me-SubGift
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: subgift3.gcorecdn.com
   - type: vless
     name: Luxembourg · 4Sarina-e011029e56
     server: subgift3.gcorecdn.com
@@ -91,17 +84,51 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: subgift3.gcorecdn.com
+  - type: vless
+    name: Luxembourg · 4Mohsen-f7ca5d45cb
+    server: subgift3.gcorecdn.com
+    port: 443
+    uuid: fda5ee91-5596-4f3b-b1ad-1e8d671f4a5f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: subgift3.gcorecdn.com
+    flow: xtls-rprx-vision
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /t.me-SubGift
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: Schieren · 4Kian-a611986852
+    server: 23.109.136.74
+    port: 443
+    uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+    alterId: 64
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /path/191019072927
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: www.82710897.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - "Luxembourg · Join:"
-      - Luxembourg · vless
-      - Luxembourg · 4Nika-6a670a6785
-      - Luxembourg · 4Jadi-f577abb9a6
-      - Luxembourg · 4FreeIran-71cc414a83
+      - Luxembourg · Join:-01
+      - Luxembourg · 4Mohsen-b7735d911d
+      - Luxembourg · Join:-02
       - Luxembourg · 4Sarina-e011029e56
+      - Luxembourg · 4Mohsen-f7ca5d45cb
+      - Schieren · 4Kian-a611986852
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -109,10 +136,11 @@ proxy-groups:
     tolerance: 100
     proxies:
       - "Luxembourg · Join:"
-      - Luxembourg · vless
-      - Luxembourg · 4Nika-6a670a6785
-      - Luxembourg · 4Jadi-f577abb9a6
-      - Luxembourg · 4FreeIran-71cc414a83
+      - Luxembourg · Join:-01
+      - Luxembourg · 4Mohsen-b7735d911d
+      - Luxembourg · Join:-02
       - Luxembourg · 4Sarina-e011029e56
+      - Luxembourg · 4Mohsen-f7ca5d45cb
+      - Schieren · 4Kian-a611986852
 rules:
   - MATCH,Proxy

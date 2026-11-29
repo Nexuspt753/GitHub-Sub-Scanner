@@ -13,12 +13,57 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Mohsen-da94043101
+    server: 216.236.51.44
+    port: 1891
+    uuid: e9923122-5d88-43f1-8548-5771d7750ef5
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-71i.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-71i.pages.dev
+  - type: vless
+    name: 4Jadi-b041a88ff6
+    server: 216.236.51.44
+    port: 1891
+    uuid: e9923122-5d88-43f1-8548-5771d7750ef5
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-71i.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /flow=
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-71i.pages.dev
+  - type: vmess
+    name: 4Mohsen-ad120bf12e
+    server: 64.118.129.151
+    port: 22222
+    uuid: a5206a55-d5bd-41b9-92a5-bd27a90355ff
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-1870a0569b
+      - 4Mohsen-da94043101
+      - 4Jadi-b041a88ff6
+      - 4Mohsen-ad120bf12e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +71,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-1870a0569b
+      - 4Mohsen-da94043101
+      - 4Jadi-b041a88ff6
+      - 4Mohsen-ad120bf12e
 rules:
   - MATCH,Proxy

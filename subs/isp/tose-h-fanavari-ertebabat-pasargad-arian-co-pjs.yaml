@@ -1,5 +1,18 @@
 proxies:
   - type: vless
+    name: 4FreeIran-ad24f45a27
+    server: de-pro.hyperlinkbt.com
+    port: 11199
+    uuid: a69b35e6-7eb2-ba17-0a16-bf4e65fc440f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: de-pro.hyperlinkbt.com
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-703dfa10d3
     server: nl1.hyperlinklt.com
     port: 11219
@@ -18,6 +31,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4FreeIran-ad24f45a27
       - 4Kian-703dfa10d3
   - name: Auto
     type: url-test
@@ -25,6 +39,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-ad24f45a27
       - 4Kian-703dfa10d3
 rules:
   - MATCH,Proxy

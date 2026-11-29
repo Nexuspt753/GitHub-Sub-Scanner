@@ -13,12 +13,27 @@ proxies:
       short-id: 2fa9b0474b689aff
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4FreeIran-3e3dec9a84
+    server: 204.115.18.143
+    port: 443
+    uuid: e55bffe8-4ffb-43e5-8e65-807c6010dc70
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: hk01.static-s3.org
+    reality-opts:
+      public-key: l2LZUHHMVVbZwaIhBlMr-Vdpfo7I6_oFyOQdgZywOjI
+      short-id: 2fa9b0474b689aff
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-7caf3f0979
+      - 4FreeIran-3e3dec9a84
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-7caf3f0979
+      - 4FreeIran-3e3dec9a84
 rules:
   - MATCH,Proxy

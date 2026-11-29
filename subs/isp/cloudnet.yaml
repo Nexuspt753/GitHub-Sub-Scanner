@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-a3018e1e42
+    server: 171.22.236.162
+    port: 54812
+    uuid: ec152e1a-ea91-4b7a-a095-624d9d9f8de8
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: samsung.com
+    reality-opts:
+      public-key: Wo4wsZ0Jxjspf4Yz-JuXLjZCmtXrhQEDBilYX-vcjWE
+      short-id: ea08adfb319cae
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-a3018e1e42
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-a3018e1e42
+rules:
+  - MATCH,Proxy

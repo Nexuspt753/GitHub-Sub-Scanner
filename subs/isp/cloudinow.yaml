@@ -1,24 +1,4 @@
 proxies:
-  - type: vless
-    name: 4Jadi-db7511af85
-    server: 94.184.39.162
-    port: 15470
-    uuid: d1ec39e3-ad7b-4b65-9f65-813696f9a04e
-    udp: true
-    xudp: true
-  - type: vless
-    name: 4Jadi-d15e03b737
-    server: 94.184.23.232
-    port: 443
-    uuid: f8455c20-1266-418b-a2d1-022edcc7ee97
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: snapp.ir
-    reality-opts:
-      public-key: 1tPXR87qPNej5An8sgm11RQ-58c3FfSKkE7mi5UVv2A
-      short-id: 560222241c
-    xudp: true
   - type: vmess
     name: 4Nika-9a18384fe4
     server: vmess.aryan-neni.neninet.ir
@@ -29,34 +9,18 @@ proxies:
     udp: true
     xudp: true
     skip-cert-verify: false
-  - type: vmess
-    name: 4Jadi-7f13818558
-    server: vmess.aryan-neni.neninet.ir
-    port: 35433
-    uuid: 922f7d76-1de9-4530-888f-2470914bae7e
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-db7511af85
-      - 4Jadi-d15e03b737
       - 4Nika-9a18384fe4
-      - 4Jadi-7f13818558
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-db7511af85
-      - 4Jadi-d15e03b737
       - 4Nika-9a18384fe4
-      - 4Jadi-7f13818558
 rules:
   - MATCH,Proxy

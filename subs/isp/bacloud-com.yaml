@@ -1,62 +1,32 @@
 proxies:
   - type: vless
-    name: 4Sarina-d2fee2c21a
-    server: 85.206.161.125
+    name: 4Sarina-54d2ebb8e7
+    server: 85.206.161.209
     port: 443
-    uuid: e3021eea-5d80-411d-bb0e-c03cb42b1c3a
+    uuid: 20e565e1-3858-40bf-94e8-4ec9624fc985
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: videos-cloudfront.jwpsrv.com
-    reality-opts:
-      public-key: dygcnAGZCpDid3y0GXMe3DvmKinw1Em8QZjdc425_zQ
-      short-id: b6d4eca2cfde65c4
-    flow: xtls-rprx-vision
+    client-fingerprint: chrome
+    servername: wallweb8.pages.dev
     xudp: true
-  - type: vless
-    name: 4Jadi-94b87f2d49
-    server: 85.206.174.120
-    port: 443
-    uuid: e3021eea-5d80-411d-bb0e-c03cb42b1c3a
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: plugins.jetbrains.com
-    reality-opts:
-      public-key: 5eIot6DhLhpHWC8OtpvhSkNBQ6hGS3Bp8Oz5Nyugf20
-      short-id: b40757e96948515c
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4FreeIran-729fac8cc7
-    server: 88.119.165.132
-    port: 443
-    uuid: e3021eea-5d80-411d-bb0e-c03cb42b1c3a
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: hub.docker.com
-    reality-opts:
-      public-key: yGn9sY1jwxRrlXT1XyJFcxQ9C_uy4sPJv7dGCYP5a3Y
-      short-id: 92dbee959909d7dc
-    flow: xtls-rprx-vision
-    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: wallweb8.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-d2fee2c21a
-      - 4Jadi-94b87f2d49
-      - 4FreeIran-729fac8cc7
+      - 4Sarina-54d2ebb8e7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-d2fee2c21a
-      - 4Jadi-94b87f2d49
-      - 4FreeIran-729fac8cc7
+      - 4Sarina-54d2ebb8e7
 rules:
   - MATCH,Proxy

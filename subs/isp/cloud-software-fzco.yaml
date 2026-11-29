@@ -1,4 +1,11 @@
 proxies:
+  - type: ss
+    name: 4Jadi-ba6236613a
+    server: 13.140.89.205
+    port: 1080
+    cipher: chacha20-ietf-poly1305
+    password: MYOZE7eRJPhzd1vg-FfLjxLs3-XuQhzW
+    udp: true
   - type: trojan
     name: 4Jadi-2d88e9c3c0
     server: 45.38.60.139
@@ -14,6 +21,20 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
+    name: ehsawn8
+    server: 13.140.92.21
+    port: 80
+    uuid: 35eb914a-f7c2-4ffa-8503-1bf30df0f1a5
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: rtYs5r9380Y2zvtXBFfaBbnypJQ7_1x_uYu0cLpOXk4
+      short-id: d8fee47b2d3d94
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Mohsen-efef1a1d2f
     server: 13.140.92.21
     port: 80
@@ -27,20 +48,57 @@ proxies:
       short-id: d8fee47b2d3d94
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Kian-ab4c9bc423
+    server: fr.fxhunter.ir
+    port: 4433
+    uuid: a82b1829-003d-452f-8606-e17ab28c3330
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /Fredxhunter
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: fr.fxhuntet.ir
+  - type: vless
+    name: 4Sarina-e47f38fee2
+    server: 46.8.101.232
+    port: 8443
+    uuid: f09b4bbe-a817-48aa-b698-1c537f7c4cb0
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: next-8zs.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /f09b4bbe-a817-48aa-b698-1c537f7c4cb0
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: next-8zs.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Jadi-ba6236613a
       - 4Jadi-2d88e9c3c0
+      - ehsawn8
       - 4Mohsen-efef1a1d2f
+      - 4Kian-ab4c9bc423
+      - 4Sarina-e47f38fee2
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-ba6236613a
       - 4Jadi-2d88e9c3c0
+      - ehsawn8
       - 4Mohsen-efef1a1d2f
+      - 4Kian-ab4c9bc423
+      - 4Sarina-e47f38fee2
 rules:
   - MATCH,Proxy
