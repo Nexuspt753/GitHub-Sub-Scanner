@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: v2ray_phoenix
+    server: dl.zanjanphone.ir
+    port: 42130
+    uuid: a52b7abc-126c-4eb0-8978-2e1e93362ba0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: login.zanjanphone.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: login.zanjanphone.ir
+  - type: vless
     name: ICV2RAY
     server: dl.zanjanphone.ir
     port: 42130
@@ -17,38 +33,6 @@ proxies:
         Host: login.zanjanphone.ir
   - type: vless
     name: MigMigVPNSHOP
-    server: dl.zanjanphone.ir
-    port: 42130
-    uuid: a52b7abc-126c-4eb0-8978-2e1e93362ba0
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: login.zanjanphone.ir
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: login.zanjanphone.ir
-  - type: vless
-    name: 🇩🇪233110
-    server: dl.zanjanphone.ir
-    port: 42130
-    uuid: a52b7abc-126c-4eb0-8978-2e1e93362ba0
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: login.zanjanphone.ir
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: login.zanjanphone.ir
-  - type: vless
-    name: 🇩🇪233159
     server: dl.zanjanphone.ir
     port: 42130
     uuid: a52b7abc-126c-4eb0-8978-2e1e93362ba0
@@ -95,28 +79,44 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: login.zanjanphone.ir
+  - type: vless
+    name: 4Jadi-9024acb9ab
+    server: dl.zanjanphone.ir
+    port: 42130
+    uuid: a52b7abc-126c-4eb0-8978-2e1e93362ba0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: login.zanjanphone.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: login.zanjanphone.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - v2ray_phoenix
       - ICV2RAY
       - MigMigVPNSHOP
-      - 🇩🇪233110
-      - 🇩🇪233159
       - 4Nika-d0380bddcb
       - 4Mohsen-964ae06190
+      - 4Jadi-9024acb9ab
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - v2ray_phoenix
       - ICV2RAY
       - MigMigVPNSHOP
-      - 🇩🇪233110
-      - 🇩🇪233159
       - 4Nika-d0380bddcb
       - 4Mohsen-964ae06190
+      - 4Jadi-9024acb9ab
 rules:
   - MATCH,Proxy

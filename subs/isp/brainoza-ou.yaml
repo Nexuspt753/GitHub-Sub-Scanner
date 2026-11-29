@@ -1,4 +1,20 @@
 proxies:
+  - type: vless
+    name: 4Nika-f71d59ade6
+    server: 45.12.28.95
+    port: 443
+    uuid: 50414e45-4c5f-5a45-5553-73bbc10a8397
+    udp: true
+    tls: true
+    client-fingerprint: unsafe
+    servername: qlzckveeuzhs.2uzgknemu8hs.workers.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /stream/PANEL_ZEUS/73bbc10a8397
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: qlzckveeuzhs.2uzgknemu8hs.workers.dev
   - type: vmess
     name: 4Sarina-41da2db273
     server: 185.36.143.71
@@ -39,6 +55,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-f71d59ade6
       - 4Sarina-41da2db273
       - 4Mohsen-c2593cd9c0
   - name: Auto
@@ -47,6 +64,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-f71d59ade6
       - 4Sarina-41da2db273
       - 4Mohsen-c2593cd9c0
 rules:

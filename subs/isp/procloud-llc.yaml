@@ -8,12 +8,22 @@ proxies:
     tls: true
     client-fingerprint: chrome
     xudp: true
+  - type: vless
+    name: 4Sarina-4f2bc510a7
+    server: r8.pythonmakemigreat.wiki
+    port: 8443
+    uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - vless
+      - 4Sarina-4f2bc510a7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -21,5 +31,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - vless
+      - 4Sarina-4f2bc510a7
 rules:
   - MATCH,Proxy

@@ -33,15 +33,11 @@ proxies:
       - h2
     xudp: true
   - type: vless
-    name: vless-03
+    name: "&security=tls&alpn=h2&encryption=none&extra={"
     server: api.ferrin.uk
     port: 443
     uuid: 7d1a74fd-8a38-4a29-863f-5da53a9e557e
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - h2
     xudp: true
   - type: vless
     name: Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&security=tls&alpn=h2&encryption=none&extra={
@@ -57,6 +53,18 @@ proxies:
     uuid: 7d1a74fd-8a38-4a29-863f-5da53a9e557e
     udp: true
     xudp: true
+  - type: vless
+    name: 4Nika-47bc22b9a4
+    server: api.ferrin.uk
+    port: 443
+    uuid: 7d1a74fd-8a38-4a29-863f-5da53a9e557e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: 7d1a74fd.ferrin.uk
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
@@ -65,9 +73,10 @@ proxy-groups:
       - vless
       - vless-01
       - vless-02
-      - vless-03
+      - "&security=tls&alpn=h2&encryption=none&extra={"
       - Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&security=tls&alpn=h2&encryption=none&extra={
       - 4FreeIran-62f09df6d8
+      - 4Nika-47bc22b9a4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -77,8 +86,9 @@ proxy-groups:
       - vless
       - vless-01
       - vless-02
-      - vless-03
+      - "&security=tls&alpn=h2&encryption=none&extra={"
       - Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&security=tls&alpn=h2&encryption=none&extra={
       - 4FreeIran-62f09df6d8
+      - 4Nika-47bc22b9a4
 rules:
   - MATCH,Proxy

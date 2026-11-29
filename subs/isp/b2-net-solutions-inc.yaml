@@ -13,12 +13,27 @@ proxies:
       short-id: a8
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Kian-cb7311020f
+    server: api.videobereg.cc
+    port: 443
+    uuid: 99604a18-30df-473f-9aad-58ac518f904b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: api.videobereg.cc
+    reality-opts:
+      public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+      short-id: a8
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Nika-13d317ede2
+      - 4Kian-cb7311020f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-13d317ede2
+      - 4Kian-cb7311020f
 rules:
   - MATCH,Proxy

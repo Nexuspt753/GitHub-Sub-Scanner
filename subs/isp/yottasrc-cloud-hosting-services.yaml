@@ -12,12 +12,26 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: turkey.nyanners.ir
+  - type: vless
+    name: turkey
+    server: turkey.nyanners.ir
+    port: 2032
+    uuid: 555bd59a-07db-4f19-868a-6f514d06947f
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /audio
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: turkey.nyanners.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - v2ray313
+      - turkey
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -25,5 +39,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - v2ray313
+      - turkey
 rules:
   - MATCH,Proxy
