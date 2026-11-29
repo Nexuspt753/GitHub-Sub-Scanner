@@ -1,0 +1,23 @@
+proxies:
+  - type: ss
+    name: 🇫🇮05
+    server: 204.174.100.19
+    port: 1032
+    cipher: chacha20-ietf-poly1305
+    password: 1z5d6C3-0ZJ5pkhfYunAJg
+    udp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 🇫🇮05
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 🇫🇮05
+rules:
+  - MATCH,Proxy

@@ -1,5 +1,15 @@
 proxies:
   - type: vless
+    name: 4Sarina-540cf6b67e
+    server: 93.190.9.129
+    port: 3090
+    uuid: 15985eae-da73-4d8b-9d14-de1c549d28fe
+    udp: true
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4Jadi-3aa67567d2
     server: 213.182.201.163
     port: 3090
@@ -10,10 +20,10 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: 4FreeIran-bb49f46cf3
-    server: 213.182.201.39
+    name: 4Kian-8328668243
+    server: 213.182.201.57
     port: 3090
-    uuid: 7e5c1bdf-d4ac-454b-a3b6-14c48c82fbb9
+    uuid: 83182e55-2298-405d-b4f8-797e47b50174
     udp: true
     xudp: true
     network: grpc
@@ -24,15 +34,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Sarina-540cf6b67e
       - 4Jadi-3aa67567d2
-      - 4FreeIran-bb49f46cf3
+      - 4Kian-8328668243
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Sarina-540cf6b67e
       - 4Jadi-3aa67567d2
-      - 4FreeIran-bb49f46cf3
+      - 4Kian-8328668243
 rules:
   - MATCH,Proxy

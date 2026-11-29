@@ -1,32 +1,75 @@
 proxies:
   - type: vless
-    name: 4Nika-e4f89f897d
-    server: nl.extremumnews.com
-    port: 6443
-    uuid: 391a32c6-084c-4d61-8e8d-472678021dac
+    name: 4Jadi-09270c816f
+    server: 85.234.79.18
+    port: 443
+    uuid: 12755d63-ea77-4c60-ad26-0d83ae7a2fed
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: download.virtualbox.org
+    servername: wargaming.net
     reality-opts:
-      public-key: yB9Q2h_OxKiAgUC39VmgLcqvEWOMW0Qf6h7-ymAD4Q4
-      short-id: 55e3bb77815eec08
+      public-key: b6XNvGkwP3WJW5ghzP144NFhilg4YGHEZBc9kXCg1kg
+      short-id: b41a7f2ce963d81a
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+  - type: vless
+    name: 4Jadi-14a064a747
+    server: 85.234.79.18
+    port: 443
+    uuid: 12755d63-ea77-4c60-ad26-0d83ae7a2fed
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: wargaming.net
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-68f13f5008
+    server: nl-pool-rw-04.hpdata.click
+    port: 443
+    uuid: 12755d63-ea77-4c60-ad26-0d83ae7a2fed
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: wargaming.net
+    reality-opts:
+      public-key: 8O5GUxAy3ZldRJKKW6WirDwVYZNGY7ZS4b1sMeE8OSw
+      short-id: 7df9182c9163d8f3
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-72ecb93fd9
+    server: pl2r-a.hpdata.click
+    port: 443
+    uuid: 12755d63-ea77-4c60-ad26-0d83ae7a2fed
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: wargaming.net
+    reality-opts:
+      public-key: b6XNvGkwP3WJW5ghzP144NFhilg4YGHEZBc9kXCg1kg
+      short-id: b41a7f2ce963d81a
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-e4f89f897d
+      - 4Jadi-09270c816f
+      - 4Jadi-14a064a747
+      - 4Sarina-68f13f5008
+      - 4Nika-72ecb93fd9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-e4f89f897d
+      - 4Jadi-09270c816f
+      - 4Jadi-14a064a747
+      - 4Sarina-68f13f5008
+      - 4Nika-72ecb93fd9
 rules:
   - MATCH,Proxy

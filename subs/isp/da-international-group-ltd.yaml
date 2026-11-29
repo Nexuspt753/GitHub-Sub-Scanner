@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: VPsave
+    server: nbg.edgeptr.org
+    port: 443
+    uuid: 06c4dd9c-89d1-4129-a15c-6ee9f0abdb19
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.lovelive-anime.jp
+    reality-opts:
+      public-key: EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0
+      short-id: f0eb800bd980b00b
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 🇧🇬
     server: sof.edgeptr.org
     port: 443
@@ -27,24 +41,20 @@ proxies:
       short-id: f0eb800bd980b00b
     flow: xtls-rprx-vision
     xudp: true
-  - type: vmess
-    name: 4Jadi-7474737351
-    server: 13.140.28.46
+  - type: vless
+    name: 4Nika-2d30699d59
+    server: sof.edgeptr.org
     port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
+    uuid: 18d817c9-0dfc-4fa9-8214-2df503f0b6eb
     udp: true
-    xudp: true
-    skip-cert-verify: false
     tls: true
-    servername: renderer-stream-2-62.mirra.now
-    network: ws
-    ws-opts:
-      path: /api/v1/gpu-stream/socket
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
+    client-fingerprint: chrome
+    servername: www.lovelive-anime.jp
+    reality-opts:
+      public-key: EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0
+      short-id: f0eb800bd980b00b
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vmess
     name: 4Jadi-ee787fb555
     server: 13.140.28.46
@@ -85,9 +95,10 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - VPsave
       - 🇧🇬
       - 4Jadi-1c272717c6
-      - 4Jadi-7474737351
+      - 4Nika-2d30699d59
       - 4Jadi-ee787fb555
       - 4Sarina-6422151282
   - name: Auto
@@ -96,9 +107,10 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - VPsave
       - 🇧🇬
       - 4Jadi-1c272717c6
-      - 4Jadi-7474737351
+      - 4Nika-2d30699d59
       - 4Jadi-ee787fb555
       - 4Sarina-6422151282
 rules:

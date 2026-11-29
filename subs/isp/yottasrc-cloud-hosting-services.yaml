@@ -1,6 +1,46 @@
 proxies:
   - type: vless
+    name: VPsave
+    server: us2.motrinshop.mobileahmadreza.ir
+    port: 8080
+    uuid: 3e8ff735-35cc-4da7-a777-26e667b49b71
+    udp: true
+    xudp: true
+  - type: vless
     name: v2ray313
+    server: turkey.nyanners.ir
+    port: 2032
+    uuid: 555bd59a-07db-4f19-868a-6f514d06947f
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /audio
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: turkey.nyanners.ir
+  - type: vless
+    name: turkey
+    server: turkey.nyanners.ir
+    port: 2032
+    uuid: 555bd59a-07db-4f19-868a-6f514d06947f
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /audio
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: turkey.nyanners.ir
+  - type: vless
+    name: 4Mohsen-20c3befb29
+    server: us2.motrinshop.mobileahmadreza.ir
+    port: 8080
+    uuid: 3e8ff735-35cc-4da7-a777-26e667b49b71
+    udp: true
+    xudp: true
+  - type: vless
+    name: 4Jadi-742052fda9
     server: turkey.nyanners.ir
     port: 2032
     uuid: 555bd59a-07db-4f19-868a-6f514d06947f
@@ -17,13 +57,21 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - VPsave
       - v2ray313
+      - turkey
+      - 4Mohsen-20c3befb29
+      - 4Jadi-742052fda9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - VPsave
       - v2ray313
+      - turkey
+      - 4Mohsen-20c3befb29
+      - 4Jadi-742052fda9
 rules:
   - MATCH,Proxy

@@ -6,12 +6,27 @@ proxies:
     password: f25f19f29ce3fb53a35bf1b35b452a43
     sni: www.bing.com
     skip-cert-verify: true
+  - type: vless
+    name: Tel Aviv · 4Mohsen-6af1295b04
+    server: 77.91.69.169
+    port: 19226
+    uuid: f0b144bd-4c44-440d-b630-d79ec82cad3a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: yahoo.com
+    reality-opts:
+      public-key: PQjgf7GxBd2tDXf0zl9Z5rTZo7LdsWj0hGZLH-lJ-Uk
+      short-id: 7c
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - Jerusalem · 4Kian-c642a7b005
+      - Tel Aviv · 4Mohsen-6af1295b04
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -19,5 +34,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - Jerusalem · 4Kian-c642a7b005
+      - Tel Aviv · 4Mohsen-6af1295b04
 rules:
   - MATCH,Proxy

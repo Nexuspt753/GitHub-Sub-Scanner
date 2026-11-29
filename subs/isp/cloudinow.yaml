@@ -1,9 +1,19 @@
 proxies:
   - type: vmess
-    name: 4Nika-9a18384fe4
+    name: 4Jadi-ca10b0e9c2
     server: vmess.aryan-neni.neninet.ir
     port: 19918
     uuid: 445706d5-25c6-4a45-97df-8b25df1d25ea
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+  - type: vmess
+    name: 4Jadi-7f13818558
+    server: vmess.aryan-neni.neninet.ir
+    port: 35433
+    uuid: 922f7d76-1de9-4530-888f-2470914bae7e
     alterId: 0
     cipher: auto
     udp: true
@@ -14,13 +24,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Nika-9a18384fe4
+      - 4Jadi-ca10b0e9c2
+      - 4Jadi-7f13818558
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-9a18384fe4
+      - 4Jadi-ca10b0e9c2
+      - 4Jadi-7f13818558
 rules:
   - MATCH,Proxy

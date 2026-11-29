@@ -1,5 +1,16 @@
 proxies:
   - type: trojan
+    name: 4Kian-3030d7f848
+    server: ru-1.krugvpn.me
+    port: 2095
+    password: cWM5aWtWR9
+    udp: true
+    tls: true
+    sni: ru-1.krugvpn.me
+    alpn:
+      - h2
+    client-fingerprint: safari
+  - type: trojan
     name: 4Jadi-90f544fbfc
     server: ru-1.krugvpn.me
     port: 8443
@@ -10,6 +21,32 @@ proxies:
     alpn:
       - h2
     client-fingerprint: chrome
+  - type: vless
+    name: 🇷🇺RU-🚀@VPNine1
+    server: 194.156.117.6
+    port: 443
+    uuid: 5c22376c-beb2-441d-a5b6-cc91e996af49
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: v.bebebebe.globalinetforallalwaysandneverbanyoubelieveme.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Mohsen-4a9e6ef522
+    server: 194.156.117.6
+    port: 443
+    uuid: 5c22376c-beb2-441d-a5b6-cc91e996af49
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: v.bebebebe.globalinetforallalwaysandneverbanyoubelieveme.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
   - type: vless
     name: 4FreeIran-4f374f604f
     server: 194.156.117.6
@@ -23,20 +60,42 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4FreeIran-837901e666
+    server: 159.194.229.179
+    port: 443
+    uuid: de541dcc-653b-42a9-9609-ce3646cb81d1
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: static.rutube.ru
+    reality-opts:
+      public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
+      short-id: "00000000"
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Kian-3030d7f848
       - 4Jadi-90f544fbfc
+      - 🇷🇺RU-🚀@VPNine1
+      - 4Mohsen-4a9e6ef522
       - 4FreeIran-4f374f604f
+      - 4FreeIran-837901e666
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-3030d7f848
       - 4Jadi-90f544fbfc
+      - 🇷🇺RU-🚀@VPNine1
+      - 4Mohsen-4a9e6ef522
       - 4FreeIran-4f374f604f
+      - 4FreeIran-837901e666
 rules:
   - MATCH,Proxy
