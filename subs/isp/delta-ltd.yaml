@@ -1,6 +1,6 @@
 proxies:
   - type: vless
-    name: 4Sarina-95cb60f438
+    name: V2raySaman
     server: 45.91.54.162
     port: 43000
     uuid: 4a923161-156f-4914-8cac-762fb2433bfb
@@ -13,18 +13,33 @@ proxies:
       short-id: ee4ea980
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Kian-83f360bcc8
+    server: 212.115.55.88
+    port: 8443
+    uuid: ccfeb51c-4d82-498c-a35a-d5681e2e17ef
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: lesnoy-cherdak.duckdns.org
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-95cb60f438
+      - V2raySaman
+      - 4Kian-83f360bcc8
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-95cb60f438
+      - V2raySaman
+      - 4Kian-83f360bcc8
 rules:
   - MATCH,Proxy

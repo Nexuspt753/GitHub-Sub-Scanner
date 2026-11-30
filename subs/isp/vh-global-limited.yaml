@@ -1,25 +1,32 @@
 proxies:
-  - type: hysteria2
-    name: 4Mohsen-cb1bcbaf4b
-    server: hkzfsg2.mateflora.com
-    port: 443
-    password: 57beeeb0-03fc-4fc9-94da-7604488a7134
-    sni: hkzfsg2.mateflora.com
-    skip-cert-verify: false
-    obfs: salamander
-    obfs-password: fcfqz5o4znnjqtrp
+  - type: vless
+    name: 4Jadi-7c9e0aa1c9
+    server: 43.255.156.18
+    port: 8443
+    uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-8f0f7s.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /flow=
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-8f0f7s.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-cb1bcbaf4b
+      - 4Jadi-7c9e0aa1c9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-cb1bcbaf4b
+      - 4Jadi-7c9e0aa1c9
 rules:
   - MATCH,Proxy

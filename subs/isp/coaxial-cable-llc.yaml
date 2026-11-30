@@ -1,0 +1,23 @@
+proxies:
+  - type: hysteria2
+    name: 4Kian-2ea425606c
+    server: 217.116.172.94
+    port: 39003
+    password: 94262efe-135e-4b79-ba5a-bd8ba221e47c
+    sni: www.bing.com
+    skip-cert-verify: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-2ea425606c
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-2ea425606c
+rules:
+  - MATCH,Proxy

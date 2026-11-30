@@ -1,30 +1,88 @@
 proxies:
   - type: vless
-    name: 4FreeIran-78fe8d82e6
-    server: yt.orpheous.ru
+    name: 4Sarina-b36a5b527b
+    server: 185.147.26.118
     port: 443
-    uuid: 7d2bac5e-6ff9-45c9-844e-6bfc5a384a42
+    uuid: 42e7accd-8b78-4265-8ad9-79e6f60e9916
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: yt.orpheous.ru
-    reality-opts:
-      public-key: lHCkAu_DOVFtE-iL2JGrPt44QeTCFijXuRfuGaSni3Q
-      short-id: 9e4eced6e98ed4d4
-    flow: xtls-rprx-vision
+    servername: fi1.cdnconnect.org
     xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: fi1.cdnconnect.org
+  - type: vless
+    name: 4Jadi-8e5a13df84
+    server: 185.147.26.120
+    port: 443
+    uuid: 42e7accd-8b78-4265-8ad9-79e6f60e9916
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: ru1.cdnconnect.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: ru1.cdnconnect.org
+  - type: vless
+    name: 4Nika-0664636364
+    server: 185.147.26.122
+    port: 443
+    uuid: 42e7accd-8b78-4265-8ad9-79e6f60e9916
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: ru1.cdnconnect.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: ru1.cdnconnect.org
+  - type: vless
+    name: 4Nika-5266a2ffd7
+    server: 185.147.26.52
+    port: 443
+    uuid: 42e7accd-8b78-4265-8ad9-79e6f60e9916
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - http/1.1
+    servername: fi1.cdnconnect.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: fi1.cdnconnect.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-78fe8d82e6
+      - 4Sarina-b36a5b527b
+      - 4Jadi-8e5a13df84
+      - 4Nika-0664636364
+      - 4Nika-5266a2ffd7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-78fe8d82e6
+      - 4Sarina-b36a5b527b
+      - 4Jadi-8e5a13df84
+      - 4Nika-0664636364
+      - 4Nika-5266a2ffd7
 rules:
   - MATCH,Proxy

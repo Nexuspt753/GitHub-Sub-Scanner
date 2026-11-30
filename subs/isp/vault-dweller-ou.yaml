@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Kian-16b1bcfa95
+    server: 185.70.223.43
+    port: 443
+    uuid: 89f55644-6d2c-4e65-8cab-ff72f2d78746
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: conf.emaar.ru
+    reality-opts:
+      public-key: n6uqg76Ky-Vl-HUDF_iwZTaK3L_iQ_YoFP92U8PPYS0
+      short-id: 6d2a8e5f1b9c3704
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-16b1bcfa95
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-16b1bcfa95
+rules:
+  - MATCH,Proxy

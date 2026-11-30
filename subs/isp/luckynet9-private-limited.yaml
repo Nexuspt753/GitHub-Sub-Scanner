@@ -1,44 +1,49 @@
 proxies:
+  - type: hysteria2
+    name: 4Kian-e3a3a11ab1
+    server: 31.59.74.181
+    port: 31443
+    password: 0beec9ba-b59c-506d-ab9f-6a408cbc8972
+    sni: tia.kunisosi.bid
+    skip-cert-verify: true
+    alpn:
+      - h3
+  - type: hysteria2
+    name: 4Sarina-f6200bca17
+    server: 31.59.74.181
+    port: 30443
+    password: ac2079f1-483e-42f1-93ae-4bc05e2937cc
+    sni: static60.klangdepot.bid
   - type: vless
-    name: 4Nika-ee393aad23
-    server: 194.110.210.84
-    port: 443
-    uuid: 612056ac-da1f-4df8-b809-5f31f53990d2
+    name: 4FreeIran-f8c5d0a62a
+    server: 31.59.74.181
+    port: 2443
+    uuid: 0beec9ba-b59c-506d-ab9f-6a408cbc8972
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: play.google.com
+    client-fingerprint: firefox
+    servername: tia.kunisosi.bid
     reality-opts:
-      public-key: zz7BRKFK8lJaizL31sGWGlnN6dwEwcdaO2td7U6soEU
-      short-id: e1e66c
-    xudp: true
-  - type: vless
-    name: 4Mohsen-3f4db69747
-    server: 194.110.210.84
-    port: 443
-    uuid: a0bf7144-698f-486c-9d85-3baf1c6476c1
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: play.google.com
-    reality-opts:
-      public-key: zz7BRKFK8lJaizL31sGWGlnN6dwEwcdaO2td7U6soEU
-      short-id: 642944bad39b
+      public-key: G4eNHGX_1QXsdr-GfxHBEscXmIYLncUW82i4FUFvY2k
+      short-id: 70a75d07aa1d1c04
+    flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-ee393aad23
-      - 4Mohsen-3f4db69747
+      - 4Kian-e3a3a11ab1
+      - 4Sarina-f6200bca17
+      - 4FreeIran-f8c5d0a62a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-ee393aad23
-      - 4Mohsen-3f4db69747
+      - 4Kian-e3a3a11ab1
+      - 4Sarina-f6200bca17
+      - 4FreeIran-f8c5d0a62a
 rules:
   - MATCH,Proxy

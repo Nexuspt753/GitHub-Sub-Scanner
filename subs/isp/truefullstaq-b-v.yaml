@@ -1,0 +1,46 @@
+proxies:
+  - type: vless
+    name: 4Sarina-2cf852a8b1
+    server: 80.247.207.195
+    port: 443
+    uuid: 55c07792-7b86-4490-918b-712fdafc24a7
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: kazanova.gorec.lol
+    reality-opts:
+      public-key: AQvd3i3V4g-Im7Oaq4xKGxWszTSXZLgsPPtiIlN_kRk
+      short-id: 01a71fb3926ba422
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-b06a4f4d0d
+    server: 80.247.207.195
+    port: 443
+    uuid: db739f12-ffb3-4ef7-9ec2-b67189e9260c
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: kazanova.gorec.lol
+    reality-opts:
+      public-key: AQvd3i3V4g-Im7Oaq4xKGxWszTSXZLgsPPtiIlN_kRk
+      short-id: 01a71fb3926ba422
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-2cf852a8b1
+      - 4Jadi-b06a4f4d0d
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-2cf852a8b1
+      - 4Jadi-b06a4f4d0d
+rules:
+  - MATCH,Proxy

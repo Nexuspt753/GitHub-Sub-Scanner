@@ -1,43 +1,30 @@
 proxies:
-  - type: vmess
-    name: 4Mohsen-bd3966239b
-    server: 103.127.243.66
-    port: 54291
-    uuid: c5856e0b-5ca6-49bf-8525-d02af9c37cf5
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4Sarina-dceec9e40c
+    server: 172.81.96.4
+    port: 443
+    uuid: 4778eb4d-21e3-4c19-96e5-75c838ca5921
     udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.17173.com
+    reality-opts:
+      public-key: L2PXlm7SPJfrbtRYr_AFKBurqhnI3K8HCRa9udBgcxw
+      short-id: 6fe1b8edbe2e29e7
+    flow: xtls-rprx-vision
     xudp: true
-    skip-cert-verify: false
-    network: http
-    http-opts:
-      path:
-        - /ABCDE
-      headers: "{}"
-  - type: vmess
-    name: 4Sarina-2cf5eae2e0
-    server: 103.127.243.66
-    port: 54291
-    uuid: c5856e0b-5ca6-49bf-8525-d02af9c37cf5
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-bd3966239b
-      - 4Sarina-2cf5eae2e0
+      - 4Sarina-dceec9e40c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-bd3966239b
-      - 4Sarina-2cf5eae2e0
+      - 4Sarina-dceec9e40c
 rules:
   - MATCH,Proxy

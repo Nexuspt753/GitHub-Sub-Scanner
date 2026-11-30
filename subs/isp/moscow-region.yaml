@@ -1,12 +1,12 @@
 proxies:
   - type: vless
-    name: 4FreeIran-24608d301e
+    name: 4FreeIran-39639e6467
     server: 168.113.141.142
     port: 443
     uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: qq
     servername: frames.larchstatic.com
     reality-opts:
       public-key: wnFfa53eVYfaa1v98XRqL69tON4bzHRjTN0lA0w50BM
@@ -27,20 +27,39 @@ proxies:
       short-id: c41e35299956dfb4
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-c9c9b58868
+    server: 168.113.142.147
+    port: 2096
+    uuid: f0b1968e-98c8-49bd-8377-f7061a9b333d
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: vk111-edge.maxleshax.icu
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /edge/v1/connect
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-24608d301e
+      - 4FreeIran-39639e6467
       - 4Sarina-00a42418da
+      - 4Sarina-c9c9b58868
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-24608d301e
+      - 4FreeIran-39639e6467
       - 4Sarina-00a42418da
+      - 4Sarina-c9c9b58868
 rules:
   - MATCH,Proxy

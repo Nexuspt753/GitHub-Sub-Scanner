@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Kian-241b620214
+    server: kz-1.xxxlumaxxx.com
+    port: 443
+    uuid: ac723f1a-cfe6-43d1-bf4c-acb3eee17159
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: kz.xxxlumaxxx.com
+    reality-opts:
+      public-key: jwcL3BKPzpqMNh2NlzveL6eHztmlaOUDzZcLvbiI7U8
+      short-id: 019615fbd35ce7f5
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-241b620214
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-241b620214
+rules:
+  - MATCH,Proxy

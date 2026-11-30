@@ -1,46 +1,31 @@
 proxies:
   - type: vless
-    name: 4Nika-cbf4cdc30f
-    server: 141.0.187.238
-    port: 11443
-    uuid: 4d24fdd2-4960-469c-90bd-716ae5023451
+    name: 4Mohsen-1c6c22c35a
+    server: 153.76.190.31
+    port: 2083
+    uuid: 351a6c8f-82cd-4f0e-a91b-d94a03878d3e
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: 141.0.187.21
-    reality-opts:
-      public-key: eBBNC4t8ADucjz55knBasAldY6k3R8TVo2rKM6ADyWA
-      short-id: 7564a95d066eab7e
-    flow: xtls-rprx-vision
+    servername: speedtestmark.com
     xudp: true
-  - type: vless
-    name: 4Jadi-ccac87e9b1
-    server: 153.76.190.237
-    port: 11443
-    uuid: 4d24fdd2-4960-469c-90bd-716ae5023451
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: 89.105.208.114
-    reality-opts:
-      public-key: E1k1k2JSl5oXLJ3rN-QpA2HjotJ7qIW9PAa4HuOuQjY
-      short-id: efee9455a0712953
-    flow: xtls-rprx-vision
-    xudp: true
+    network: ws
+    ws-opts:
+      path: /vless-ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-cbf4cdc30f
-      - 4Jadi-ccac87e9b1
+      - 4Mohsen-1c6c22c35a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-cbf4cdc30f
-      - 4Jadi-ccac87e9b1
+      - 4Mohsen-1c6c22c35a
 rules:
   - MATCH,Proxy

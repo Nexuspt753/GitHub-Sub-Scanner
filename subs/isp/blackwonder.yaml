@@ -1,0 +1,46 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-9eb4e73aec
+    server: 0d0f87t.pl9.h1clayd.click
+    port: 443
+    uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 0d0f87t.pl9.h1clayd.click
+    reality-opts:
+      public-key: 57eW6nb0tDjR7IdxW689ovrBwKDjOsy7aXjYA4RdNWU
+      short-id: 9735c9b8cc6b0277
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-3e3f4db787
+    server: 85.117.240.253
+    port: 443
+    uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: e293c7t.us3.h1clayd.click
+    reality-opts:
+      public-key: cEapNjAtrnPz_dCSziCJVvXJf2Mq_FtY5UabpQFmI0w
+      short-id: 449f801b009f33f4
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-9eb4e73aec
+      - 4Nika-3e3f4db787
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-9eb4e73aec
+      - 4Nika-3e3f4db787
+rules:
+  - MATCH,Proxy

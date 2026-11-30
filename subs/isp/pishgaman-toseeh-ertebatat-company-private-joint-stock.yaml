@@ -1,5 +1,17 @@
 proxies:
   - type: vless
+    name: 4FreeIran-0191142c44
+    server: 5.202.8.12
+    port: 80
+    uuid: 1303b62b-2fab-4771-bdec-059b5d65fd4c
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
     name: 4Sarina-c9d749c287
     server: 7dc.ir
     port: 443
@@ -20,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4FreeIran-0191142c44
       - 4Sarina-c9d749c287
   - name: Auto
     type: url-test
@@ -27,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-0191142c44
       - 4Sarina-c9d749c287
 rules:
   - MATCH,Proxy

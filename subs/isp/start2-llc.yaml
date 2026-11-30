@@ -1,29 +1,29 @@
 proxies:
   - type: vless
-    name: 4Sarina-b52beb565d
-    server: ru68.whost-solutions.ru
+    name: 4Mohsen-dbbf6b9100
+    server: 62.76.115.236
     port: 443
-    uuid: 1369ed1a-dba5-4e7b-a0d6-67c183342811
+    uuid: cc43ee19-430e-4695-b6e5-ffd4a963a79c
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: ru.whost-solutions.ru
-    reality-opts:
-      public-key: IAdOYYmEMPFAhpVUhqfML58AVtYPdAb71R_HAPf0N0k
-    flow: xtls-rprx-vision
+    servername: quill-harbor.cdn.cachefleet.com
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-b52beb565d
+      - 4Mohsen-dbbf6b9100
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-b52beb565d
+      - 4Mohsen-dbbf6b9100
 rules:
   - MATCH,Proxy

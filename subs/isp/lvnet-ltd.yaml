@@ -1,13 +1,45 @@
 proxies:
   - type: hysteria2
-    name: 4Kian-15238a086f
+    name: 4Sarina-30da7c68c7
     server: 45.86.74.193
     port: 443
     password: 216c50f9-37dc-457d-b3f5-90732791d10d
     sni: media.embrofree.org
-    skip-cert-verify: true
-    alpn:
-      - h3
+  - type: ss
+    name: 4Nika-2bd3127793
+    server: 45.15.146.40
+    port: 1080
+    cipher: chacha20-ietf-poly1305
+    password: I9P3PqGvIASJ9UBo4qfO6zMsOJBUJzz0
+    udp: true
+  - type: vless
+    name: 4Kian-2ca73ee20a
+    server: 45.15.161.5
+    port: 443
+    uuid: 018cc321-b683-400c-84df-9f94fc14e44f
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: c3f5cb9e.fi23.h1clayd.shop
+    reality-opts:
+      public-key: IPe3TKJ84tWTMFnJH2ZtO93O_F548wzGKcs2Q00aCn4
+      short-id: aaf5efcafe9a1b1e
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-0e660d6ed0
+    server: c3f5cb9e.fi23.h1clayd.shop
+    port: 443
+    uuid: 018cc321-b683-400c-84df-9f94fc14e44f
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: c3f5cb9e.fi23.h1clayd.shop
+    reality-opts:
+      public-key: IPe3TKJ84tWTMFnJH2ZtO93O_F548wzGKcs2Q00aCn4
+      short-id: aaf5efcafe9a1b1e
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vless
     name: 4Jadi-c0fd963b7a
     server: 45.89.105.218
@@ -27,7 +59,10 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Kian-15238a086f
+      - 4Sarina-30da7c68c7
+      - 4Nika-2bd3127793
+      - 4Kian-2ca73ee20a
+      - 4Sarina-0e660d6ed0
       - 4Jadi-c0fd963b7a
   - name: Auto
     type: url-test
@@ -35,7 +70,10 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-15238a086f
+      - 4Sarina-30da7c68c7
+      - 4Nika-2bd3127793
+      - 4Kian-2ca73ee20a
+      - 4Sarina-0e660d6ed0
       - 4Jadi-c0fd963b7a
 rules:
   - MATCH,Proxy

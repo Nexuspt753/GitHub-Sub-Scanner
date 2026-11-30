@@ -1,29 +1,31 @@
 proxies:
-  - type: vless
-    name: 4Kian-5be3113eb8
-    server: 103.238.227.211
-    port: 21001
-    uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
+  - type: vmess
+    name: 4Jadi-b144e48572
+    server: 38.55.96.246
+    port: 2082
+    uuid: e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.cloudflare.com
-    reality-opts:
-      public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
-      short-id: b6dfd5c750351c57
     xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /vmess
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-5be3113eb8
+      - 4Jadi-b144e48572
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-5be3113eb8
+      - 4Jadi-b144e48572
 rules:
   - MATCH,Proxy
