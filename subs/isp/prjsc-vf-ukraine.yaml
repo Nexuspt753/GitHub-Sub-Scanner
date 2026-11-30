@@ -1,0 +1,26 @@
+proxies:
+  - type: vmess
+    name: 4Mohsen-a9a9666f8c
+    server: 217.24.170.234
+    port: 44769
+    uuid: fdd8f654-acd2-45c4-96bf-d57c36377841
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-a9a9666f8c
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-a9a9666f8c
+rules:
+  - MATCH,Proxy

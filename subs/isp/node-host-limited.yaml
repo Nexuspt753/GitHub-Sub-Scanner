@@ -1,13 +1,4 @@
 proxies:
-  - type: hysteria2
-    name: 4Nika-9f530dd912
-    server: 2.27.12.72
-    port: 443
-    password: 8d70435f-55c2-4ca6-90ad-f107073575a8
-    sni: res.d3x7.biz
-    skip-cert-verify: false
-    alpn:
-      - h3
   - type: vless
     name: Tarkahodeh
     server: 194.238.57.23
@@ -73,13 +64,13 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: 4Jadi-750c40d1a2
+    name: 4Sarina-8cee0c3ef3
     server: 81.90.17.116
     port: 777
     uuid: 3716f057-f2d3-4924-8998-7a5729af7304
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: safari
     servername: it.nvidia.com
     reality-opts:
       public-key: gZOtLZfYWKRYVhsOy4Ks9-mxZRxRyQ3BTpSUOsKafyU
@@ -91,20 +82,6 @@ proxies:
   - type: vless
     name: hex_proxy
     server: 31.76.240.210
-    port: 443
-    uuid: 848951d4-c5a5-484c-897d-d777929bcdc2
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: gateway.icloud.com
-    reality-opts:
-      public-key: aykMwW19tGa685HLa9yI8FDTH567ovT4KipCSUHEySk
-      short-id: "54325343"
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Sarina-e9fdee6ac3
-    server: 2.26.124.209
     port: 443
     uuid: 848951d4-c5a5-484c-897d-d777929bcdc2
     udp: true
@@ -130,34 +107,46 @@ proxies:
       short-id: "54325343"
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-9d868ff740
+    server: 31.76.240.210
+    port: 443
+    uuid: 848951d4-c5a5-484c-897d-d777929bcdc2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: gateway.icloud.com
+    reality-opts:
+      public-key: aykMwW19tGa685HLa9yI8FDTH567ovT4KipCSUHEySk
+      short-id: "54325343"
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-9f530dd912
       - Tarkahodeh
       - ConfigV2RayNG
       - VPsave
       - 4FreeIran-aedd5ad05d
-      - 4Jadi-750c40d1a2
+      - 4Sarina-8cee0c3ef3
       - hex_proxy
-      - 4Sarina-e9fdee6ac3
       - 4Sarina-60a516c4c9
+      - 4Jadi-9d868ff740
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-9f530dd912
       - Tarkahodeh
       - ConfigV2RayNG
       - VPsave
       - 4FreeIran-aedd5ad05d
-      - 4Jadi-750c40d1a2
+      - 4Sarina-8cee0c3ef3
       - hex_proxy
-      - 4Sarina-e9fdee6ac3
       - 4Sarina-60a516c4c9
+      - 4Jadi-9d868ff740
 rules:
   - MATCH,Proxy

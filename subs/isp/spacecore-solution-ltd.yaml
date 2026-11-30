@@ -15,12 +15,27 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: accessfooter.cleanfoodshop.org
+  - type: vless
+    name: 4Jadi-6157c13d07
+    server: 94.156.122.124
+    port: 8443
+    uuid: a23ac1b5-6644-4140-901f-bb5b2d509578
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: www.google.com
+    reality-opts:
+      public-key: m8NlVgma3zCfxdXIzMreVvi_O4c2-lZqPh_9UHOsM1I
+      short-id: e9f4f534fd
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Jadi-e7ecc8e381
+      - 4Jadi-6157c13d07
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -28,5 +43,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Jadi-e7ecc8e381
+      - 4Jadi-6157c13d07
 rules:
   - MATCH,Proxy

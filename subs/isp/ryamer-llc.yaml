@@ -1,0 +1,29 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-eccf404878
+    server: 121.127.34.173
+    port: 8443
+    uuid: b58564f3-bcc4-4af9-8a47-7ad8039cba93
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.npr.org
+    reality-opts:
+      public-key: gigs7o2PgWAfVJ71s9PzfajxE9a2T91vjtaAcx3-800
+      short-id: "73569317"
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-eccf404878
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-eccf404878
+rules:
+  - MATCH,Proxy

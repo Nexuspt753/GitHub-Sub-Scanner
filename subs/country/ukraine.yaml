@@ -16,22 +16,6 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: worker3.fivon81984.workers.dev
   - type: vless
-    name: Zaporizhzhya · 4FreeIran-a7e442cabc
-    server: 45.135.235.255
-    port: 443
-    uuid: 0b7337bf-dcff-432b-9ec6-b4fb6d22fc92
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: worker3.fivon81984.workers.dev
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: worker3.fivon81984.workers.dev
-  - type: vless
     name: Zaporizhzhya · 4Nika-775143bb6b
     server: 45.135.235.255
     port: 443
@@ -90,17 +74,27 @@ proxies:
       short-id: f8d0271b4b5f9efc
     flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: Dnipro · 4Mohsen-a9a9666f8c
+    server: 217.24.170.234
+    port: 44769
+    uuid: fdd8f654-acd2-45c4-96bf-d57c36377841
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - Zaporizhzhya · 🟢39@oneclickvpnkeys
-      - Zaporizhzhya · 4FreeIran-a7e442cabc
       - Zaporizhzhya · 4Nika-775143bb6b
       - Kyiv · 4Sarina-3fcb91fe5b
       - Kyiv · 4Kian-53d150b87a
       - Mykolayiv · 4Jadi-28c09a4fac
+      - Dnipro · 4Mohsen-a9a9666f8c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -108,10 +102,10 @@ proxy-groups:
     tolerance: 100
     proxies:
       - Zaporizhzhya · 🟢39@oneclickvpnkeys
-      - Zaporizhzhya · 4FreeIran-a7e442cabc
       - Zaporizhzhya · 4Nika-775143bb6b
       - Kyiv · 4Sarina-3fcb91fe5b
       - Kyiv · 4Kian-53d150b87a
       - Mykolayiv · 4Jadi-28c09a4fac
+      - Dnipro · 4Mohsen-a9a9666f8c
 rules:
   - MATCH,Proxy

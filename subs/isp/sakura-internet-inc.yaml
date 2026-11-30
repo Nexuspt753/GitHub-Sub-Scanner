@@ -1,24 +1,32 @@
 proxies:
-  - type: trojan
-    name: 4Kian-08e09d6eb6
-    server: trs12.bolab.net
+  - type: vless
+    name: 4Kian-bb3b3e92b3
+    server: 160.16.109.149
     port: 443
-    password: 14bdba6dede262387ebdebaa706e1c90
+    uuid: 7b102311-43fd-4e8f-877e-8090623c101d
     udp: true
     tls: true
-    client-fingerprint: chrome
+    client-fingerprint: firefox
+    servername: vp10.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: "%2F"
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: vp10.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-08e09d6eb6
+      - 4Kian-bb3b3e92b3
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-08e09d6eb6
+      - 4Kian-bb3b3e92b3
 rules:
   - MATCH,Proxy

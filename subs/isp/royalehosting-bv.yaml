@@ -9,12 +9,50 @@ proxies:
     client-fingerprint: chrome
     servername: www.marktplaats.nl
     xudp: true
+  - type: vless
+    name: 4FreeIran-09bbade401
+    server: files.tehnoshelf.site
+    port: 443
+    uuid: fb16afe0-72d9-4ed0-ae6d-5a7c393cc317
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - http/1.1
+    servername: files.tehnoshelf.site
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /assets/chunk/B6SoHNtPNX8s
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: files.tehnoshelf.site
+  - type: vless
+    name: 4FreeIran-6e1cddeebc
+    server: media.tehnoshelf.site
+    port: 443
+    uuid: fb16afe0-72d9-4ed0-ae6d-5a7c393cc317
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - http/1.1
+    servername: media.tehnoshelf.site
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /assets/chunk/B6SoHNtPNX8s
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: media.tehnoshelf.site
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Nika-a249d2dbba
+      - 4FreeIran-09bbade401
+      - 4FreeIran-6e1cddeebc
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -22,5 +60,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-a249d2dbba
+      - 4FreeIran-09bbade401
+      - 4FreeIran-6e1cddeebc
 rules:
   - MATCH,Proxy
