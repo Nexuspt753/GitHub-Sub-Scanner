@@ -1,5 +1,33 @@
 proxies:
   - type: vless
+    name: 4Sarina-a30f083ebe
+    server: 83.141.91.113
+    port: 443
+    uuid: 5c9c01b2-91dd-44d9-90de-318e9c94308d
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: addons.mozilla.org
+    reality-opts:
+      public-key: kka6kazYL9plTzCtPdFAWXxGFgdXYPcoJH47kCFNimI
+      short-id: 388b930d
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-cc03e677a8
+    server: 83.141.91.114
+    port: 443
+    uuid: 5c9c01b2-91dd-44d9-90de-318e9c94308d
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: addons.mozilla.org
+    reality-opts:
+      public-key: PaQb6LRErhK7aFR5SCK205gr5fxCtYRUJSBGCXOs51o
+      short-id: 1ef51449
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Sarina-c1a362b22c
     server: 83.141.73.90
     port: 443
@@ -14,7 +42,21 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Mohsen-a10d88af74
+    name: 4Jadi-9607317f5d
+    server: 83.141.95.172
+    port: 443
+    uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: da5d47t.ch5.h1clayd.click
+    reality-opts:
+      public-key: kAfKLqqj_z-eC7IuDGnXxwnWTtYoGlgOEjuC7efcCnA
+      short-id: 72e12fcf01e0bd79
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-1fd21eaa36
     server: 83.141.95.172
     port: 443
     uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
@@ -32,15 +74,21 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Sarina-a30f083ebe
+      - 4Nika-cc03e677a8
       - 4Sarina-c1a362b22c
-      - 4Mohsen-a10d88af74
+      - 4Jadi-9607317f5d
+      - 4FreeIran-1fd21eaa36
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Sarina-a30f083ebe
+      - 4Nika-cc03e677a8
       - 4Sarina-c1a362b22c
-      - 4Mohsen-a10d88af74
+      - 4Jadi-9607317f5d
+      - 4FreeIran-1fd21eaa36
 rules:
   - MATCH,Proxy

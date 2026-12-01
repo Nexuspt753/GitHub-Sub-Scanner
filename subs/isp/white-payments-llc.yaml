@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Sarina-3ab95984f9
+    server: 179.236.129.184
+    port: 2083
+    uuid: d1f5e425-5c73-4138-a061-c3cc38245eed
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: umac3566w7.hueproof.org
+    reality-opts:
+      public-key: ZdAXfoMnDD9oDxVUKE_PnTF-j1p3sl95SsSYfWs5w3s
+      short-id: 2628cf5f98e72500
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-3ab95984f9
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-3ab95984f9
+rules:
+  - MATCH,Proxy

@@ -13,12 +13,27 @@ proxies:
       short-id: b12c3119d219dc
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-ea7ea652f6
+    server: 193.243.189.64
+    port: 443
+    uuid: 8197b9b9-8945-460f-99c9-325ef8a8a7c3
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: no1.gofizz.in
+    reality-opts:
+      public-key: 631qtx5_iiR8HBYdp3duf2SMqdN0URE1AWVb85I_FFg
+      short-id: b12c3119d219dc
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - NOFILTERING2
+      - 4Sarina-ea7ea652f6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - NOFILTERING2
+      - 4Sarina-ea7ea652f6
 rules:
   - MATCH,Proxy

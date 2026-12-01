@@ -1,0 +1,28 @@
+proxies:
+  - type: trojan
+    name: 4Nika-9f1bb6b93c
+    server: po.cishosts.org
+    port: 443
+    password: 9Qcpszrw04WXnQQ-eXg8j0TM8hyD-QXt
+    udp: true
+    tls: true
+    sni: po.cishosts.org
+    alpn:
+      - h2
+      - http/1.1
+    client-fingerprint: qq
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-9f1bb6b93c
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-9f1bb6b93c
+rules:
+  - MATCH,Proxy

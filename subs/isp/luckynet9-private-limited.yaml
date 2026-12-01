@@ -1,13 +1,10 @@
 proxies:
   - type: hysteria2
-    name: 4Kian-e3a3a11ab1
+    name: 4Sarina-88f849fae6
     server: 31.59.74.181
     port: 31443
     password: 0beec9ba-b59c-506d-ab9f-6a408cbc8972
     sni: tia.kunisosi.bid
-    skip-cert-verify: true
-    alpn:
-      - h3
   - type: hysteria2
     name: 4Sarina-f6200bca17
     server: 31.59.74.181
@@ -15,17 +12,31 @@ proxies:
     password: ac2079f1-483e-42f1-93ae-4bc05e2937cc
     sni: static60.klangdepot.bid
   - type: vless
-    name: 4FreeIran-f8c5d0a62a
+    name: 4FreeIran-eb207c625b
     server: 31.59.74.181
     port: 2443
     uuid: 0beec9ba-b59c-506d-ab9f-6a408cbc8972
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: edge
     servername: tia.kunisosi.bid
     reality-opts:
       public-key: G4eNHGX_1QXsdr-GfxHBEscXmIYLncUW82i4FUFvY2k
       short-id: 70a75d07aa1d1c04
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-cfd9e495f0
+    server: gr.itgyounes.ir
+    port: 443
+    uuid: 551532aa-45df-486b-ae13-0e3960401ed2
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.microsoft.com
+    reality-opts:
+      public-key: A0yJRo3VToHI3CqBq-Vr_uP8WbA-BvoTP8mmMFQHgko
+      short-id: 48d129e779ce7a11
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -33,17 +44,19 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Kian-e3a3a11ab1
+      - 4Sarina-88f849fae6
       - 4Sarina-f6200bca17
-      - 4FreeIran-f8c5d0a62a
+      - 4FreeIran-eb207c625b
+      - 4Jadi-cfd9e495f0
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-e3a3a11ab1
+      - 4Sarina-88f849fae6
       - 4Sarina-f6200bca17
-      - 4FreeIran-f8c5d0a62a
+      - 4FreeIran-eb207c625b
+      - 4Jadi-cfd9e495f0
 rules:
   - MATCH,Proxy

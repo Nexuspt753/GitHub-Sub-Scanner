@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Nika-d91600f5ab
+    server: 45.137.40.79
+    port: 3008
+    uuid: 5aaca74b-0427-4728-a670-b5b11252a438
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.vk.com
+    reality-opts:
+      public-key: ap9q3xoxQbtkXdBBofaGow2izwsqWFVdxCkXX3OjiQM
+      short-id: 901404b1bd
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-d91600f5ab
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-d91600f5ab
+rules:
+  - MATCH,Proxy

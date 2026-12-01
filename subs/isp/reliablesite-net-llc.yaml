@@ -1,12 +1,5 @@
 proxies:
   - type: ss
-    name: 4Sarina-4e33f458c2
-    server: 038b7750485a79a0.lebufflonfermegroup.us
-    port: 35031
-    cipher: aes-128-gcm
-    password: d98d7ec5-24d7-4ed8-8329-728b2c7ad1c5
-    udp: true
-  - type: ss
     name: 4Kian-d02cbdee7b
     server: 038b7750485a79a0.lebufflonfermegroup.us
     port: 40031
@@ -20,22 +13,56 @@ proxies:
     cipher: aes-256-gcm
     password: d98d7ec5-24d7-4ed8-8329-728b2c7ad1c5
     udp: true
+  - type: vless
+    name: 4FreeIran-629d51e422
+    server: 192.6.154.134
+    port: 443
+    uuid: eee8ae65-bc48-438f-a606-a96f10bfb3b8
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: x.m-90.xyz
+    xudp: true
+    network: ws
+    ws-opts:
+      path: t.me/TEAMNETGRATISCOL
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: x.m-90.xyz
+  - type: vless
+    name: 4Nika-b212d8699d
+    server: x.m-90.xyz
+    port: 443
+    uuid: eee8ae65-bc48-438f-a606-a96f10bfb3b8
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: x.m-90.xyz
+    xudp: true
+    network: ws
+    ws-opts:
+      path: t.me/TEAMNETGRATISCOL
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: x.m-90.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-4e33f458c2
       - 4Kian-d02cbdee7b
       - 4Kian-7479449ef3
+      - 4FreeIran-629d51e422
+      - 4Nika-b212d8699d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-4e33f458c2
       - 4Kian-d02cbdee7b
       - 4Kian-7479449ef3
+      - 4FreeIran-629d51e422
+      - 4Nika-b212d8699d
 rules:
   - MATCH,Proxy

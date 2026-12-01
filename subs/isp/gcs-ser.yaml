@@ -1,30 +1,48 @@
 proxies:
   - type: vless
-    name: 4Jadi-d799046fb7
-    server: 89.185.81.125
+    name: 4Jadi-f5abbba52d
+    server: 185.99.96.81
     port: 443
-    uuid: 9210aa8d-dd42-41c3-b7ca-e03828bd1760
+    uuid: 3b97a1fb-c3c3-0002-82bf-0fb60af4f50e
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: vladivostok.autorazbor.org
-    reality-opts:
-      public-key: XNfikFybWtjJjWU7-QBGrr-D9YUW0uSK_sR7mDDUmRU
-      short-id: 6ba85179
-    flow: xtls-rprx-vision
+    servername: edgequote.comparecarprices.org
     xudp: true
+    network: ws
+    ws-opts:
+      path: /media/ws/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Kian-083cca641c
+    server: 185.99.96.81
+    port: 443
+    uuid: cc2332ab-4470-0002-9ca9-72d743b4b961
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: edgequote.comparecarprices.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /media/ws/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-d799046fb7
+      - 4Jadi-f5abbba52d
+      - 4Kian-083cca641c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-d799046fb7
+      - 4Jadi-f5abbba52d
+      - 4Kian-083cca641c
 rules:
   - MATCH,Proxy

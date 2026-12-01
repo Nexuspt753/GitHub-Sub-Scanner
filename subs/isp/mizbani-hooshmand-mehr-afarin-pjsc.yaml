@@ -12,12 +12,31 @@ proxies:
       public-key: pRmuZ6CPJMXcD2hKMzo3a09gZ_Y571q9fXpe72awgGc
       short-id: 78347b0121
     xudp: true
+  - type: vless
+    name: 4Sarina-a7871d1c50
+    server: nim.ixp.plus
+    port: 443
+    uuid: eb326856-3e3c-479b-9779-3e8b8907841c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: nim.ixp.plus
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /d89a0a837842?ed=2560
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: nim.ixp.plus
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-71189eb562
+      - 4Sarina-a7871d1c50
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -25,5 +44,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-71189eb562
+      - 4Sarina-a7871d1c50
 rules:
   - MATCH,Proxy

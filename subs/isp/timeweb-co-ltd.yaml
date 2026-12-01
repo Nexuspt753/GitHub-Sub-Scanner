@@ -1,30 +1,48 @@
 proxies:
   - type: vless
-    name: 4Sarina-1a509c7c8d
-    server: 188.225.45.152
+    name: 4FreeIran-1b76005c95
+    server: 188.225.45.237
     port: 443
-    uuid: 238e492b-bc20-4380-92b6-135d39112ca4
+    uuid: 34899740-16ab-4f8a-bc13-051cf6f62a86
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: api8.eaglors.com
+    client-fingerprint: ios
+    servername: wl.tw.daugava-analytics.com
     reality-opts:
-      public-key: Nb9IwEEhUHEbHSc6e5uYTjxDgN4ZExhDckM3OgYhj2o
-      short-id: 52ccb3687fe0b7ec
+      public-key: YZtDA-Mz6GSlPnrhnQkSpzj8TSaGDcMjukrGI_xFg1Y
+      short-id: d9c79602
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-84f181d3d8
+    server: 188.225.44.208
+    port: 443
+    uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - h2
+      - http/1.1
+    servername: origin.dgmasterai.org
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-1a509c7c8d
+      - 4FreeIran-1b76005c95
+      - 4Mohsen-84f181d3d8
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-1a509c7c8d
+      - 4FreeIran-1b76005c95
+      - 4Mohsen-84f181d3d8
 rules:
   - MATCH,Proxy

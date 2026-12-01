@@ -1,0 +1,62 @@
+proxies:
+  - type: vless
+    name: 4Kian-2c052c22dc
+    server: de2-gvky6v.vpvr4ib84nuv6hdkt.ru
+    port: 3428
+    uuid: 6f1ac2ee-4382-4869-9049-1a07e3bdc3dd
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: de2-gvky6v.vpvr4ib84nuv6hdkt.ru
+    reality-opts:
+      public-key: FT3ej8yAQWQ-Myh8MKI3nE-RRT32W_kPeiOsGVFEmgU
+      short-id: 201c39bcf3da7922
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-cc723a4932
+    server: de2-gvky6v.vpvr4ib84nuv6hdkt.ru
+    port: 3430
+    uuid: 6f1ac2ee-4382-4869-9049-1a07e3bdc3dd
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+    servername: de2-gvky6v.vpvr4ib84nuv6hdkt.ru
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Jadi-f17568ffac
+    server: de2-gvky6v.vpvr4ib84nuv6hdkt.ru
+    port: 3430
+    uuid: 6f1ac2ee-4382-4869-9049-1a07e3bdc3dd
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: de2-gvky6v.vpvr4ib84nuv6hdkt.ru
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-2c052c22dc
+      - 4Mohsen-cc723a4932
+      - 4Jadi-f17568ffac
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-2c052c22dc
+      - 4Mohsen-cc723a4932
+      - 4Jadi-f17568ffac
+rules:
+  - MATCH,Proxy

@@ -1,10 +1,30 @@
 proxies:
   - type: hysteria2
+    name: 4FreeIran-89381b98e2
+    server: 23.94.78.254
+    port: 443
+    password: 8JyKbwVKjhMSF8b1WjuIpImoXKUCfn6
+    skip-cert-verify: true
+  - type: hysteria2
+    name: 4Mohsen-fb4e055bac
+    server: 23.94.78.254
+    port: 443
+    password: 8JyKbwVKjhMSF8b1WjuIpImoXKUCfn6
+    sni: 23.94.78.254
+    skip-cert-verify: true
+  - type: hysteria2
     name: 4Mohsen-05f34ef3bc
     server: 23.94.78.254
     port: 443
     password: 8JyKbwVKjhMSF8b1WjuIpImoXKUCfn6
     sni: dl2.yuanshicheng.com
+    skip-cert-verify: true
+  - type: hysteria2
+    name: 4FreeIran-1cdb81bce2
+    server: 198.44.36.240
+    port: 8443
+    password: 97e99310d966833f89199f717278256d
+    sni: www.bing.com
     skip-cert-verify: true
   - type: hysteria2
     name: 4Nika-ec60bab907
@@ -71,6 +91,20 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
+    name: 4Sarina-1c54612a84
+    server: 198.44.36.240
+    port: 443
+    uuid: b8313816-3f2a-4b25-9b4c-8a7d5e2c1f90
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.openssl.org
+    reality-opts:
+      public-key: Y2SUCiQ1A_8rRNr922vBfXLghaFmjbnWGZcMXoSKKFo
+      short-id: 6ba85179e30d4fc2
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4FreeIran-63811a10c3
     server: 104.168.132.109
     port: 443
@@ -97,7 +131,17 @@ proxies:
     xudp: true
     skip-cert-verify: false
   - type: vmess
-    name: 4Sarina-34dac518cc
+    name: 4Jadi-781062f3b3
+    server: 107.150.19.24
+    port: 54321
+    uuid: 2659ef8a-3456-48f8-95fe-08b82d3f4984
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+  - type: vmess
+    name: 4Mohsen-a75a068724
     server: 107.172.18.132
     port: 52080
     uuid: 2ceddc69-0f1a-44b2-b7b3-fd6674c3fc59
@@ -106,11 +150,6 @@ proxies:
     udp: true
     xudp: true
     skip-cert-verify: false
-    network: http
-    http-opts:
-      path:
-        - /
-      headers: "{}"
   - type: vmess
     name: 4Sarina-f8e8c44052
     server: 107.172.18.132
@@ -126,38 +165,102 @@ proxies:
       path:
         - /3x
       headers: "{}"
+  - type: vmess
+    name: 4FreeIran-42997500eb
+    server: 107.175.76.215
+    port: 1288
+    uuid: 29a72eac-a4d1-4526-8fa0-d3ecc4e38b44
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+  - type: vmess
+    name: 4Nika-8b44e38361
+    server: 172.245.106.236
+    port: 23567
+    uuid: 94b804fa-f7f0-4105-9544-ec667c876bee
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+  - type: vmess
+    name: 4Kian-edab00a0ec
+    server: 172.245.106.236
+    port: 23567
+    uuid: 94b804fa-f7f0-4105-9544-ec667c876bee
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: http
+    http-opts:
+      path:
+        - /
+      headers:
+        Host: down-cdn.dingtalk.com
+  - type: vmess
+    name: 4FreeIran-f299afeaf6
+    server: 23.94.83.37
+    port: 52080
+    uuid: 355c1760-9bde-4b77-916b-5191e7f704a3
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4FreeIran-89381b98e2
+      - 4Mohsen-fb4e055bac
       - 4Mohsen-05f34ef3bc
+      - 4FreeIran-1cdb81bce2
       - 4Nika-ec60bab907
       - 4Mohsen-6e92620b14
       - 4Kian-297715ba2e
       - 4Sarina-04de3dba89
       - Shh_Proxy-New⁵
       - 4Nika-bfb10cf504
+      - 4Sarina-1c54612a84
       - 4FreeIran-63811a10c3
       - 4Sarina-40b8beb014
-      - 4Sarina-34dac518cc
+      - 4Jadi-781062f3b3
+      - 4Mohsen-a75a068724
       - 4Sarina-f8e8c44052
+      - 4FreeIran-42997500eb
+      - 4Nika-8b44e38361
+      - 4Kian-edab00a0ec
+      - 4FreeIran-f299afeaf6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-89381b98e2
+      - 4Mohsen-fb4e055bac
       - 4Mohsen-05f34ef3bc
+      - 4FreeIran-1cdb81bce2
       - 4Nika-ec60bab907
       - 4Mohsen-6e92620b14
       - 4Kian-297715ba2e
       - 4Sarina-04de3dba89
       - Shh_Proxy-New⁵
       - 4Nika-bfb10cf504
+      - 4Sarina-1c54612a84
       - 4FreeIran-63811a10c3
       - 4Sarina-40b8beb014
-      - 4Sarina-34dac518cc
+      - 4Jadi-781062f3b3
+      - 4Mohsen-a75a068724
       - 4Sarina-f8e8c44052
+      - 4FreeIran-42997500eb
+      - 4Nika-8b44e38361
+      - 4Kian-edab00a0ec
+      - 4FreeIran-f299afeaf6
 rules:
   - MATCH,Proxy

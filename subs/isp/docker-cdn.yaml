@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Nika-54947eff71
+    server: 185.253.23.122
+    port: 443
+    uuid: 7174e769-b7e0-006f-860c-c3230a2d3eb6
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: c2-rn102t.mustgate.org
+    reality-opts:
+      public-key: Aj6Lfc0JKKROX46eHAQHlzrNpOTY9CKp7BcVj9cw8Ag
+      short-id: 75f8575e5396a2fe
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-54947eff71
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-54947eff71
+rules:
+  - MATCH,Proxy

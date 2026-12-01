@@ -1,5 +1,25 @@
 proxies:
   - type: vless
+    name: 4Sarina-5bc767f208
+    server: 89.116.161.228
+    port: 2087
+    uuid: 71748931-046a-4b26-a61f-81f87950fda5
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+      - h3
+      - h2
+    servername: vpn.parsvisit.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: vpn.parsvisit.org
+  - type: vless
     name: 4Mohsen-649e3215d6
     server: 89.116.250.7
     port: 8443
@@ -20,6 +40,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Sarina-5bc767f208
       - 4Mohsen-649e3215d6
   - name: Auto
     type: url-test
@@ -27,6 +48,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Sarina-5bc767f208
       - 4Mohsen-649e3215d6
 rules:
   - MATCH,Proxy

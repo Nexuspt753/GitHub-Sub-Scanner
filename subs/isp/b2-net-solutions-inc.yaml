@@ -1,9 +1,9 @@
 proxies:
   - type: vless
-    name: 4Mohsen-b7151a0fdf
-    server: 152.232.82.194
+    name: 4Nika-1a27437f05
+    server: 152.232.82.197
     port: 443
-    uuid: ac01dcf5-a26d-46b1-9514-0ab4088ca813
+    uuid: 56722b23-ac9f-4fa9-aed1-5893e435aa8f
     udp: true
     tls: true
     client-fingerprint: firefox
@@ -14,10 +14,24 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Jadi-b30a8de7ad
+    name: 4Sarina-a2656fae45
     server: api.videobereg.cc
     port: 443
-    uuid: c1a453e0-aead-471c-83ed-f3dbe719a37f
+    uuid: 56722b23-ac9f-4fa9-aed1-5893e435aa8f
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: api.videobereg.cc
+    reality-opts:
+      public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+      short-id: a8
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-b7151a0fdf
+    server: 152.232.82.194
+    port: 443
+    uuid: ac01dcf5-a26d-46b1-9514-0ab4088ca813
     udp: true
     tls: true
     client-fingerprint: firefox
@@ -32,15 +46,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-1a27437f05
+      - 4Sarina-a2656fae45
       - 4Mohsen-b7151a0fdf
-      - 4Jadi-b30a8de7ad
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-1a27437f05
+      - 4Sarina-a2656fae45
       - 4Mohsen-b7151a0fdf
-      - 4Jadi-b30a8de7ad
 rules:
   - MATCH,Proxy

@@ -1,26 +1,30 @@
 proxies:
-  - type: vmess
-    name: 4FreeIran-b5b4c34424
-    server: dl1.armd.fun
-    port: 443
-    uuid: 92262a4d-1d5b-4741-a2d0-7b3169e963eb
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4FreeIran-28c16c46fc
+    server: de.trackless.sbs
+    port: 19444
+    uuid: 35cc6f82-09f0-4890-841b-7e44355705a4
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: gU7zZLaPvCNsgvu4DFSo7K6wD47Al2IWDqtHCjkKyXs
+      short-id: 44ae4d30a085848f
+    flow: xtls-rprx-vision
     xudp: true
-    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-b5b4c34424
+      - 4FreeIran-28c16c46fc
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-b5b4c34424
+      - 4FreeIran-28c16c46fc
 rules:
   - MATCH,Proxy

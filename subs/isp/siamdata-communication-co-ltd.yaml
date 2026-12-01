@@ -1,30 +1,23 @@
 proxies:
-  - type: vless
-    name: 4Nika-0f17f10785
-    server: 45.154.26.63
-    port: 443
-    uuid: ff85e702-b605-4109-884d-2c1f065d0954
+  - type: ss
+    name: 4FreeIran-320fb470aa
+    server: 45.144.164.241
+    port: 1081
+    cipher: chacha20-ietf-poly1305
+    password: ilo6o4xrzbcphakg
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.cloudflare.com
-    reality-opts:
-      public-key: MiQ5B4j6In71lWvCi0vO_DkVSDb7sii34bh5efBMswk
-      short-id: 3c032a7e
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-0f17f10785
+      - 4FreeIran-320fb470aa
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-0f17f10785
+      - 4FreeIran-320fb470aa
 rules:
   - MATCH,Proxy

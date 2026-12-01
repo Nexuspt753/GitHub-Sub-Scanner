@@ -1,5 +1,20 @@
 proxies:
   - type: vless
+    name: 4FreeIran-af35ee8c33
+    server: 95.129.236.26
+    port: 443
+    uuid: 429ec05b-b7a2-4ac7-98c2-3cc748f2f06d
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: get.stream.video.console.sowt.app
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /gateway/v1/ws/7005d953f35803b56b977bdb37f25650
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
     name: 🇷🇺139881
     server: 95.129.236.252
     port: 443
@@ -14,6 +29,40 @@ proxies:
       path: /api/v2/camera/events/8f4c2d
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Mohsen-7280882f04
+    server: sw-api.telemetryapi.org
+    port: 443
+    uuid: 6bd1d88f-0a26-4d21-b325-15d85120b883
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: sw-api.telemetryapi.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /api/v2/client/session/connect
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: sw-api.telemetryapi.org
+  - type: vless
+    name: 4Nika-248b479d1e
+    server: 95.129.236.117
+    port: 443
+    uuid: 77998cc6-8a4d-4251-b974-ebff48a84c4d
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: cdn.dash.gearmonster.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /edge/node8/push
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: cdn.dash.gearmonster.org
   - type: vless
     name: 4Mohsen-b66a7367f9
     server: 95.129.236.252
@@ -30,36 +79,43 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
-    name: 4Nika-91b4facb1b
-    server: 95.129.236.117
+    name: 4FreeIran-32bfa1782c
+    server: 95.129.236.239
     port: 443
-    uuid: ddb0166a-5f3c-4d6e-a830-becf9647e889
+    uuid: a71d6c6d-c95e-4ec1-a892-22e21733bf09
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: cdn-28yd.dash.gearmonster.org
+    client-fingerprint: qq
+    servername: files-qzgs.login.opendns.stream
     xudp: true
     network: ws
     ws-opts:
-      path: /segment/458226134/init
+      path: /origin/246825491/fetch
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: files-qzgs.login.opendns.stream
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4FreeIran-af35ee8c33
       - 🇷🇺139881
+      - 4Mohsen-7280882f04
+      - 4Nika-248b479d1e
       - 4Mohsen-b66a7367f9
-      - 4Nika-91b4facb1b
+      - 4FreeIran-32bfa1782c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-af35ee8c33
       - 🇷🇺139881
+      - 4Mohsen-7280882f04
+      - 4Nika-248b479d1e
       - 4Mohsen-b66a7367f9
-      - 4Nika-91b4facb1b
+      - 4FreeIran-32bfa1782c
 rules:
   - MATCH,Proxy

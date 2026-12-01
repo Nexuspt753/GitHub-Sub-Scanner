@@ -6,31 +6,25 @@ proxies:
     password: Cqx5aT9Zux
     sni: 185.200.199.179
   - type: hysteria2
-    name: 4Sarina-64f8c320dd
-    server: 185.200.199.179
-    port: 54706
-    password: Cqx5aT9Zux
-  - type: hysteria2
-    name: 4Kian-40a1c7a253
-    server: 185.200.199.179
-    port: 54706
-    password: Cqx5aT9Zux
-    sni: 185.200.199.179
-  - type: hysteria2
     name: 4FreeIran-9d1be70866
     server: 185.200.199.179
     port: 54706
     password: Cqx5aT9Zux
     sni: 185.200.199.179
+  - type: hysteria2
+    name: 4Sarina-221aa760e3
+    server: 185.200.199.179
+    port: 54706
+    password: Cqx5aT9Zux
+    skip-cert-verify: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - VPsave
-      - 4Sarina-64f8c320dd
-      - 4Kian-40a1c7a253
       - 4FreeIran-9d1be70866
+      - 4Sarina-221aa760e3
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -38,8 +32,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - VPsave
-      - 4Sarina-64f8c320dd
-      - 4Kian-40a1c7a253
       - 4FreeIran-9d1be70866
+      - 4Sarina-221aa760e3
 rules:
   - MATCH,Proxy

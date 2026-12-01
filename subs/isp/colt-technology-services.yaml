@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Nika-9abf9601dc
+    server: 217.110.20.141
+    port: 443
+    uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: uk1.connectsuite.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /cdn-cgi/ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: uk1.connectsuite.org
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-9abf9601dc
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-9abf9601dc
+rules:
+  - MATCH,Proxy

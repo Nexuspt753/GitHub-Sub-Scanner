@@ -1,12 +1,12 @@
 proxies:
   - type: vless
-    name: 4Kian-6b7110b676
+    name: 4Sarina-e3f9083400
     server: de14.my-cdn.org
     port: 443
-    uuid: c19ecc7f-8312-4d9d-90c9-1a997d82d3c5
+    uuid: 1bd325c8-4e88-475e-b115-308998a97180
     udp: true
     tls: true
-    client-fingerprint: chrome
+    client-fingerprint: edge
     alpn:
       - h2
     servername: de14.my-cdn.org
@@ -14,18 +14,34 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Mohsen-f6a39a4b6e
+    server: 84.200.62.235
+    port: 443
+    uuid: b71c9fb5-fcdd-427e-816a-15dd2e511829
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: de1.my-cdn.org
+    reality-opts:
+      public-key: 4EUWyCLFjgb-cDwj8ws2nC82mCY_L5VvoCia7mHPH2o
+      short-id: adbbecad
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-6b7110b676
+      - 4Sarina-e3f9083400
+      - 4Mohsen-f6a39a4b6e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-6b7110b676
+      - 4Sarina-e3f9083400
+      - 4Mohsen-f6a39a4b6e
 rules:
   - MATCH,Proxy

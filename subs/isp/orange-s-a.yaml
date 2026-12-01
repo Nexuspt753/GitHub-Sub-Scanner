@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-cfd8010737
+    server: 185.194.29.222
+    port: 443
+    uuid: d94fc5c6-f0b6-4e7a-ade3-bafd43207d0e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: kan.shtormovoy.online
+    reality-opts:
+      public-key: LNpSD3-_dlzOblmmhvVJDhWGHQuWnNbgYfQAm97vYSA
+      short-id: 4a5ef9e5f531b7f7
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-cfd8010737
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-cfd8010737
+rules:
+  - MATCH,Proxy
