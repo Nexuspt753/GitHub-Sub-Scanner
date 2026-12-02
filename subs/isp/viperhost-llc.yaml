@@ -1,5 +1,18 @@
 proxies:
   - type: vless
+    name: 13723@proxy_online_net
+    server: 169.128.68.58
+    port: 8443
+    uuid: a0773748-428f-4f2a-be00-7317b2fe8636
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: 169.128.68.58
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Nika-beaa7bcd18
     server: 169.128.68.58
     port: 8443
@@ -17,6 +30,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 13723@proxy_online_net
       - 4Nika-beaa7bcd18
   - name: Auto
     type: url-test
@@ -24,6 +38,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 13723@proxy_online_net
       - 4Nika-beaa7bcd18
 rules:
   - MATCH,Proxy

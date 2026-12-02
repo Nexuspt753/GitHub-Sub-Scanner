@@ -1,0 +1,50 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-ce8bceb268
+    server: fl.northbookway.shop
+    port: 8443
+    uuid: 3152dbc1-a5ea-4583-9561-93f6d8cb1ac3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: cloudflare.com
+    reality-opts:
+      public-key: z0EM3XwlMoUeqWmvl0ngPvvfhgwdTzgT_aY-x-zs1Qg
+      short-id: 2006495ca4229803
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Kian-85490ba2ef
+    server: fl.northbookway.shop
+    port: 8443
+    uuid: bb29c972-61a6-4f80-8e6c-038f0b5b2a6f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: cloudflare.com
+    reality-opts:
+      public-key: z0EM3XwlMoUeqWmvl0ngPvvfhgwdTzgT_aY-x-zs1Qg
+      short-id: 2006495ca4229803
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-ce8bceb268
+      - 4Kian-85490ba2ef
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-ce8bceb268
+      - 4Kian-85490ba2ef
+rules:
+  - MATCH,Proxy

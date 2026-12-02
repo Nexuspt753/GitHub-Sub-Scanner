@@ -1,34 +1,29 @@
 proxies:
-  - type: hysteria2
-    name: 4Jadi-6cf7e2d377
-    server: xnode-de-01.sigma-vpn.com
-    port: 443
-    password: a73b5843-ed5c-4c6b-91e7-4fffa96a2db6
-    sni: xnode-de-01.sigma-vpn.com
-    alpn:
-      - h3
-  - type: hysteria2
-    name: 4Kian-f080a65e56
-    server: xnode-de-02.sigma-vpn.com
-    port: 443
-    password: a73b5843-ed5c-4c6b-91e7-4fffa96a2db6
-    sni: xnode-de-02.sigma-vpn.com
-    alpn:
-      - h3
+  - type: vless
+    name: 4Nika-d4ccb2f169
+    server: 195.133.65.202
+    port: 8443
+    uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /?ed=2560&Telegram🇨🇳@WangCai2
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: sni.111000.indevs.in
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-6cf7e2d377
-      - 4Kian-f080a65e56
+      - 4Nika-d4ccb2f169
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-6cf7e2d377
-      - 4Kian-f080a65e56
+      - 4Nika-d4ccb2f169
 rules:
   - MATCH,Proxy

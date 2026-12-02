@@ -13,12 +13,24 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Sarina-01d4a4a2be
+    server: hk3.78b6f218-a566-9905-b660-cd30c9ea0e03.fec87cb9.the-best-airport.com
+    port: 443
+    uuid: 8c77c9ba-92ee-4869-88b3-ab37a57631ac
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: baidu.com
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4FreeIran-36d33a1c38
+      - 4Sarina-01d4a4a2be
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +38,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4FreeIran-36d33a1c38
+      - 4Sarina-01d4a4a2be
 rules:
   - MATCH,Proxy

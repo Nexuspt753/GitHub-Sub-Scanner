@@ -1,20 +1,5 @@
 proxies:
   - type: vless
-    name: 4FreeIran-af35ee8c33
-    server: 95.129.236.26
-    port: 443
-    uuid: 429ec05b-b7a2-4ac7-98c2-3cc748f2f06d
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: get.stream.video.console.sowt.app
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /gateway/v1/ws/7005d953f35803b56b977bdb37f25650
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
     name: 🇷🇺139881
     server: 95.129.236.252
     port: 443
@@ -46,23 +31,22 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: sw-api.telemetryapi.org
   - type: vless
-    name: 4Nika-248b479d1e
-    server: 95.129.236.117
+    name: 4Sarina-6ac56c32ea
+    server: 91.215.43.114
     port: 443
-    uuid: 77998cc6-8a4d-4251-b974-ebff48a84c4d
+    uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
     udp: true
     tls: true
-    client-fingerprint: chrome
+    client-fingerprint: firefox
     alpn:
       - http/1.1
-    servername: cdn.dash.gearmonster.org
+    servername: session.stream-stars.org
     xudp: true
     network: ws
     ws-opts:
-      path: /edge/node8/push
+      path: /gateway/v1/ws/791f9a4d19f715c2ffaedfbaf99d88bd
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: cdn.dash.gearmonster.org
   - type: vless
     name: 4Mohsen-b66a7367f9
     server: 95.129.236.252
@@ -79,13 +63,15 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
-    name: 4FreeIran-32bfa1782c
+    name: 4Jadi-1776d75b3f
     server: 95.129.236.239
     port: 443
     uuid: a71d6c6d-c95e-4ec1-a892-22e21733bf09
     udp: true
     tls: true
-    client-fingerprint: qq
+    client-fingerprint: ios
+    alpn:
+      - http/1.1
     servername: files-qzgs.login.opendns.stream
     xudp: true
     network: ws
@@ -93,29 +79,56 @@ proxies:
       path: /origin/246825491/fetch
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: files-qzgs.login.opendns.stream
+  - type: vless
+    name: 4Kian-a9e877ea09
+    server: 95.129.234.108
+    port: 8443
+    uuid: d86e6fda-e519-46ab-98eb-9ff9a9da5984
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: rowan-quay.cdn.cachefleet.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Mohsen-ab03751149
+    server: 95.129.234.108
+    port: 8443
+    uuid: d86e6fda-e519-46ab-98eb-9ff9a9da5984
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: rowan-quay.cdn.cachefleet.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-af35ee8c33
       - 🇷🇺139881
       - 4Mohsen-7280882f04
-      - 4Nika-248b479d1e
+      - 4Sarina-6ac56c32ea
       - 4Mohsen-b66a7367f9
-      - 4FreeIran-32bfa1782c
+      - 4Jadi-1776d75b3f
+      - 4Kian-a9e877ea09
+      - 4Mohsen-ab03751149
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-af35ee8c33
       - 🇷🇺139881
       - 4Mohsen-7280882f04
-      - 4Nika-248b479d1e
+      - 4Sarina-6ac56c32ea
       - 4Mohsen-b66a7367f9
-      - 4FreeIran-32bfa1782c
+      - 4Jadi-1776d75b3f
+      - 4Kian-a9e877ea09
+      - 4Mohsen-ab03751149
 rules:
   - MATCH,Proxy

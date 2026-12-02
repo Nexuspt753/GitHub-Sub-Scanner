@@ -1,22 +1,25 @@
 proxies:
   - type: hysteria2
-    name: 4Mohsen-7c5265199d
+    name: 4Nika-f09afa116a
     server: 84.54.44.219
     port: 9447
     password: 6260affa-b5c5-4bf5-9968-a172032ffd5d
     sni: hy-chi.velo-vpn.org
+    skip-cert-verify: false
+    alpn:
+      - h3
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-7c5265199d
+      - 4Nika-f09afa116a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-7c5265199d
+      - 4Nika-f09afa116a
 rules:
   - MATCH,Proxy

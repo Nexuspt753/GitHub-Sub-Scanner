@@ -1,37 +1,32 @@
 proxies:
-  - type: vless
-    name: 4Sarina-6789c7eeae
-    server: mos02.electrowizard.ir
-    port: 5002
-    uuid: 41bcd5ea-f90c-4227-ab6f-23de50b0a226
+  - type: vmess
+    name: 4FreeIran-61d53c565f
+    server: 185.215.235.21
+    port: 80
+    uuid: b831381d-6324-4d53-ad4f-8cda48b30811
+    alterId: 0
+    cipher: auto
     udp: true
     xudp: true
-  - type: vless
-    name: 4Mohsen-5fc9f477ed
-    server: 130.185.121.169
-    port: 443
-    uuid: ea996ee3-3cc2-4403-8231-588eae9999fa
-    udp: true
-    xudp: true
+    skip-cert-verify: false
     network: ws
     ws-opts:
-      path: /
+      path: /graphql
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: koochehpas.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-6789c7eeae
-      - 4Mohsen-5fc9f477ed
+      - 4FreeIran-61d53c565f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-6789c7eeae
-      - 4Mohsen-5fc9f477ed
+      - 4FreeIran-61d53c565f
 rules:
   - MATCH,Proxy

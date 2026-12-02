@@ -1,17 +1,5 @@
 proxies:
   - type: vless
-    name: 4FreeIran-0191142c44
-    server: 5.202.8.12
-    port: 80
-    uuid: 1303b62b-2fab-4771-bdec-059b5d65fd4c
-    udp: true
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
     name: 4Nika-39eaba1925
     server: news2.kafeistanbul.shop
     port: 2083
@@ -28,37 +16,57 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: ns3.vipshopnew.shop
   - type: vless
-    name: 4Sarina-c9d749c287
-    server: 7dc.ir
+    name: 4Kian-051dd83697
+    server: m2.mobirammax.com
     port: 443
-    uuid: 50414e45-4c5f-5a45-5553-acb244465ac1
+    uuid: 4399f9a7-2389-429b-a460-88ba13878c28
     udp: true
     tls: true
-    client-fingerprint: unsafe
-    servername: 1vz2hle8uh1s.y09920213769.workers.dev
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+      - h3
     xudp: true
     network: ws
     ws-opts:
-      path: /stream/PANEL_ZEUS/acb244465ac1/loc-0
+      path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: 1vz2hle8uh1s.y09920213769.workers.dev
+  - type: vless
+    name: 4Mohsen-4f99eef3b9
+    server: m2.mobirammax.com
+    port: 443
+    uuid: 81e8261c-bced-4855-a027-7301fe015db0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+      - h3
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-0191142c44
       - 4Nika-39eaba1925
-      - 4Sarina-c9d749c287
+      - 4Kian-051dd83697
+      - 4Mohsen-4f99eef3b9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-0191142c44
       - 4Nika-39eaba1925
-      - 4Sarina-c9d749c287
+      - 4Kian-051dd83697
+      - 4Mohsen-4f99eef3b9
 rules:
   - MATCH,Proxy

@@ -1,33 +1,50 @@
 proxies:
-  - type: hysteria2
-    name: 4FreeIran-056500a40f
-    server: 109.107.168.199
-    port: 10543
-    password: 8d70435f-55c2-4ca6-90ad-f107073575a8
-    sni: res.d3x7.biz
-  - type: hysteria2
-    name: 4FreeIran-b33b0aca00
-    server: tw.d3x7.biz
-    port: 10543
-    password: 8d70435f-55c2-4ca6-90ad-f107073575a8
-    sni: res.d3x7.biz
-    skip-cert-verify: false
+  - type: trojan
+    name: 4Kian-0b0323ba3d
+    server: 5.104.73.182
+    port: 443
+    password: _z63r_pP8D8H6fE95S5_u-n1fbB1cuCz
+    udp: true
+    tls: true
+    sni: w93.way-net.ru
     alpn:
-      - h3
+      - h2
+    client-fingerprint: edge
+    network: ws
+    ws-opts:
+      path: /trws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: trojan
+    name: 4Nika-3a2d54c378
+    server: w93.way-net.ru
+    port: 443
+    password: _z63r_pP8D8H6fE95S5_u-n1fbB1cuCz
+    udp: true
+    tls: true
+    sni: w93.way-net.ru
+    alpn:
+      - h2
+    client-fingerprint: edge
+    network: ws
+    ws-opts:
+      path: /trws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-056500a40f
-      - 4FreeIran-b33b0aca00
+      - 4Kian-0b0323ba3d
+      - 4Nika-3a2d54c378
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-056500a40f
-      - 4FreeIran-b33b0aca00
+      - 4Kian-0b0323ba3d
+      - 4Nika-3a2d54c378
 rules:
   - MATCH,Proxy

@@ -1,30 +1,32 @@
 proxies:
   - type: vless
-    name: 4Sarina-bc43c4cae8
-    server: 194.135.119.135
-    port: 443
-    uuid: 8197b9b9-8945-460f-99c9-325ef8a8a7c3
+    name: 4Jadi-3cdff01d63
+    server: 194.135.119.82
+    port: 2053
+    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: ge1.gofizzin.com
-    reality-opts:
-      public-key: fVo5hYUD3VkxEetcXSMVWp7hjvz4YrKLNHDhGhn-d3M
-      short-id: 0640a12b
-    flow: xtls-rprx-vision
+    servername: v4-77j.pages.dev
     xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: v4-77j.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-bc43c4cae8
+      - 4Jadi-3cdff01d63
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-bc43c4cae8
+      - 4Jadi-3cdff01d63
 rules:
   - MATCH,Proxy

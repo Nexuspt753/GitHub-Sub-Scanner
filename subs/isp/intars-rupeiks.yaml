@@ -1,22 +1,30 @@
 proxies:
-  - type: hysteria2
-    name: 4Nika-390fe35927
-    server: 31.76.106.92
-    port: 8443
-    password: 2d399e38-245c-4f07-abf2-cfce7397ba9c
-    sni: va.stream-room.com
+  - type: vless
+    name: 4Kian-b694d7daf3
+    server: 31.76.104.230
+    port: 11443
+    uuid: 3e1e0b5e-554d-4513-a5e9-14649033cf19
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 31.76.104.200
+    reality-opts:
+      public-key: 8BpuQ-k5pNBmcf0-GqcUD_KvFC8F2nnteIYlDVll_CE
+      short-id: 57f7dc68db8bdfdf
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-390fe35927
+      - 4Kian-b694d7daf3
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-390fe35927
+      - 4Kian-b694d7daf3
 rules:
   - MATCH,Proxy

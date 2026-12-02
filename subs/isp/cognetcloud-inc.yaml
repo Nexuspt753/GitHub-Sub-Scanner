@@ -1,46 +1,26 @@
 proxies:
-  - type: vless
-    name: DeltaKroneckerGithub
-    server: 156.238.224.252
-    port: 21521
-    uuid: 4a02db06-cd14-433b-a05e-d723812be9c8
+  - type: vmess
+    name: 4Jadi-0af34f732d
+    server: 85.137.247.54
+    port: 18565
+    uuid: 853a251f-de85-40cc-84a6-ab8748c7258c
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: apple.com
-    reality-opts:
-      public-key: GPEKqQY86dtZ5XQVS89zbUcTpL7tFsqFwyI0BCedckk
-      short-id: 675d2c4a
-    flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Nika-c73e3139a5
-    server: 156.238.224.252
-    port: 21521
-    uuid: 4a02db06-cd14-433b-a05e-d723812be9c8
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: apple.com
-    reality-opts:
-      public-key: GPEKqQY86dtZ5XQVS89zbUcTpL7tFsqFwyI0BCedckk
-      short-id: 675d2c4a
-    flow: xtls-rprx-vision
-    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - DeltaKroneckerGithub
-      - 4Nika-c73e3139a5
+      - 4Jadi-0af34f732d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - DeltaKroneckerGithub
-      - 4Nika-c73e3139a5
+      - 4Jadi-0af34f732d
 rules:
   - MATCH,Proxy

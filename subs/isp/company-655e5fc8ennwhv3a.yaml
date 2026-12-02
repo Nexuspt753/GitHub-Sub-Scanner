@@ -1,0 +1,29 @@
+proxies:
+  - type: vless
+    name: 4Jadi-27de354969
+    server: onhit.shalanax.com
+    port: 443
+    uuid: 59413788-5d3f-4860-8fbb-d411b82cb4eb
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: m.zoom.us
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-27de354969
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-27de354969
+rules:
+  - MATCH,Proxy

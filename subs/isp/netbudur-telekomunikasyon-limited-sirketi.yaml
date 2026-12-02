@@ -1,0 +1,40 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-a49511a1e1
+    server: tr92.zelmiko.ir
+    port: 1928
+    uuid: 7e16b097-0783-4efd-a187-732a001122af
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: login.zanjanphone.ir
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-e6885b912e
+    server: tr92.zelmiko.ir
+    port: 1928
+    uuid: e9c35371-6e20-4f3f-9592-5f303134ea24
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: login.zanjanphone.ir
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-a49511a1e1
+      - 4Mohsen-e6885b912e
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-a49511a1e1
+      - 4Mohsen-e6885b912e
+rules:
+  - MATCH,Proxy

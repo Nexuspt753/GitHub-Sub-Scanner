@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: vless
+    server: ir5.aghasalar.ir
+    port: 443
+    uuid: d5a52dfd-abe1-48aa-bd94-e3f9e0b46e43
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: ir5.aghasalar.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /irnew1
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: ir5.aghasalar.ir
+  - type: vless
     name: meliproxyy
     server: ir5.aghasalar.ir
     port: 443
@@ -32,30 +48,10 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: ir5.aghasalar.ir
   - type: vmess
-    name: 4Nika-37ea414f88
-    server: Ir.wbzo.ir
-    port: 2030
-    uuid: b7e3e8af-d1ca-45da-a95f-8b9ad77398b1
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-  - type: vmess
-    name: 4Mohsen-84863729a6
-    server: pishambaku.hormozmobile10.ir
-    port: 53590
-    uuid: 6ea1049e-f09c-4a8f-8057-791c8f5546d2
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-  - type: vmess
-    name: 4Mohsen-c1b054d1e2
+    name: 4Nika-ecd259e16b
     server: pishambaku.hormozmobile10.ir
     port: 61409
-    uuid: dc8dcd4b-0344-4ef0-9cc9-f2f5b8bc5f77
+    uuid: daa1d274-69d1-4c6e-b61b-c4670fd3dd45
     alterId: 0
     cipher: auto
     udp: true
@@ -66,21 +62,19 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - vless
       - meliproxyy
       - 4Nika-9f250d8386
-      - 4Nika-37ea414f88
-      - 4Mohsen-84863729a6
-      - 4Mohsen-c1b054d1e2
+      - 4Nika-ecd259e16b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - vless
       - meliproxyy
       - 4Nika-9f250d8386
-      - 4Nika-37ea414f88
-      - 4Mohsen-84863729a6
-      - 4Mohsen-c1b054d1e2
+      - 4Nika-ecd259e16b
 rules:
   - MATCH,Proxy

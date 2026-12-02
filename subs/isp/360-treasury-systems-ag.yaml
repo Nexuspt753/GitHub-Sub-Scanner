@@ -1,7 +1,24 @@
 proxies:
   - type: trojan
-    name: 4Mohsen-39a9ccbb2a
+    name: mehrosaboran
     server: gta.xelviro.ir
+    port: 2087
+    password: QzVKeGlc2qYRxyzWb3xZFjHbqY2JmOfZ
+    udp: true
+    tls: true
+    sni: gtavi.xelviro.ir
+    alpn:
+      - http/1.1
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /wss
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: gtavi.xelviro.ir
+  - type: trojan
+    name: 4Mohsen-50285591a1
+    server: 195.137.226.81
     port: 2087
     password: QzVKeGlc2qYRxyzWb3xZFjHbqY2JmOfZ
     udp: true
@@ -16,18 +33,48 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: gtavi.xelviro.ir
+  - type: trojan
+    name: 4Mohsen-6055e935ab
+    server: gta.xelviro.ir
+    port: 2087
+    password: QzVKeGlc2qYRxyzWb3xZFjHbqY2JmOfZ
+    udp: true
+    tls: true
+    sni: gtavi.xelviro.ir
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /wss
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: gtavi.xelviro.irhttp/1.1
+  - type: trojan
+    name: 4FreeIran-8ad2626ad7
+    server: gta.xelviro.ir
+    port: 2087
+    password: QzVKeGlc2qYRxyzWb3xZFjHbqY2JmOfZ
+    udp: true
+    tls: true
+    sni: gtavi.xelviro.ir
+    client-fingerprint: chrome
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-39a9ccbb2a
+      - mehrosaboran
+      - 4Mohsen-50285591a1
+      - 4Mohsen-6055e935ab
+      - 4FreeIran-8ad2626ad7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-39a9ccbb2a
+      - mehrosaboran
+      - 4Mohsen-50285591a1
+      - 4Mohsen-6055e935ab
+      - 4FreeIran-8ad2626ad7
 rules:
   - MATCH,Proxy

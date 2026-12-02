@@ -1,4 +1,11 @@
 proxies:
+  - type: ss
+    name: 4Kian-8fbbcb141c
+    server: ge.duravexv.ir
+    port: 45295
+    cipher: 2022-blake3-aes-256-gcm
+    password: ivlaR/voe0mPGzUzr3I87fNJJwGoP2Yfxh7qxeGD6jE=:BYb4Jxdi5mdGOeoGYW/G+ae/aavq2uBe4oYBz/oeVQ8=
+    udp: true
   - type: vless
     name: NOFILTERING2
     server: gold.jafarghasemiturkk.ir
@@ -25,36 +32,22 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4Jadi-43aa6561f2
-    server: node-de-2.v2sv.top
-    port: 2053
-    uuid: a08e04d0-bf65-4e3d-811d-aedbf047d60b
-    udp: true
-    tls: true
-    client-fingerprint: random
-    servername: betika.com
-    reality-opts:
-      public-key: pFRfJJDY6TYJq-OVgAqFXhdaeur7gJWJM-RZT8g8yAA
-      short-id: b85e293fa1
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Kian-8fbbcb141c
       - NOFILTERING2
       - 4Mohsen-a0b9715dff
-      - 4Jadi-43aa6561f2
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-8fbbcb141c
       - NOFILTERING2
       - 4Mohsen-a0b9715dff
-      - 4Jadi-43aa6561f2
 rules:
   - MATCH,Proxy
