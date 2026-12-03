@@ -1,0 +1,31 @@
+proxies:
+  - type: vless
+    name: 4Sarina-e3f9083400
+    server: de14.my-cdn.org
+    port: 443
+    uuid: 1bd325c8-4e88-475e-b115-308998a97180
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - h2
+    servername: de14.my-cdn.org
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-e3f9083400
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-e3f9083400
+rules:
+  - MATCH,Proxy

@@ -1,23 +1,44 @@
 proxies:
   - type: vless
-    name: 4FreeIran-4f40696422
-    server: uk.1more.mobileahmadreza.ir
-    port: 8080
-    uuid: 3e8ff735-35cc-4da7-a777-26e667b49b71
+    name: Telegram
+    server: uk1.oh-node.com
+    port: 443
+    uuid: dd8efbfa-bdd6-4b84-b262-2f9e73ebb2dc
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.bp.com
+    reality-opts:
+      public-key: WXKNF5XZXBoydtaffIr0kjrYwoE0qOnqmU6A-Ix1lXI
+      short-id: 838de90fbd42e5c2
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-18bc67043b
+    server: api.gondorcity.ir
+    port: 8080
+    uuid: 8eb96746-2f61-4eab-8b47-31178a91dbe7
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: metrics.iceservices.ir
+    reality-opts:
+      public-key: yJedeo0k9ekgxMKZV_CP5kmU_HonysqtqG7fbjY_klg
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-4f40696422
+      - Telegram
+      - 4Kian-18bc67043b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-4f40696422
+      - Telegram
+      - 4Kian-18bc67043b
 rules:
   - MATCH,Proxy

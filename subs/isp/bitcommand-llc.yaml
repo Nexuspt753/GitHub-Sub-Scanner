@@ -1,23 +1,50 @@
 proxies:
-  - type: ss
-    name: sora1co
-    server: location15.cpanel-host16.ir
-    port: 56137
-    cipher: chacha20-ietf-poly1305
-    password: uvKNudV-N8AUCrykPiyznA
+  - type: vless
+    name: 4FreeIran-3b3720b89f
+    server: ProxyIP.SE.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: weikeduo.dpdns.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /pyip=ProxyIP.SE.CMLiussss.net
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: weikeduo.dpdns.org
+  - type: vless
+    name: 4Sarina-86fb1c8423
+    server: sub.atilapasha.ir
+    port: 2053
+    uuid: d8eb7ffa-37db-4b81-ad8d-2d24aff767f3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: sub.atilapasha.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /connect?ed=2048
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: sub.atilapasha.ir:2053
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - sora1co
+      - 4FreeIran-3b3720b89f
+      - 4Sarina-86fb1c8423
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - sora1co
+      - 4FreeIran-3b3720b89f
+      - 4Sarina-86fb1c8423
 rules:
   - MATCH,Proxy

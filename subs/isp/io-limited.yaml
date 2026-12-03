@@ -1,0 +1,30 @@
+proxies:
+  - type: hysteria2
+    name: 4Mohsen-0398957ff8
+    server: 185.200.199.179
+    port: 54706
+    password: Cqx5aT9Zux
+    sni: 185.200.199.179
+  - type: hysteria2
+    name: 4Sarina-221aa760e3
+    server: 185.200.199.179
+    port: 54706
+    password: Cqx5aT9Zux
+    skip-cert-verify: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-0398957ff8
+      - 4Sarina-221aa760e3
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-0398957ff8
+      - 4Sarina-221aa760e3
+rules:
+  - MATCH,Proxy

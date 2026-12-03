@@ -1,16 +1,42 @@
 proxies:
+  - type: trojan
+    name: 4Kian-8128db84c9
+    server: 153.52.142.3
+    port: 8443
+    password: tEjKk9McCZWxKVchB9KRwe9aA-Cfak6f
+    udp: true
+    tls: true
+    sni: nd.cishosts.org
+    alpn:
+      - h2
+      - http/1.1
+    client-fingerprint: qq
   - type: vless
-    name: 4Kian-d083ebea71
-    server: 135.126.18.2
+    name: 4Nika-46621b79c0
+    server: 130.78.19.152
     port: 443
-    uuid: 69795cb7-77be-4b9a-8e1f-66a4d75b3e0b
+    uuid: 3d4f34be-7048-4242-ae64-7827a494e13a
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: fr.static-s3.org
+    servername: de3.global-cdn.org
     reality-opts:
-      public-key: J6mIdFX4vQDp7UrqzuqaiIkiWu8MGFI1cgM7URcf50E
-      short-id: e0ac34bb304ec6e5
+      public-key: bg_o5_i-5MSy-t3CB3iyqIeI8Uqyy_wTP2kheJCXngg
+      short-id: f7d0420b8ab26060
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-a644644d72
+    server: 217.60.55.103
+    port: 443
+    uuid: e5544327-834c-455a-9db5-2454c788fa17
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: mk1.static-s3.org
+    reality-opts:
+      public-key: m904i3ti1GCWnFAkmb67LqEktV0dOZtkkmaG3I14djU
+      short-id: c2b6208fdd8c783d
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -18,13 +44,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Kian-d083ebea71
+      - 4Kian-8128db84c9
+      - 4Nika-46621b79c0
+      - 4Jadi-a644644d72
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-d083ebea71
+      - 4Kian-8128db84c9
+      - 4Nika-46621b79c0
+      - 4Jadi-a644644d72
 rules:
   - MATCH,Proxy

@@ -27,6 +27,24 @@ proxies:
       short-id: ae64c9b46bff174a
     flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: 4Nika-931f8f37fe
+    server: germanyhetz.onlinernet.ir
+    port: 443
+    uuid: 11edc5c6-bd3f-48f5-ae44-7b61758f323b
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: germanyhetz.onlinernet.ir
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: germanyhetz.onlinernet.ir
 proxy-groups:
   - name: Proxy
     type: select
@@ -34,6 +52,7 @@ proxy-groups:
       - Auto
       - "[173951]"
       - 4Nika-64b56ce3cf
+      - 4Nika-931f8f37fe
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -42,5 +61,6 @@ proxy-groups:
     proxies:
       - "[173951]"
       - 4Nika-64b56ce3cf
+      - 4Nika-931f8f37fe
 rules:
   - MATCH,Proxy

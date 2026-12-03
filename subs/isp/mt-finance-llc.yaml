@@ -1,30 +1,32 @@
 proxies:
   - type: vless
-    name: 4FreeIran-6a0c4bf29f
-    server: 45.11.26.4
-    port: 8443
-    uuid: 46b7a78d-2168-491d-ac9e-1be4cdbc7c83
+    name: 4Kian-0d903fe48a
+    server: 213.178.155.199
+    port: 443
+    uuid: 3b71be3a-5afd-0004-b41d-1b6866c5809e
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: ru.appstop.link
-    reality-opts:
-      public-key: 117ka9eg9EGHS9TEwYRQq4-20VVcKADARXD7KR4V1G4
-      short-id: 8d71b4ac8cd9c553
-    flow: xtls-rprx-vision
+    alpn:
+      - h2
+      - http/1.1
+    servername: get.n1.moy1.nemnogogo.com
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-6a0c4bf29f
+      - 4Kian-0d903fe48a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-6a0c4bf29f
+      - 4Kian-0d903fe48a
 rules:
   - MATCH,Proxy

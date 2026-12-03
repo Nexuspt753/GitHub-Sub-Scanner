@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Nika-000391f91e
+    server: 178.214.125.4
+    port: 443
+    uuid: 14f3d78a-5e5c-4a8f-bb1e-16da765801ea
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 7k2mx9qvwp.mail.ru
+    reality-opts:
+      public-key: ZxCwJxbsZWJYYCPzeWj7_fxJMVhwh4XGfpvjmEIQjHY
+      short-id: 6172ba9cffe9c22f
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Nika-1fc927f9bb
     server: 178.214.109.1
     port: 443
@@ -18,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-000391f91e
       - 4Nika-1fc927f9bb
   - name: Auto
     type: url-test
@@ -25,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-000391f91e
       - 4Nika-1fc927f9bb
 rules:
   - MATCH,Proxy

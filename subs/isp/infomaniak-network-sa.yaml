@@ -1,32 +1,36 @@
 proxies:
-  - type: vless
-    name: 4Sarina-06bd3a1049
-    server: 83.228.240.71
+  - type: trojan
+    name: 4Kian-91c39fde46
+    server: 188.213.130.212
     port: 443
-    uuid: 58e22afd-bf74-4736-984d-63a8ca03d7f0
+    password: Masir_Sefid
     udp: true
     tls: true
+    sni: store.steampowered.com
     client-fingerprint: chrome
-    servername: nl.lucheeebezlimitnoekino.stream
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /media/ws/
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: nl.lucheeebezlimitnoekino.stream
+  - type: trojan
+    name: 4Jadi-aca881fb2d
+    server: 188.213.130.61
+    port: 443
+    password: Masir_Sefid
+    udp: true
+    tls: true
+    sni: store.steampowered.com
+    client-fingerprint: chrome
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-06bd3a1049
+      - 4Kian-91c39fde46
+      - 4Jadi-aca881fb2d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-06bd3a1049
+      - 4Kian-91c39fde46
+      - 4Jadi-aca881fb2d
 rules:
   - MATCH,Proxy

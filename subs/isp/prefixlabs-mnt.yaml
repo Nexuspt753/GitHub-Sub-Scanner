@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Kian-d409a058f9
+    server: 217.60.66.10
+    port: 443
+    uuid: 9ca17d35-a25b-4ac9-886c-3a614416ccf4
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: gnl7847.maxleshax.icu
+    reality-opts:
+      public-key: SUhJ4k2qX791MtexRs-RYx8VkNbIZQoh_2S-j1qRsgA
+      short-id: 58116b824e4487d0
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-d409a058f9
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-d409a058f9
+rules:
+  - MATCH,Proxy

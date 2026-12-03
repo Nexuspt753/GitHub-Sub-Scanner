@@ -1,32 +1,71 @@
 proxies:
   - type: vless
-    name: 4Sarina-40d0da3a62
-    server: 9.247.157.71
-    port: 2096
-    uuid: 8a8f65ab-e50c-4003-a05a-f4767166e334
+    name: Shh_Proxy-New²
+    server: 140.225.209.152
+    port: 2083
+    uuid: 00947839-40de-4e3f-a6e5-0570c16b4bce
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: max.ru
-    reality-opts:
-      public-key: "-Dg4mGAAM5Lwe9ri7Bx5WlYdPBsyYJy-Pai2Z0FGlyc"
-      short-id: afee962d
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: speedtestmark.com
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+    network: ws
+    ws-opts:
+      path: /vless-ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Jadi-293267f736
+    server: 140.225.209.152
+    port: 2083
+    uuid: 00947839-40de-4e3f-a6e5-0570c16b4bce
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: speedtestmark.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /vless-ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4FreeIran-3027ef9aa0
+    server: 140.225.209.180
+    port: 2083
+    uuid: 9ec97e03-5e0b-4feb-b6f2-1c377977e471
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: speedtestmark.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /vless-ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-40d0da3a62
+      - Shh_Proxy-New²
+      - 4Jadi-293267f736
+      - 4FreeIran-3027ef9aa0
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-40d0da3a62
+      - Shh_Proxy-New²
+      - 4Jadi-293267f736
+      - 4FreeIran-3027ef9aa0
 rules:
   - MATCH,Proxy

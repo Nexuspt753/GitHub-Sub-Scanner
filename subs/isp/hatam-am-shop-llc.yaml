@@ -1,0 +1,23 @@
+proxies:
+  - type: ss
+    name: 4FreeIran-a225e25265
+    server: 143.20.71.68
+    port: 28014
+    cipher: chacha20-ietf-poly1305
+    password: abc62f00-95a8-4c2e-a85d-36a2cdc977da
+    udp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-a225e25265
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-a225e25265
+rules:
+  - MATCH,Proxy

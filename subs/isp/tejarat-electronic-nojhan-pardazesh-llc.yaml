@@ -1,26 +1,45 @@
 proxies:
-  - type: vmess
-    name: DeltaKroneckerGithub
-    server: 94.184.18.131
-    port: 44580
-    uuid: 45dc5086-f30d-4b34-aac4-612c074243c8
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4FreeIran-ad24f45a27
+    server: de-pro.hyperlinkbt.com
+    port: 11199
+    uuid: a69b35e6-7eb2-ba17-0a16-bf4e65fc440f
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: de-pro.hyperlinkbt.com
+    flow: xtls-rprx-vision
     xudp: true
-    skip-cert-verify: false
+  - type: vless
+    name: 4Kian-703dfa10d3
+    server: nl1.hyperlinklt.com
+    port: 11219
+    uuid: ec7237a3-cbb1-30b8-b695-f049f95da3f9
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: nl1.hyperlinklt.com
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - DeltaKroneckerGithub
+      - 4FreeIran-ad24f45a27
+      - 4Kian-703dfa10d3
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - DeltaKroneckerGithub
+      - 4FreeIran-ad24f45a27
+      - 4Kian-703dfa10d3
 rules:
   - MATCH,Proxy

@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-7653ded2e4
+    server: 2.dzen-at.cc
+    port: 443
+    uuid: 5b46eeed-d6a1-4fa5-8159-61798fb62516
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 2.dzen-at.cc
+    reality-opts:
+      public-key: 9F7JxyyP-TNLt0dY2xOB0_34I8W0xXIpFY7rZ7-L0Gg
+      short-id: 19aa22f681923dc8
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-7653ded2e4
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-7653ded2e4
+rules:
+  - MATCH,Proxy

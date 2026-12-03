@@ -1,0 +1,32 @@
+proxies:
+  - type: trojan
+    name: 4Mohsen-b77ff48192
+    server: w102.way-net.ru
+    port: 443
+    password: DrkmVMu9_fajjtWNzEPBfX-vcSMqtzQQ
+    udp: true
+    tls: true
+    sni: w102.way-net.ru
+    alpn:
+      - h2
+    client-fingerprint: edge
+    network: ws
+    ws-opts:
+      path: /trws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-b77ff48192
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-b77ff48192
+rules:
+  - MATCH,Proxy

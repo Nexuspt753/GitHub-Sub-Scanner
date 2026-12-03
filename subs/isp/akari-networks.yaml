@@ -1,32 +1,65 @@
 proxies:
   - type: vless
-    name: 4Jadi-09373f8f39
-    server: 163.53.18.35
+    name: vless
+    server: 64.178.113.127
     port: 443
-    uuid: 495c7195-85b8-498a-bf20-2ea9ce9175b5
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: snip.edgeoneai.cc.cd
+    xudp: true
+  - type: vless
+    name: VPsave
+    server: 64.178.113.127
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
+  - type: vless
+    name: 4Mohsen-3d5dedf7cd
+    server: 64.178.113.127
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: unsafe
+    servername: jp3.yohototo.top
     xudp: true
     network: ws
     ws-opts:
-      path: /fp=chrome
+      path: /tyxyws
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: snip.edgeoneai.cc.cd
+        Host: jp3.yohototo.top
+  - type: vless
+    name: 4Sarina-74cf06fc9b
+    server: 64.178.113.127
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-09373f8f39
+      - vless
+      - VPsave
+      - 4Mohsen-3d5dedf7cd
+      - 4Sarina-74cf06fc9b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-09373f8f39
+      - vless
+      - VPsave
+      - 4Mohsen-3d5dedf7cd
+      - 4Sarina-74cf06fc9b
 rules:
   - MATCH,Proxy

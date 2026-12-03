@@ -6,12 +6,22 @@ proxies:
     password: 06cf12a7fab279375e55e2f0cfdef381
     udp: true
     client-fingerprint: chrome
+  - type: trojan
+    name: 4Kian-5af9505c65
+    server: ja304.magiclampcloud.cn
+    port: 59443
+    password: 1a4dbf8b75346468b85c8d7f70c0cc75
+    udp: true
+    tls: true
+    sni: ja304.magiclampcloud.cn
+    client-fingerprint: chrome
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-5c9f304a0b
+      - 4Kian-5af9505c65
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -19,5 +29,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-5c9f304a0b
+      - 4Kian-5af9505c65
 rules:
   - MATCH,Proxy

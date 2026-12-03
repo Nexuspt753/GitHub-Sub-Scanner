@@ -1,5 +1,23 @@
 proxies:
   - type: vless
+    name: 4Nika-a668b43737
+    server: 185.247.224.206
+    port: 443
+    uuid: 0b6a7fe0-206b-4071-9f96-cd397d1ec01a
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: inlay.merlano.monster
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /api/de3/stream
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: inlay.merlano.monster
+  - type: vless
     name: 4Nika-34783aa799
     server: 185.247.224.206
     port: 443
@@ -30,6 +48,22 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
+    name: 4Jadi-73d5e8676f
+    server: 185.146.234.242
+    port: 443
+    uuid: b1c31d36-c6b5-414b-88d2-9e24e7bfcca3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.nihaoyun.top
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: www.nihaoyun.top
+  - type: vless
     name: 4Sarina-374f605418
     server: 188.241.54.208
     port: 443
@@ -48,8 +82,10 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-a668b43737
       - 4Nika-34783aa799
       - Cnetvpn
+      - 4Jadi-73d5e8676f
       - 4Sarina-374f605418
   - name: Auto
     type: url-test
@@ -57,8 +93,10 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-a668b43737
       - 4Nika-34783aa799
       - Cnetvpn
+      - 4Jadi-73d5e8676f
       - 4Sarina-374f605418
 rules:
   - MATCH,Proxy

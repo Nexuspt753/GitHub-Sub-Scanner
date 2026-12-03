@@ -1,29 +1,30 @@
 proxies:
   - type: hysteria2
-    name: 4Mohsen-7421c7593f
-    server: 42.200.231.107
-    port: 34567
-    password: alvin9999.com
-    sni: quick.634570.xyz
-  - type: hysteria2
     name: 4Sarina-d325422a1a
     server: quick.634570.xyz
     port: 34567
     password: alvin9999.com
+  - type: hysteria2
+    name: 4FreeIran-209e6f44f9
+    server: 42.200.231.107
+    port: 34567
+    password: alvin9999.com
+    sni: quick.634570.xyz
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-7421c7593f
       - 4Sarina-d325422a1a
+      - 4FreeIran-209e6f44f9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-7421c7593f
       - 4Sarina-d325422a1a
+      - 4FreeIran-209e6f44f9
 rules:
   - MATCH,Proxy

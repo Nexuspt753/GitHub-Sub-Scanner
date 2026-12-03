@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-eb8c409102
+    server: de.srv.hiddenmedia.pw
+    port: 443
+    uuid: 09e3572d-8545-4433-bb9e-679a37b9c52e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: de.srv.hiddenmedia.pw
+    reality-opts:
+      public-key: T-qDypPpfavzWteKpx1KjpW1USCjkBvNc6mzpRglw00
+      short-id: e496f788cd4b7402
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-eb8c409102
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-eb8c409102
+rules:
+  - MATCH,Proxy

@@ -14,24 +14,6 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
-    name: 4Jadi-0ecb21830b
-    server: 141.101.120.172
-    port: 2053
-    uuid: 1915a834-9e8f-8d6e-04e8-13a2f6acde16
-    udp: true
-    tls: true
-    client-fingerprint: edge
-    alpn:
-      - http/1.1
-    servername: demsnp.welnax.ir
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /d0420e4972
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: demsnp.welnax.ir
-  - type: vless
     name: 4Sarina-22282ac690
     server: 103.31.4.108
     port: 2087
@@ -179,13 +161,29 @@ proxies:
       path: /hgcefomn
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Nika-f4389cdf4c
+    server: cf.dalazhi.eu.org
+    port: 443
+    uuid: 64480f4c-61c2-4d88-89c3-fc0045229bfc
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /kplxvws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: cf.dalazhi.eu.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-98b2dd9f00
-      - 4Jadi-0ecb21830b
       - 4Sarina-22282ac690
       - 4Mohsen-c35f9e736f
       - 4Mohsen-716cd86f3d
@@ -195,6 +193,7 @@ proxy-groups:
       - 4Jadi-6357f04be2
       - 4FreeIran-1ada27ecce
       - 4FreeIran-b10a34341d
+      - 4Nika-f4389cdf4c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -202,7 +201,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-98b2dd9f00
-      - 4Jadi-0ecb21830b
       - 4Sarina-22282ac690
       - 4Mohsen-c35f9e736f
       - 4Mohsen-716cd86f3d
@@ -212,5 +210,6 @@ proxy-groups:
       - 4Jadi-6357f04be2
       - 4FreeIran-1ada27ecce
       - 4FreeIran-b10a34341d
+      - 4Nika-f4389cdf4c
 rules:
   - MATCH,Proxy

@@ -1,0 +1,46 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-7bc0c98fc3
+    server: play.femboy.click
+    port: 44378
+    uuid: e797df1a-b109-4971-9e7d-e0ccbbc23ee4
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: play.femboy.click
+    reality-opts:
+      public-key: DW0fuVKfhlPzFwAErRQIGGfAczUQanESAaphuV9BaHc
+      short-id: b57264d09e31565a
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-61808649ee
+    server: play.femboy.click
+    port: 53468
+    uuid: e797df1a-b109-4971-9e7d-e0ccbbc23ee4
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: play.femboy.click
+    reality-opts:
+      public-key: tL2SAxZoSi_pd14tapf0yT7ANpJaR6ttC813gaoTtH0
+      short-id: 9225eb31977e7110
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-7bc0c98fc3
+      - 4Jadi-61808649ee
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-7bc0c98fc3
+      - 4Jadi-61808649ee
+rules:
+  - MATCH,Proxy

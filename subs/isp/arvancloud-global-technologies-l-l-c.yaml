@@ -1,4 +1,16 @@
 proxies:
+  - type: vless
+    name: 4Mohsen-5fc9f477ed
+    server: 130.185.121.169
+    port: 443
+    uuid: ea996ee3-3cc2-4403-8231-588eae9999fa
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vmess
     name: 4FreeIran-61d53c565f
     server: 185.215.235.21
@@ -20,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-5fc9f477ed
       - 4FreeIran-61d53c565f
   - name: Auto
     type: url-test
@@ -27,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-5fc9f477ed
       - 4FreeIran-61d53c565f
 rules:
   - MATCH,Proxy

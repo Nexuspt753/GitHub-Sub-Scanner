@@ -1,18 +1,5 @@
 proxies:
   - type: vless
-    name: VPsave
-    server: 205.237.105.147
-    port: 443
-    uuid: 42e7accd-8b78-4265-8ad9-79e6f60e9916
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: g2.cdnconnect.org
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
     name: 4Sarina-87c7f9529d
     server: 205.237.105.147
     port: 443
@@ -26,13 +13,13 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: 4Nika-1febfbf929
+    name: 4Nika-82d24197e6
     server: 178.214.99.23
     port: 8443
     uuid: aa73bd9e-cb2b-42e8-83af-d8fadb0f0a3b
     udp: true
     tls: true
-    client-fingerprint: safari
+    client-fingerprint: firefox
     servername: 212.192.156.15
     reality-opts:
       public-key: "-hU_KII45qUcKlf4OhKbVC8-Qlkiwy9I4BZvRT_nanQ"
@@ -44,17 +31,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - VPsave
       - 4Sarina-87c7f9529d
-      - 4Nika-1febfbf929
+      - 4Nika-82d24197e6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - VPsave
       - 4Sarina-87c7f9529d
-      - 4Nika-1febfbf929
+      - 4Nika-82d24197e6
 rules:
   - MATCH,Proxy

@@ -1,13 +1,30 @@
 proxies:
   - type: vless
-    name: 4Mohsen-c308f9ff97
-    server: 188.130.139.194
-    port: 8443
-    uuid: 7aa77858-f235-0001-9434-7ab060848b17
+    name: 4Jadi-2ec56327e5
+    server: 188.130.233.147
+    port: 8502
+    uuid: 5123707d-718a-4a4e-8df2-700eaba75bf4
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: nehume.karzino-connected.com
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-de49121427
+    server: rehale.karzino-connected.com
+    port: 8502
+    uuid: 5926b943-4538-4354-9eb6-716d5cae1aca
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: beatyx.fun
+    alpn:
+      - h2
+      - http/1.1
+    servername: rehale.karzino-connected.com
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -15,13 +32,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-c308f9ff97
+      - 4Jadi-2ec56327e5
+      - 4FreeIran-de49121427
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-c308f9ff97
+      - 4Jadi-2ec56327e5
+      - 4FreeIran-de49121427
 rules:
   - MATCH,Proxy
