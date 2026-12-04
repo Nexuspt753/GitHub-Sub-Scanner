@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 🇳🇱
+    server: 91.215.43.114
+    port: 443
+    uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: session.stream-stars.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /gateway/v1/ws/791f9a4d19f715c2ffaedfbaf99d88bd
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: session.stream-stars.org
+  - type: vless
     name: 🇷🇺139881
     server: 95.129.236.252
     port: 443
@@ -15,15 +31,13 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
-    name: 4FreeIran-52994b5691
+    name: 4Jadi-779a91a1fb
     server: 91.215.43.114
     port: 443
     uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
     udp: true
     tls: true
-    client-fingerprint: firefox
-    alpn:
-      - http/1.1
+    client-fingerprint: chrome
     servername: session.stream-stars.org
     xudp: true
     network: ws
@@ -31,6 +45,20 @@ proxies:
       path: /gateway/v1/ws/791f9a4d19f715c2ffaedfbaf99d88bd
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: session.stream-stars.org
+  - type: vless
+    name: 4Sarina-58585e7a0e
+    server: 91.215.43.114
+    port: 443
+    uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /gateway/v1/ws/791f9a4d19f715c2ffaedfbaf99d88bdsecurity=tls
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: session.stream-stars.org
   - type: vless
     name: 4Mohsen-b66a7367f9
     server: 95.129.236.252
@@ -46,22 +74,45 @@ proxies:
       path: /api/v2/camera/events/8f4c2d
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Jadi-a23201d57e
+    server: 95.129.236.54
+    port: 443
+    uuid: d36e4732-827a-4816-82d2-9645b3b8cc7b
+    udp: true
+    tls: true
+    client-fingerprint: safari
+    alpn:
+      - http/1.1
+    servername: lk.nehtar.online
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /gateway/v1/ws/90f49a45ac3ba40077e9aa8b0b8092ce
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 🇳🇱
       - 🇷🇺139881
-      - 4FreeIran-52994b5691
+      - 4Jadi-779a91a1fb
+      - 4Sarina-58585e7a0e
       - 4Mohsen-b66a7367f9
+      - 4Jadi-a23201d57e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 🇳🇱
       - 🇷🇺139881
-      - 4FreeIran-52994b5691
+      - 4Jadi-779a91a1fb
+      - 4Sarina-58585e7a0e
       - 4Mohsen-b66a7367f9
+      - 4Jadi-a23201d57e
 rules:
   - MATCH,Proxy

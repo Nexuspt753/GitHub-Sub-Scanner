@@ -16,7 +16,7 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: ir5.aghasalar.ir
   - type: vless
-    name: 4Nika-9f250d8386
+    name: 4FreeIran-ec8ed17c63
     server: ir5.aghasalar.ir
     port: 443
     uuid: d5a52dfd-abe1-48aa-bd94-e3f9e0b46e43
@@ -31,13 +31,35 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: ir5.aghasalar.ir
+  - type: vmess
+    name: 4Nika-e3cc1d695a
+    server: Ir.wbzo.ir
+    port: 2040
+    uuid: b7e3e8af-d1ca-45da-a95f-8b9ad77398b1
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+  - type: vmess
+    name: 4Kian-5e9a8e6ac6
+    server: pishambaku.hormozmobile10.ir
+    port: 42830
+    uuid: a123c7fd-00a9-4309-8bd8-d386a9017032
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - vless
-      - 4Nika-9f250d8386
+      - 4FreeIran-ec8ed17c63
+      - 4Nika-e3cc1d695a
+      - 4Kian-5e9a8e6ac6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -45,6 +67,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - vless
-      - 4Nika-9f250d8386
+      - 4FreeIran-ec8ed17c63
+      - 4Nika-e3cc1d695a
+      - 4Kian-5e9a8e6ac6
 rules:
   - MATCH,Proxy

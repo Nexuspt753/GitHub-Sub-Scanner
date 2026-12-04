@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Kian-451012de4e
+    server: 45.74.158.105
+    port: 443
+    uuid: 58e22afd-bf74-4736-984d-63a8ca03d7f0
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: accessfooter.cleanfoodshop.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /media/ws/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: accessfooter.cleanfoodshop.org
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-451012de4e
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-451012de4e
+rules:
+  - MATCH,Proxy

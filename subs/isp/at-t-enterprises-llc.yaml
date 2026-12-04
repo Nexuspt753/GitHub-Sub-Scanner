@@ -1,5 +1,16 @@
 proxies:
   - type: trojan
+    name: pass_net
+    server: 12.217.32.106
+    port: 443
+    password: 5DBEA857D0AAD6AF2D056DC38500E67E
+    udp: true
+    tls: true
+    sni: a7x2a06a22.boredgamings.xyz
+    alpn:
+      - h2
+    client-fingerprint: chrome
+  - type: trojan
     name: ᴛᴇʟᴇɢʀᴀᴍ
     server: 12.217.32.106
     port: 443
@@ -11,7 +22,7 @@ proxies:
       - h2
     client-fingerprint: chrome
   - type: trojan
-    name: V2rayNPVTConfig
+    name: pass_net-01
     server: 12.217.32.106
     port: 443
     password: 5DBEA857D0AAD6AF2D056DC38500E67E
@@ -27,25 +38,62 @@ proxies:
     udp: true
     tls: true
     sni: a7x2a06a22.boredgamings.xyz
+    client-fingerprint: chrome
+  - type: trojan
+    name: pass_net-02
+    server: 12.217.32.106
+    port: 443
+    password: 5DBEA857D0AAD6AF2D056DC38500E67E
+    udp: true
+    tls: true
+    sni: a7x2a06a22.boredgamings.xyz
     alpn:
       - h2
+    client-fingerprint: chrome
+  - type: trojan
+    name: ᴛᴇʟᴇɢʀᴀᴍ-02
+    server: 12.217.32.106
+    port: 443
+    password: 5DBEA857D0AAD6AF2D056DC38500E67E
+    udp: true
+    tls: true
+    sni: a7x2a06a22.boredgamings.xyz
+    alpn:
+      - h2
+    client-fingerprint: chrome
+  - type: trojan
+    name: 4Nika-2c205f3de1
+    server: 12.217.32.106
+    port: 443
+    password: 5DBEA857D0AAD6AF2D056DC38500E67E
+    udp: true
+    tls: true
+    sni: a7x2a06a22.boredgamings.xyz
     client-fingerprint: chrome
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - pass_net
       - ᴛᴇʟᴇɢʀᴀᴍ
-      - V2rayNPVTConfig
+      - pass_net-01
       - ᴛᴇʟᴇɢʀᴀᴍ-01
+      - pass_net-02
+      - ᴛᴇʟᴇɢʀᴀᴍ-02
+      - 4Nika-2c205f3de1
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - pass_net
       - ᴛᴇʟᴇɢʀᴀᴍ
-      - V2rayNPVTConfig
+      - pass_net-01
       - ᴛᴇʟᴇɢʀᴀᴍ-01
+      - pass_net-02
+      - ᴛᴇʟᴇɢʀᴀᴍ-02
+      - 4Nika-2c205f3de1
 rules:
   - MATCH,Proxy

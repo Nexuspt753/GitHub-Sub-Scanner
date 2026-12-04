@@ -1,15 +1,43 @@
 proxies:
   - type: hysteria2
-    name: 4Nika-e93f8cb13a
+    name: 4Jadi-1faac3390d
     server: 152.234.218.196
     port: 443
     password: fbc6b9d3-92fe-4937-9e73-5a9a75263a9c
     sni: media.embrofree.org
   - type: vless
-    name: "[8180]"
-    server: 31.76.45.163
+    name: 4Jadi-bd8dcc03c7
+    server: app-mi-28.spbstudentlife.com
     port: 443
-    uuid: fbc6b9d3-92fe-4937-9e73-5a9a75263a9c
+    uuid: 090da6a8-69f7-4b49-8af9-a8f8bfb07f17
+    udp: true
+    tls: true
+    client-fingerprint: randomized
+    servername: assets-mi-28.spbstudentlife.com
+    reality-opts:
+      public-key: VpHiR2qy9ielGf500Cp5S_e9eDR_of2dthqe7bNflRk
+      short-id: 1fcb15860699f6b1
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-724c92b333
+    server: app-mi-27.spbstudentlife.com
+    port: 443
+    uuid: 0cf8e402-e801-4aeb-9b7a-00a933f9f1c1
+    udp: true
+    tls: true
+    client-fingerprint: random
+    servername: assets-mi-27.spbstudentlife.com
+    reality-opts:
+      public-key: kInywP138eVlHbS7wodX2Q_R1OC0JdViypEeguSvpQ0
+      short-id: 33e6fe7545082926
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-a020cf8e83
+    server: mirror.embrofree.org
+    port: 443
+    uuid: 713142c9-ad09-4894-b35c-645423f3f6c9
     udp: true
     tls: true
     client-fingerprint: chrome
@@ -18,13 +46,13 @@ proxies:
       public-key: wfp4jyEksrozyS739zqIsNXySoqeEVtaQlVmeNeLp28
     xudp: true
   - type: vless
-    name: 4Kian-1b59f5c6b1
+    name: 4Jadi-0ff0ffb75e
     server: 2.27.122.255
     port: 443
     uuid: e307f400-d65e-4afd-bfe2-9a54deca5678
     udp: true
     tls: true
-    client-fingerprint: qq
+    client-fingerprint: chrome
     servername: sun9-37.userapi.com
     reality-opts:
       public-key: Uig-31Ux76EreEvx8Ntb0BwS1TkUGbu0LcsQsiAH6wg
@@ -45,18 +73,24 @@ proxies:
       short-id: d52d3ecf49447c2a
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Jadi-c47995294c
-    server: 31.76.45.163
+  - type: vmess
+    name: 4Jadi-1d234c6142
+    server: 2.27.16.177
     port: 443
-    uuid: fbc6b9d3-92fe-4937-9e73-5a9a75263a9c
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: dl-cdn.alpinelinux.org
-    reality-opts:
-      public-key: wfp4jyEksrozyS739zqIsNXySoqeEVtaQlVmeNeLp28
     xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: renderer-stream-2-62.mirra.now
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
   - type: vmess
     name: 4Kian-94c1f32033
     server: 2.27.16.177
@@ -79,11 +113,13 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Nika-e93f8cb13a
-      - "[8180]"
-      - 4Kian-1b59f5c6b1
+      - 4Jadi-1faac3390d
+      - 4Jadi-bd8dcc03c7
+      - 4Mohsen-724c92b333
+      - 4Kian-a020cf8e83
+      - 4Jadi-0ff0ffb75e
       - 4Kian-7e2e7f98ac
-      - 4Jadi-c47995294c
+      - 4Jadi-1d234c6142
       - 4Kian-94c1f32033
   - name: Auto
     type: url-test
@@ -91,11 +127,13 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-e93f8cb13a
-      - "[8180]"
-      - 4Kian-1b59f5c6b1
+      - 4Jadi-1faac3390d
+      - 4Jadi-bd8dcc03c7
+      - 4Mohsen-724c92b333
+      - 4Kian-a020cf8e83
+      - 4Jadi-0ff0ffb75e
       - 4Kian-7e2e7f98ac
-      - 4Jadi-c47995294c
+      - 4Jadi-1d234c6142
       - 4Kian-94c1f32033
 rules:
   - MATCH,Proxy

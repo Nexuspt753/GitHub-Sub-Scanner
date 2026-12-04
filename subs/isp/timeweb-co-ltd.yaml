@@ -1,26 +1,12 @@
 proxies:
   - type: vless
-    name: 4FreeIran-1b76005c95
-    server: 188.225.45.237
-    port: 443
-    uuid: 34899740-16ab-4f8a-bc13-051cf6f62a86
-    udp: true
-    tls: true
-    client-fingerprint: ios
-    servername: wl.tw.daugava-analytics.com
-    reality-opts:
-      public-key: YZtDA-Mz6GSlPnrhnQkSpzj8TSaGDcMjukrGI_xFg1Y
-      short-id: d9c79602
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Mohsen-84f181d3d8
+    name: VPsave
     server: 188.225.44.208
     port: 443
     uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
     udp: true
     tls: true
-    client-fingerprint: edge
+    client-fingerprint: chrome
     alpn:
       - h2
       - http/1.1
@@ -29,20 +15,85 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 🇳🇱
+    server: 188.225.44.208
+    port: 443
+    uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: origin.dgmasterai.org
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Jadi-c2232dcb8a
+    server: 188.225.44.208
+    port: 443
+    uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    alpn:
+      - h2
+      - http/1.1
+    servername: origin.dgmasterai.org
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Kian-8a8353cc05
+    server: 188.225.44.208
+    port: 443
+    uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: origin.dgmasterai.org
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Sarina-1dc45ca859
+    server: youtube.nextgameworld.org
+    port: 8443
+    uuid: d36e4732-827a-4816-82d2-9645b3b8cc7b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: youtube.nextgameworld.org
+    reality-opts:
+      public-key: gB2cBLYdjTa_nNn3-x5HV8MWRsyWpXXeDSQjNkn-lW8
+      short-id: 91b7c3a4e6d2f058
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-1b76005c95
-      - 4Mohsen-84f181d3d8
+      - VPsave
+      - 🇳🇱
+      - 4Jadi-c2232dcb8a
+      - 4Kian-8a8353cc05
+      - 4Sarina-1dc45ca859
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-1b76005c95
-      - 4Mohsen-84f181d3d8
+      - VPsave
+      - 🇳🇱
+      - 4Jadi-c2232dcb8a
+      - 4Kian-8a8353cc05
+      - 4Sarina-1dc45ca859
 rules:
   - MATCH,Proxy

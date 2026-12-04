@@ -1,0 +1,62 @@
+proxies:
+  - type: vless
+    name: 4Nika-e243796128
+    server: 200.102.178.158
+    port: 443
+    uuid: ae014c9d-b53d-493c-a7f3-341688d8cbc1
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: heron-vault.cdn.cachefleet.com
+    reality-opts:
+      public-key: 98AVTYtptt4oodWPgSJpXy2LrW1HdPlgt0cPfeeccSI
+      short-id: 206ea660
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-60b3a4d0a8
+    server: 201.24.204.71
+    port: 443
+    uuid: ae014c9d-b53d-493c-a7f3-341688d8cbc1
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: quill-marsh.cdn.cachefleet.com
+    reality-opts:
+      public-key: xSdOk3W0M_3Cnu8rPipYoiwnw1DOkv8DfHwVLuAGMBA
+      short-id: 1cbb10b8b9e1b4b8
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-87ecec5a23
+    server: 191.44.19.47
+    port: 443
+    uuid: f23c07c3-d266-4979-883e-53b18e979293
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: lark-thicket.cdn.cachefleet.com
+    reality-opts:
+      public-key: LcxpMyEhHOnoLDsGE8eY8ucHbZ2oByGihDGBnYpH_yo
+      short-id: 43e3261006bf44b2
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-e243796128
+      - 4Sarina-60b3a4d0a8
+      - 4Kian-87ecec5a23
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-e243796128
+      - 4Sarina-60b3a4d0a8
+      - 4Kian-87ecec5a23
+rules:
+  - MATCH,Proxy

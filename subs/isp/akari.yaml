@@ -1,5 +1,14 @@
 proxies:
   - type: vless
+    name: VPsave
+    server: 64.178.113.127
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
+  - type: vless
     name: 4Nika-503784a302
     server: 64.178.113.127
     port: 443
@@ -16,6 +25,21 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: jp3.yohototo.top
   - type: vless
+    name: 4FreeIran-11729a06e3
+    server: 64.178.113.127
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: unsafe
+    servername: jp3.yohototo.top
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /tyxyws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
     name: 4Mohsen-3d5dedf7cd
     server: 64.178.113.127
     port: 443
@@ -31,20 +55,35 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: jp3.yohototo.top
+  - type: vless
+    name: 4Sarina-74cf06fc9b
+    server: 64.178.113.127
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - VPsave
       - 4Nika-503784a302
+      - 4FreeIran-11729a06e3
       - 4Mohsen-3d5dedf7cd
+      - 4Sarina-74cf06fc9b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - VPsave
       - 4Nika-503784a302
+      - 4FreeIran-11729a06e3
       - 4Mohsen-3d5dedf7cd
+      - 4Sarina-74cf06fc9b
 rules:
   - MATCH,Proxy

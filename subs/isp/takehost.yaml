@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-c2f917bba0
+    server: into.djflex.pro
+    port: 443
+    uuid: afc04cfb-eb45-4569-bcf6-81b779e6c478
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: into.djflex.pro
+    reality-opts:
+      public-key: pxT7JJMwrjNSS31Eo8jvR1a7yswzA6VEpVj8Q8NxDRg
+      short-id: a18f2ddd1a829039
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-c2f917bba0
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-c2f917bba0
+rules:
+  - MATCH,Proxy

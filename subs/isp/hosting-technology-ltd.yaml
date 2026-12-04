@@ -5,12 +5,20 @@ proxies:
     port: 9447
     password: 6260affa-b5c5-4bf5-9968-a172032ffd5d
     sni: hy-chi.velo-vpn.org
+  - type: vless
+    name: 4Jadi-50b9ded70e
+    server: 45.150.36.111
+    port: 443
+    uuid: 810d2d46-81e4-4a3a-a9e5-0ce91983b8ed
+    udp: true
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4FreeIran-2bcdbbcc61
+      - 4Jadi-50b9ded70e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -18,5 +26,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4FreeIran-2bcdbbcc61
+      - 4Jadi-50b9ded70e
 rules:
   - MATCH,Proxy
