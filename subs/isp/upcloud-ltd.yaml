@@ -14,25 +14,17 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: "[8950]"
-    server: Fast.jexmuk.ir
-    port: 30224
-    uuid: 8c0310fe-2516-422f-8464-fbca2d5c53bd
+    name: vless
+    server: 94.237.83.139
+    port: 443
+    uuid: V2XNET-V2XNET
     udp: true
-    xudp: true
-  - type: vless
-    name: ᴛᴇʟᴇɢʀᴀᴍ
-    server: Fast.jexmuk.ir
-    port: 30224
-    uuid: 8c0310fe-2516-422f-8464-fbca2d5c53bd
-    udp: true
-    xudp: true
-  - type: vless
-    name: 🇳🇱236367
-    server: Fast.jexmuk.ir
-    port: 30224
-    uuid: 8c0310fe-2516-422f-8464-fbca2d5c53bd
-    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h3
+      - h2
+      - http/1.1
     xudp: true
   - type: vless
     name: awlix_ir
@@ -42,42 +34,28 @@ proxies:
     udp: true
     xudp: true
   - type: vless
-    name: 4Sarina-00e66f1eb4
-    server: Fast.jexmuk.ir
-    port: 30224
-    uuid: 8c0310fe-2516-422f-8464-fbca2d5c53bd
-    udp: true
-    xudp: true
-  - type: vless
-    name: 4Sarina-7b1bfc2c8a
-    server: 87.58.159.20
+    name: 4Jadi-740fd1a1ca
+    server: 94.237.100.66
     port: 443
-    uuid: awlix_ir
+    uuid: 856ddc7d-8d08-47d8-8a6b-eb7693653fc8
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.ormilabs.com
+    reality-opts:
+      public-key: 9Ibwd-bQncO3Me_cbkSdttcSLOJW16MBGYGx2VHUlwI
+      short-id: ad429430
+    flow: xtls-rprx-vision
     xudp: true
-  - type: vmess
-    name: 4FreeIran-79b17dfc15
-    server: Fast.jexmuk.ir
-    port: 16176
-    uuid: b28bfd04-0b91-4bfb-ab88-4d5c33fd1131
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Nika-da3ac28398
-      - "[8950]"
-      - ᴛᴇʟᴇɢʀᴀᴍ
-      - 🇳🇱236367
+      - vless
       - awlix_ir
-      - 4Sarina-00e66f1eb4
-      - 4Sarina-7b1bfc2c8a
-      - 4FreeIran-79b17dfc15
+      - 4Jadi-740fd1a1ca
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -85,12 +63,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-da3ac28398
-      - "[8950]"
-      - ᴛᴇʟᴇɢʀᴀᴍ
-      - 🇳🇱236367
+      - vless
       - awlix_ir
-      - 4Sarina-00e66f1eb4
-      - 4Sarina-7b1bfc2c8a
-      - 4FreeIran-79b17dfc15
+      - 4Jadi-740fd1a1ca
 rules:
   - MATCH,Proxy

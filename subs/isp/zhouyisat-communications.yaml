@@ -12,6 +12,20 @@ proxies:
       public-key: kywFawUMdrkYb_SQBl2b-rFANJw_2u1_W_ubb9FX61Y
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-cfd8010737
+    server: 185.194.29.222
+    port: 443
+    uuid: d94fc5c6-f0b6-4e7a-ade3-bafd43207d0e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: kan.shtormovoy.online
+    reality-opts:
+      public-key: LNpSD3-_dlzOblmmhvVJDhWGHQuWnNbgYfQAm97vYSA
+      short-id: 4a5ef9e5f531b7f7
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vmess
     name: 4Sarina-93665ccc41
     server: 147.45.125.231
@@ -47,14 +61,34 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: renderer-stream-2-62.mirra.now
+  - type: vmess
+    name: 4Mohsen-5cf4452373
+    server: 147.45.125.231
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: renderer-stream-2-62.mirra.now
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-0d218c0a6d
+      - 4Mohsen-cfd8010737
       - 4Sarina-93665ccc41
       - 4Nika-23a4b79f1d
+      - 4Mohsen-5cf4452373
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -62,7 +96,9 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-0d218c0a6d
+      - 4Mohsen-cfd8010737
       - 4Sarina-93665ccc41
       - 4Nika-23a4b79f1d
+      - 4Mohsen-5cf4452373
 rules:
   - MATCH,Proxy

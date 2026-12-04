@@ -1,5 +1,21 @@
 proxies:
   - type: vmess
+    name: 🇦🇪AE-185.215.235.21-0031
+    server: 185.215.235.21
+    port: 80
+    uuid: b831381d-6324-4d53-ad4f-8cda48b30811
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /graphql
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: koochehpas.com
+  - type: vmess
     name: 4FreeIran-61d53c565f
     server: 185.215.235.21
     port: 80
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 🇦🇪AE-185.215.235.21-0031
       - 4FreeIran-61d53c565f
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 🇦🇪AE-185.215.235.21-0031
       - 4FreeIran-61d53c565f
 rules:
   - MATCH,Proxy

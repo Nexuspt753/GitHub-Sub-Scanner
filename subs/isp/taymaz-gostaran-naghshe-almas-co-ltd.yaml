@@ -1,5 +1,33 @@
 proxies:
   - type: vless
+    name: mehrosaboran
+    server: de.trackless.sbs
+    port: 19444
+    uuid: 35cc6f82-09f0-4890-841b-7e44355705a4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: gU7zZLaPvCNsgvu4DFSo7K6wD47Al2IWDqtHCjkKyXs
+      short-id: 44ae4d30a085848f
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-28c16c46fc
+    server: de.trackless.sbs
+    port: 19444
+    uuid: 35cc6f82-09f0-4890-841b-7e44355705a4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: gU7zZLaPvCNsgvu4DFSo7K6wD47Al2IWDqtHCjkKyXs
+      short-id: 44ae4d30a085848f
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-b2395d6cd2
     server: ir2.cryptojakiro.com
     port: 443
@@ -15,33 +43,22 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: ir2.cryptojakiro.com
-  - type: vless
-    name: 4FreeIran-0ec94924d4
-    server: res.akatsukiforever.ir
-    port: 13527
-    uuid: e6a64c39-e060-432d-a2b2-293ae4603269
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: tarh.ir
-    reality-opts:
-      public-key: 8QmF0Oj66Z4XEKma3dd191mB9Xjcg7PEzw7_FD0BF04
-      short-id: 5fc57142
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - mehrosaboran
+      - 4FreeIran-28c16c46fc
       - 4Kian-b2395d6cd2
-      - 4FreeIran-0ec94924d4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - mehrosaboran
+      - 4FreeIran-28c16c46fc
       - 4Kian-b2395d6cd2
-      - 4FreeIran-0ec94924d4
 rules:
   - MATCH,Proxy

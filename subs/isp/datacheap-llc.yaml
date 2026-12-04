@@ -13,12 +13,26 @@ proxies:
       short-id: f847646adc2b82fe
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-05350f537b
+    server: 212.115.55.88
+    port: 8443
+    uuid: ccfeb51c-4d82-498c-a35a-d5681e2e17ef
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: lesnoy-cherdak.duckdns.org
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-c1f655c6ce
+      - 4Jadi-05350f537b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +40,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-c1f655c6ce
+      - 4Jadi-05350f537b
 rules:
   - MATCH,Proxy

@@ -1,72 +1,23 @@
 proxies:
   - type: ss
-    name: 4Kian-52cd7490ec
-    server: 63.177.252.242
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-    udp: true
-  - type: ss
     name: 4Mohsen-618bbae1bd
     server: 16.171.44.134
     port: 443
     cipher: 2022-blake3-aes-256-gcm
     password: k8IgRTFAIZdpbdRBVtNQpsYvc9ey30MXxTXzjhRs0Uw=:HaUACYvs7z4EUqvZCtOryKvG02thRCZezfzusIfPlMQ=
     udp: true
-  - type: vmess
-    name: 4Jadi-f6d0a02b6c
-    server: g03.jp06-jz-vm0.entry.fr0528.art
-    port: 28785
-    uuid: a85150ba-dae3-3055-8984-700faca4d576
-    alterId: 1
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-  - type: vmess
-    name: 4Sarina-2ba4414ef3
-    server: ou44bxs-g04.jp06-jz-vm0.entry.fr0528.art
-    port: 28786
-    uuid: d687b024-a5cf-3433-8d06-1c99e2e28821
-    alterId: 1
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: ou44bxs-g04.jp06-jz-vm0.entry.fr0528.art
-  - type: vmess
-    name: 4Sarina-d9026c7402
-    server: zr2fteh-g03.jp06-jz-vm0.entry.fr0528.art
-    port: 28785
-    uuid: 9b46460c-cc69-30a9-be58-73ddd1d9dff9
-    alterId: 1
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-52cd7490ec
       - 4Mohsen-618bbae1bd
-      - 4Jadi-f6d0a02b6c
-      - 4Sarina-2ba4414ef3
-      - 4Sarina-d9026c7402
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-52cd7490ec
       - 4Mohsen-618bbae1bd
-      - 4Jadi-f6d0a02b6c
-      - 4Sarina-2ba4414ef3
-      - 4Sarina-d9026c7402
 rules:
   - MATCH,Proxy

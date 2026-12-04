@@ -12,38 +12,43 @@ proxies:
       - ""
     xudp: true
   - type: vless
-    name: 4Mohsen-6303966592
-    server: cdn.oldertown.ru
-    port: 443
-    uuid: 29777784-b5ad-4e2a-be7b-335f033ab97c
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - h2
-      - ""
-    xudp: true
-  - type: vless
-    name: 4Mohsen-39567b9391
+    name: 4Mohsen-05d21fa7a5
     server: 153.51.181.39
-    port: 8561
+    port: 8452
     uuid: 45e72885-29f1-4c0c-9438-25bf94be843f
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: www.ibm.com
-    reality-opts:
-      public-key: xvFyIg7ImBZcww1UlqQJiO4sg1j3xwymwxWKeQcXk2M
-      short-id: 6441b4de
+    client-fingerprint: edge
+    servername: audio.plumstatic.com
     xudp: true
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Nika-594f8c4d60
+    server: 153.51.181.39
+    port: 8456
+    uuid: 45e72885-29f1-4c0c-9438-25bf94be843f
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: upload.plumstatic.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - vless
-      - 4Mohsen-6303966592
-      - 4Mohsen-39567b9391
+      - 4Mohsen-05d21fa7a5
+      - 4Nika-594f8c4d60
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -51,7 +56,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - vless
-      - 4Mohsen-6303966592
-      - 4Mohsen-39567b9391
+      - 4Mohsen-05d21fa7a5
+      - 4Nika-594f8c4d60
 rules:
   - MATCH,Proxy

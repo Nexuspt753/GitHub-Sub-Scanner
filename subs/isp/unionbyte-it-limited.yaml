@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Jadi-dc2b1b311f
+    server: home-2.searchwork.app
+    port: 443
+    uuid: 24073efa-b561-4a0f-bc4c-7ef4e73f641c
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: home-2.searchwork.app
+    reality-opts:
+      public-key: QnBrBKlId-pVR4oCrANFkAS3qsvmL3lBd-yU6VyYHC4
+      short-id: 6ba85179e30d4fc2
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-acf63c3693
     server: home-3.searchwork.app
     port: 443
@@ -18,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Jadi-dc2b1b311f
       - 4Kian-acf63c3693
   - name: Auto
     type: url-test
@@ -25,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-dc2b1b311f
       - 4Kian-acf63c3693
 rules:
   - MATCH,Proxy

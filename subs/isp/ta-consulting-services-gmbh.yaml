@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Nika-66a235fb01
+    server: 163.245.60.3
+    port: 443
+    uuid: 27ea0bfc-e099-11f1-a749-8a71e77944a2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: tiktok.transitbp2systems.com
+    reality-opts:
+      public-key: KLzMAwtvCSgC-4GcEDQ56HPcUeskcVEWdyZLwxULnyU
+      short-id: e34fbbe0114a2ae9
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-66a235fb01
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-66a235fb01
+rules:
+  - MATCH,Proxy

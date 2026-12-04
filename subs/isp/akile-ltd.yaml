@@ -1,5 +1,11 @@
 proxies:
   - type: hysteria2
+    name: 4Kian-75722d8ef8
+    server: 156.246.93.237
+    port: 443
+    password: 36187bef1c708c82fd4099b9d70116ffd8c0f1f5bfd19cbb319eeb67899714f6
+    sni: jpk.wentibuxiaobuda.xyz
+  - type: hysteria2
     name: 4Kian-29cd78d605
     server: jpk.wentibuxiaobuda.xyz
     port: 443
@@ -17,7 +23,16 @@ proxies:
     sni: fre.guren1.me
     skip-cert-verify: true
   - type: trojan
-    name: 4Sarina-8080de7089
+    name: VPsave
+    server: t29.emnode.top
+    port: 3232
+    password: afb659e0-ffab-471e-b682-696f8c5b3c47
+    udp: true
+    tls: true
+    sni: t29.emnode.top
+    client-fingerprint: chrome
+  - type: trojan
+    name: 4Nika-360289516f
     server: t21.emnode.top
     port: 8773
     password: afb659e0-ffab-471e-b682-696f8c5b3c47
@@ -26,7 +41,7 @@ proxies:
     sni: t21.emnode.top
     client-fingerprint: chrome
   - type: trojan
-    name: 4Sarina-65d34bfea7
+    name: 4Sarina-84ce9e6a11
     server: t29.emnode.top
     port: 3232
     password: afb659e0-ffab-471e-b682-696f8c5b3c47
@@ -48,28 +63,68 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Nika-f7aa5dc1ff
+    server: 45.196.233.233
+    port: 8443
+    uuid: b69cf773-da16-486e-afce-a45b94f998b3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-wj1gsa.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /flow=fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-wj1gsa.pages.dev
+  - type: vless
+    name: 4FreeIran-c7b989be54
+    server: 83.147.14.62
+    port: 8443
+    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: v3-duz.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: v3-duz.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Kian-75722d8ef8
       - 4Kian-29cd78d605
       - 4Jadi-f3caa937ec
       - 4Jadi-9978c8c13a
-      - 4Sarina-8080de7089
-      - 4Sarina-65d34bfea7
+      - VPsave
+      - 4Nika-360289516f
+      - 4Sarina-84ce9e6a11
       - 4Kian-378ef8aefe
+      - 4Nika-f7aa5dc1ff
+      - 4FreeIran-c7b989be54
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-75722d8ef8
       - 4Kian-29cd78d605
       - 4Jadi-f3caa937ec
       - 4Jadi-9978c8c13a
-      - 4Sarina-8080de7089
-      - 4Sarina-65d34bfea7
+      - VPsave
+      - 4Nika-360289516f
+      - 4Sarina-84ce9e6a11
       - 4Kian-378ef8aefe
+      - 4Nika-f7aa5dc1ff
+      - 4FreeIran-c7b989be54
 rules:
   - MATCH,Proxy

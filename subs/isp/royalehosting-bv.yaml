@@ -1,33 +1,5 @@
 proxies:
   - type: vless
-    name: 4Jadi-04e69ef16b
-    server: table.proxify.cloud
-    port: 8443
-    uuid: 00ca08e0-1fc9-4c61-81f4-0ecadd08895c
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: table.proxify.cloud
-    reality-opts:
-      public-key: G1jni-qs70AO_xtKlI7xtW1KWYZnirl2JgtnmbOMrHg
-      short-id: 062a4b812f7bf035
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Mohsen-4df79377f1
-    server: table.proxify.cloud
-    port: 8444
-    uuid: 00ca08e0-1fc9-4c61-81f4-0ecadd08895c
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: table.proxify.cloud
-    reality-opts:
-      public-key: G1jni-qs70AO_xtKlI7xtW1KWYZnirl2JgtnmbOMrHg
-      short-id: 062a4b812f7bf035
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4FreeIran-1e8221f26a
     server: 45.141.202.71
     port: 443
@@ -64,6 +36,24 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: files.tehnoshelf.site
   - type: vless
+    name: 4Jadi-252a040dbd
+    server: files.tehnoshelf.site
+    port: 443
+    uuid: fb16afe0-72d9-4ed0-ae6d-5a7c393cc317
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - http/1.1
+    servername: files.tehnoshelf.site
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /assets/chunk/B6SoHNtPNX8s
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: files.tehnoshelf.site
+  - type: vless
     name: 4Mohsen-9108844de0
     server: media.tehnoshelf.site
     port: 443
@@ -86,10 +76,9 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Jadi-04e69ef16b
-      - 4Mohsen-4df79377f1
       - 4FreeIran-1e8221f26a
       - 4Mohsen-b74980d194
+      - 4Jadi-252a040dbd
       - 4Mohsen-9108844de0
   - name: Auto
     type: url-test
@@ -97,10 +86,9 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-04e69ef16b
-      - 4Mohsen-4df79377f1
       - 4FreeIran-1e8221f26a
       - 4Mohsen-b74980d194
+      - 4Jadi-252a040dbd
       - 4Mohsen-9108844de0
 rules:
   - MATCH,Proxy

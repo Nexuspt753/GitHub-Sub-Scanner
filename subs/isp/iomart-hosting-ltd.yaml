@@ -1,32 +1,32 @@
 proxies:
-  - type: ss
-    name: 4Nika-309b023fd9
-    server: 82.145.63.22
-    port: 18667
-    cipher: aes-128-gcm
-    password: bZndo716esIr4jQ1QvBPjFSPJhSmjZ/v
+  - type: vless
+    name: 4Sarina-76fa77f491
+    server: 87.117.205.16
+    port: 443
+    uuid: fda89998-7e9a-4494-857a-cd0d00661b58
     udp: true
-  - type: ss
-    name: 4Kian-a1f14060e7
-    server: 82.145.63.26
-    port: 18671
-    cipher: aes-128-gcm
-    password: bZndo716esIr4jQ1QvBPjFSPJhSmjZ/v
-    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: uk1.connectsuite.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /cdn-cgi/ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: uk1.connectsuite.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-309b023fd9
-      - 4Kian-a1f14060e7
+      - 4Sarina-76fa77f491
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-309b023fd9
-      - 4Kian-a1f14060e7
+      - 4Sarina-76fa77f491
 rules:
   - MATCH,Proxy

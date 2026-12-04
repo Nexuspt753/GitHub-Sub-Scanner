@@ -1,25 +1,32 @@
 proxies:
-  - type: trojan
-    name: 4Mohsen-fcd72db180
-    server: 37.156.46.29
+  - type: vless
+    name: 4Sarina-9fbf6aa4bc
+    server: 83.228.193.229
     port: 443
-    password: Masir_Sefid
+    uuid: 9be9e1e4-d1fc-4423-b22d-cd07a4381acb
     udp: true
     tls: true
-    sni: store.steampowered.com
-    client-fingerprint: chrome
+    client-fingerprint: random
+    servername: cj1-e06.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: cj1-e06.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-fcd72db180
+      - 4Sarina-9fbf6aa4bc
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-fcd72db180
+      - 4Sarina-9fbf6aa4bc
 rules:
   - MATCH,Proxy

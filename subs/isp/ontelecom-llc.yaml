@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-c85631165a
+    server: in.onespring.site
+    port: 443
+    uuid: 3376daaf-b3bc-4e57-8061-f006d62ec863
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: in.onespring.site
+    reality-opts:
+      public-key: meO9OFKCOtBeGRyE0dUW-GngmC8o7w8mM0At4EO2sjY
+      short-id: ae6fd740d72b
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-c85631165a
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-c85631165a
+rules:
+  - MATCH,Proxy

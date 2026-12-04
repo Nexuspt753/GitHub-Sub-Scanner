@@ -1,32 +1,50 @@
 proxies:
   - type: vless
-    name: 4FreeIran-06797ce2d2
-    server: 103.116.7.10
-    port: 2053
-    uuid: 50414e45-4c5f-5a45-5553-9c45f3fee7fb
+    name: 4Nika-6dde247b64
+    server: 103.116.7.100
+    port: 2087
+    uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
     udp: true
     tls: true
-    client-fingerprint: unsafe
-    servername: dzzxiyeku44s.mahdihonarvar5.workers.dev
+    client-fingerprint: chrome
+    servername: proxy-1cu.pages.dev
     xudp: true
     network: ws
     ws-opts:
-      path: /stream/PANEL_ZEUS/9c45f3fee7fb
+      path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: dzzxiyeku44s.mahdihonarvar5.workers.dev
+        Host: proxy-1cu.pages.dev
+  - type: vless
+    name: 4Sarina-646bb7b64e
+    server: 103.116.7.220
+    port: 2096
+    uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: proxy-34l.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: proxy-34l.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-06797ce2d2
+      - 4Nika-6dde247b64
+      - 4Sarina-646bb7b64e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-06797ce2d2
+      - 4Nika-6dde247b64
+      - 4Sarina-646bb7b64e
 rules:
   - MATCH,Proxy
