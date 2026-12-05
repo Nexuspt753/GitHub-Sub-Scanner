@@ -1,32 +1,29 @@
 proxies:
   - type: vless
-    name: 4Mohsen-849d23958b
-    server: al.spirako.com
-    port: 11443
-    uuid: 081cd1d2-4a06-440b-b68a-1472a6aa69f1
+    name: 4Mohsen-8a80af3b42
+    server: vpn-4b16.al1.wcloud.pw
+    port: 443
+    uuid: 012c68c0-8f80-4f42-a6c3-1c30b775c2c1
     udp: true
     tls: true
-    client-fingerprint: random
-    servername: apple.com
+    client-fingerprint: chrome
+    servername: vpn-4b16.al1.wcloud.pw
     reality-opts:
-      public-key: 6O73fxypVjH5qAMVuiYdTGTpj7msRqGBNO0dqqYiaxU
-      short-id: b113695e78b48185
+      public-key: OFBslJZsRDzVsaHWZm2GiT6HcLaP8rMfaHIjWUXQ1x0
+      short-id: dcbb245cace3e01e
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-849d23958b
+      - 4Mohsen-8a80af3b42
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-849d23958b
+      - 4Mohsen-8a80af3b42
 rules:
   - MATCH,Proxy

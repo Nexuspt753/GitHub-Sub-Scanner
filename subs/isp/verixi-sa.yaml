@@ -13,6 +13,32 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
+    name: 4Kian-17b9268286
+    server: 109.69.218.197
+    port: 8443
+    uuid: 645710cd-317d-420b-bb07-db6620cc65d0
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: fern-quarry.cdn.cachefleet.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Nika-913df62fa6
+    server: 109.69.218.75
+    port: 443
+    uuid: 645710cd-317d-420b-bb07-db6620cc65d0
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: juniper-flats.cdn.cachefleet.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4Sarina-a8821dfea4
     server: 109.69.218.75
     port: 443
@@ -31,6 +57,8 @@ proxy-groups:
     proxies:
       - Auto
       - 4Nika-172f07114a
+      - 4Kian-17b9268286
+      - 4Nika-913df62fa6
       - 4Sarina-a8821dfea4
   - name: Auto
     type: url-test
@@ -39,6 +67,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-172f07114a
+      - 4Kian-17b9268286
+      - 4Nika-913df62fa6
       - 4Sarina-a8821dfea4
 rules:
   - MATCH,Proxy

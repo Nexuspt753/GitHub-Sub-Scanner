@@ -12,13 +12,25 @@ proxies:
       - ""
     xudp: true
   - type: vless
-    name: 4Mohsen-05d21fa7a5
+    name: 4Mohsen-6303966592
+    server: cdn.oldertown.ru
+    port: 443
+    uuid: 29777784-b5ad-4e2a-be7b-335f033ab97c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - ""
+    xudp: true
+  - type: vless
+    name: 4Jadi-8877ff81ed
     server: 153.51.181.39
     port: 8452
     uuid: 45e72885-29f1-4c0c-9438-25bf94be843f
     udp: true
     tls: true
-    client-fingerprint: edge
+    client-fingerprint: android
     servername: audio.plumstatic.com
     xudp: true
     network: ws
@@ -41,14 +53,23 @@ proxies:
       path: /ws
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4FreeIran-600650701f
+    server: 188.72.112.1
+    port: 443
+    uuid: 8af1ac56-283b-4fc5-bb33-6892498a0592
+    udp: true
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - vless
-      - 4Mohsen-05d21fa7a5
+      - 4Mohsen-6303966592
+      - 4Jadi-8877ff81ed
       - 4Nika-594f8c4d60
+      - 4FreeIran-600650701f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -56,7 +77,9 @@ proxy-groups:
     tolerance: 100
     proxies:
       - vless
-      - 4Mohsen-05d21fa7a5
+      - 4Mohsen-6303966592
+      - 4Jadi-8877ff81ed
       - 4Nika-594f8c4d60
+      - 4FreeIran-600650701f
 rules:
   - MATCH,Proxy

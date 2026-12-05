@@ -1,32 +1,44 @@
 proxies:
   - type: vless
-    name: 4Sarina-4dab5af633
-    server: 93.183.87.85
-    port: 24446
-    uuid: 88281d02-b387-4fe3-918e-26ed331e6d08
+    name: 4Mohsen-1479f509ad
+    server: 93.183.86.241
+    port: 443
+    uuid: 8dfe0fdd-dceb-40f4-84ad-8bd700f35a52
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: willow.cdn.cachefleet.com
+    client-fingerprint: firefox
+    servername: maple-cove.cdn.cachefleet.com
     reality-opts:
-      public-key: w9JCByLSU3NGciCv2iceOz4TRL4swv8jfIAYoaKSyEw
-      short-id: a0938b702257f780
+      public-key: KOgPteoWEwtVtykS2FGV5NHdZw6197VzbITPGkUJDBQ
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+  - type: vless
+    name: 4Kian-8a224dc482
+    server: 93.183.86.241
+    port: 443
+    uuid: b4ade6a0-6a54-4d5d-a991-7030e4620796
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: maple-cove.cdn.cachefleet.com
+    reality-opts:
+      public-key: KOgPteoWEwtVtykS2FGV5NHdZw6197VzbITPGkUJDBQ
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-4dab5af633
+      - 4Mohsen-1479f509ad
+      - 4Kian-8a224dc482
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-4dab5af633
+      - 4Mohsen-1479f509ad
+      - 4Kian-8a224dc482
 rules:
   - MATCH,Proxy

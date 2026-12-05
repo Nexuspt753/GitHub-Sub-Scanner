@@ -1,30 +1,40 @@
 proxies:
+  - type: hysteria2
+    name: 4Jadi-8ff6074b5d
+    server: 37.153.71.79
+    port: 4443
+    password: 5db78e15-0491-4c6f-a51e-1428bd7fcfcd
+    sni: ge-beer.fantoff.online
   - type: vless
-    name: 4Kian-8bdd5a108f
-    server: 185.11.246.176
-    port: 443
-    uuid: 05c5d8e4-1cf2-4352-97cb-5f1f079ab282
+    name: 4FreeIran-4bc5f63417
+    server: 37.153.71.79
+    port: 8443
+    uuid: 5db78e15-0491-4c6f-a51e-1428bd7fcfcd
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: www.sravni.ru
+    servername: ge-beer.fantoff.online
     reality-opts:
-      public-key: skQrUvqTYNsmUQiEFd2ySa94etOjlEQz6JbHwtgRclk
-      short-id: a182319d
-    flow: xtls-rprx-vision
+      public-key: 2VDvK_MUMJQou2QHniofZOKRHcslWrJ6wtblKf2AilY
+      short-id: 7f2e9c4b1a8d6e55
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-8bdd5a108f
+      - 4Jadi-8ff6074b5d
+      - 4FreeIran-4bc5f63417
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-8bdd5a108f
+      - 4Jadi-8ff6074b5d
+      - 4FreeIran-4bc5f63417
 rules:
   - MATCH,Proxy

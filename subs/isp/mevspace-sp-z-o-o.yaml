@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: VPsave
+    server: 80.47.20.4
+    port: 443
+    uuid: 67629a1d-be59-4aed-b37d-b540848b84cd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: images.happylumenplot.org
+    reality-opts:
+      public-key: rJX1BTUJa7hJtmw2W_KqqI0S6wlE5kJqPUWEGceQe0A
+      short-id: 24fc9fbbc46338ea
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4FreeIran-1ff59d02f2
     server: 80.47.13.56
     port: 443
@@ -48,19 +64,35 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: 4FreeIran-0c12eb868c
-    server: yollower.gorec.lol
-    port: 2053
-    uuid: a4954b9e-c987-44f6-b11d-85b22a8f27bd
+    name: 4Jadi-387eb01195
+    server: 185.16.39.146
+    port: 443
+    uuid: b8df1aa6-2e6e-4e19-86ad-c288bda77a0e
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: yollower.gorec.lol
+    servername: app.velunio.pl
     reality-opts:
-      public-key: 5bEL420yqlAH1aSp_O5JCGMpts-QH9ZVXBcnN1TXnzc
-      short-id: 1533df6308386b5a
+      public-key: NsML9c2UwC-Xz4mndUdg43U-tlmzMkFN5hvsEi3Tbk0
+      short-id: d7acd5d92a2ad340
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-5207e9ee2c
+    server: 185.16.39.146
+    port: 45653
+    uuid: b8df1aa6-2e6e-4e19-86ad-c288bda77a0e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: panel.velunio.pl
+    reality-opts:
+      public-key: NsML9c2UwC-Xz4mndUdg43U-tlmzMkFN5hvsEi3Tbk0
+      short-id: d7acd5d92a2ad340
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
   - type: vless
     name: 4Mohsen-8cf86f913a
     server: 80.47.18.60
@@ -75,26 +107,45 @@ proxies:
       short-id: 6f0091ebe3029ebb
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Nika-a0effa81ff
+    server: 212.23.222.77
+    port: 444
+    uuid: fbce4f11-5db9-4e72-8e03-da2e5f72097d
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: mostmev1.loneliumvpn.click
+    reality-opts:
+      public-key: VJR4bhX3qgGo2j_-KLn3SMPXqMySMgnq3rof7Bk8TRg
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - VPsave
       - 4FreeIran-1ff59d02f2
       - 4Kian-fc6f89fec8
       - 4Mohsen-cdee19ad3f
-      - 4FreeIran-0c12eb868c
+      - 4Jadi-387eb01195
+      - 4Sarina-5207e9ee2c
       - 4Mohsen-8cf86f913a
+      - 4Nika-a0effa81ff
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - VPsave
       - 4FreeIran-1ff59d02f2
       - 4Kian-fc6f89fec8
       - 4Mohsen-cdee19ad3f
-      - 4FreeIran-0c12eb868c
+      - 4Jadi-387eb01195
+      - 4Sarina-5207e9ee2c
       - 4Mohsen-8cf86f913a
+      - 4Nika-a0effa81ff
 rules:
   - MATCH,Proxy

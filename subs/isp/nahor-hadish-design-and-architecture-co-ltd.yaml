@@ -1,26 +1,34 @@
 proxies:
-  - type: vmess
-    name: 4Jadi-29ca51d5ba
-    server: vizonetvip.rarqilo.ir
+  - type: vless
+    name: 4Sarina-a7871d1c50
+    server: nim.ixp.plus
     port: 443
-    uuid: d10f3eb1-2b08-4970-9a88-7ba9b42eb317
-    alterId: 0
-    cipher: auto
+    uuid: eb326856-3e3c-479b-9779-3e8b8907841c
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: nim.ixp.plus
     xudp: true
-    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /d89a0a837842?ed=2560
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: nim.ixp.plus
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-29ca51d5ba
+      - 4Sarina-a7871d1c50
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-29ca51d5ba
+      - 4Sarina-a7871d1c50
 rules:
   - MATCH,Proxy

@@ -1,30 +1,32 @@
 proxies:
-  - type: trojan
-    name: 4Mohsen-6bb3d51337
-    server: 88.218.77.178
+  - type: vless
+    name: 4FreeIran-a7c062741c
+    server: 193.42.62.240
     port: 8443
-    password: humanity
+    uuid: b69cf773-da16-486e-afce-a45b94f998b3
     udp: true
     tls: true
-    sni: www.calmlunch.com
     client-fingerprint: chrome
+    servername: senflarelink-node-wj1gsa.pages.dev
+    xudp: true
     network: ws
     ws-opts:
-      path: /
+      path: /flow=fp=chrome
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-wj1gsa.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-6bb3d51337
+      - 4FreeIran-a7c062741c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-6bb3d51337
+      - 4FreeIran-a7c062741c
 rules:
   - MATCH,Proxy

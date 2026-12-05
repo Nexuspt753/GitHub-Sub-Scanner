@@ -1,32 +1,33 @@
 proxies:
-  - type: vless
-    name: 4Sarina-dce2a55a03
-    server: 144.225.6.25
+  - type: vmess
+    name: 4Kian-883b045a13
+    server: 144.225.130.23
     port: 443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: v2n5.11676767.xyz
     xudp: true
+    skip-cert-verify: false
+    tls: true
     network: ws
     ws-opts:
-      path: /
+      path: /api/v1/gpu-stream/socket
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: v2n5.11676767.xyz
+        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-dce2a55a03
+      - 4Kian-883b045a13
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-dce2a55a03
+      - 4Kian-883b045a13
 rules:
   - MATCH,Proxy

@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4FreeIran-04430dd8f4
+    server: 191.217.243.173
+    port: 8443
+    uuid: d6f86ea2-e932-1b5a-aa54-e5203d42c173
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: charts.larchstatic.com
+    reality-opts:
+      public-key: pI3tt1STrFmME-DWvLyRNkv1cOMvhjvZivgUUVb0uHw
+      short-id: 165001f96060b6bd
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Jadi-a4b3889de6
     server: 191.217.243.77
     port: 8443
@@ -14,7 +28,7 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Mohsen-d01d813bff
+    name: 4Jadi-2a58b4ad51
     server: 191.217.243.77
     port: 8443
     uuid: d6f86ea2-e932-1b5c-aa54-e5203d42c173
@@ -42,37 +56,40 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Mohsen-d4b8202756
-    server: 191.217.243.77
-    port: 8443
-    uuid: d6f86ea2-e932-1b63-aa54-e5203d42c173
+    name: 4Sarina-cebba61068
+    server: 31.76.35.90
+    port: 443
+    uuid: d9b639fb-3e9c-4ff8-aefd-07811419601d
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: charts.larchstatic.com
-    reality-opts:
-      public-key: pI3tt1STrFmME-DWvLyRNkv1cOMvhjvZivgUUVb0uHw
-      short-id: 165001f96060b6bd
-    flow: xtls-rprx-vision
+    client-fingerprint: edge
+    alpn:
+      - http/1.1
+    servername: 31.76.35.90
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4FreeIran-04430dd8f4
       - 4Jadi-a4b3889de6
-      - 4Mohsen-d01d813bff
+      - 4Jadi-2a58b4ad51
       - 4FreeIran-be4fcf1c3e
-      - 4Mohsen-d4b8202756
+      - 4Sarina-cebba61068
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-04430dd8f4
       - 4Jadi-a4b3889de6
-      - 4Mohsen-d01d813bff
+      - 4Jadi-2a58b4ad51
       - 4FreeIran-be4fcf1c3e
-      - 4Mohsen-d4b8202756
+      - 4Sarina-cebba61068
 rules:
   - MATCH,Proxy

@@ -1,0 +1,33 @@
+proxies:
+  - type: vless
+    name: 4Kian-a521a3a27c
+    server: api-2.nordpay.pro
+    port: 443
+    uuid: 59c102fd-c013-4d75-ad86-26d4b877dde9
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: api-2.nordpay.pro
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /v1/feed/f50faf2dab0f
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-a521a3a27c
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-a521a3a27c
+rules:
+  - MATCH,Proxy

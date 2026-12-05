@@ -1,23 +1,30 @@
 proxies:
   - type: vless
-    name: 4Nika-4477ac4101
-    server: 94.183.206.227
+    name: 4Nika-59e5b79d65
+    server: 94.183.206.242
     port: 443
-    uuid: 7ce93cef-119d-4cba-9d9d-da0056ba979c
+    uuid: b2fc7226-8a8e-4e36-ab88-2dfcb7109e3b
     udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: nl-cdn.xhttp.dev
+    reality-opts:
+      public-key: RHft3k9A1v9U-vt4m5NxZ7CR1tEZDx-IAXdpybHa4gE
+      short-id: 4640a2f00a8b7e07
+    flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-4477ac4101
+      - 4Nika-59e5b79d65
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-4477ac4101
+      - 4Nika-59e5b79d65
 rules:
   - MATCH,Proxy

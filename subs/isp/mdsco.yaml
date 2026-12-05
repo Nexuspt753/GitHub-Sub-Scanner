@@ -12,12 +12,40 @@ proxies:
       public-key: G5fbtso9OktJfpHqg7demmUt8zfjnnEAL_QDRqvOzEU
       short-id: f3a10622fe
     xudp: true
+  - type: vless
+    name: v2raybaaz
+    server: 103.162.14.250
+    port: 25272
+    uuid: f592a058-bfb6-447e-b849-fd169b65b301
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: G5fbtso9OktJfpHqg7demmUt8zfjnnEAL_QDRqvOzEU
+      short-id: f3a10622fe
+    xudp: true
+  - type: vless
+    name: vpnbaz
+    server: 103.162.14.250
+    port: 25272
+    uuid: f592a058-bfb6-447e-b849-fd169b65b301
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: G5fbtso9OktJfpHqg7demmUt8zfjnnEAL_QDRqvOzEU
+      short-id: f3a10622fe
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - ConfigV2RayNG
+      - v2raybaaz
+      - vpnbaz
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -25,5 +53,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - ConfigV2RayNG
+      - v2raybaaz
+      - vpnbaz
 rules:
   - MATCH,Proxy

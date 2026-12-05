@@ -1,5 +1,12 @@
 proxies:
   - type: ss
+    name: VPsave
+    server: 5.45.69.160
+    port: 41212
+    cipher: chacha20-ietf-poly1305
+    password: 2uxw8eyeklmSjAqgGOdg4z
+    udp: true
+  - type: ss
     name: proxy_online_net
     server: 5.45.69.160
     port: 41212
@@ -14,7 +21,7 @@ proxies:
     password: 2uxw8eyeklmSjAqgGOdg4z
     udp: true
   - type: ss
-    name: 🇳🇱03
+    name: 🇳🇱09
     server: 5.45.69.160
     port: 41212
     cipher: chacha20-ietf-poly1305
@@ -25,17 +32,19 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - VPsave
       - proxy_online_net
       - 🇳🇱01
-      - 🇳🇱03
+      - 🇳🇱09
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - VPsave
       - proxy_online_net
       - 🇳🇱01
-      - 🇳🇱03
+      - 🇳🇱09
 rules:
   - MATCH,Proxy
