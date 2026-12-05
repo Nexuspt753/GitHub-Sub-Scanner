@@ -13,12 +13,27 @@ proxies:
       short-id: 9f07e56cfce2b9a3
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Kian-54bde50024
+    server: 200.96.108.123
+    port: 443
+    uuid: 9c69546a-e435-4037-bc63-f9e5829a8be3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: static.lantri.buzz
+    reality-opts:
+      public-key: PmoNrv5LLpq-_paCNpZi7SzpebOHfCo0eKhGryi-hyw
+      short-id: ad689b917ae65620
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - kurdconfig
+      - 4Kian-54bde50024
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - kurdconfig
+      - 4Kian-54bde50024
 rules:
   - MATCH,Proxy

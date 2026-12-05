@@ -1,32 +1,20 @@
 proxies:
   - type: vless
-    name: 🔰
-    server: 185.155.55.2
-    port: 8443
-    uuid: 5c09e56b-f97f-4360-8f01-eb4d39202095
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: ee-nf.reddotcorp.org
-    reality-opts:
-      public-key: ApMfbcEyBOve6DxXoBNVu3bCCzQ7XCEYB4ummsDtTBE
-      short-id: 661766b2bcef440a
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: Shh_Proxy-New⁹
-    server: ee.subv.ru
+    name: MTMVPN-122
+    server: es.vilarisvpn.com
     port: 443
-    uuid: 90157e25-cee1-4217-921e-91f300bc1a24
+    uuid: 9b02fc4a-f9c1-4012-bb20-fff18b41ccea
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: dvizhok.su
+    servername: es.vilarisvpn.com
     reality-opts:
-      public-key: 1vSZjvhZO01oAEH3b7eebR1qF5dLU1Dq2E7xu8pwGSs
-      short-id: 428ef87fd47a3a32
-    flow: xtls-rprx-vision
+      public-key: c316piyXrzqkE8pyYJ53-b7aCOD6jCntt2-My8EqXAE
+      short-id: f5156a058584490a
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
   - type: vless
     name: 4Jadi-ee37200534
     server: 185.155.55.2
@@ -55,24 +43,37 @@ proxies:
       short-id: 428ef87fd47a3a32
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-a118493b3b
+    server: e6d5a0g.nl10.h1clayd.click
+    port: 443
+    uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: e6d5a0g.nl10.h1clayd.click
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 🔰
-      - Shh_Proxy-New⁹
+      - MTMVPN-122
       - 4Jadi-ee37200534
       - 4Nika-25f37635dc
+      - 4Mohsen-a118493b3b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 🔰
-      - Shh_Proxy-New⁹
+      - MTMVPN-122
       - 4Jadi-ee37200534
       - 4Nika-25f37635dc
+      - 4Mohsen-a118493b3b
 rules:
   - MATCH,Proxy

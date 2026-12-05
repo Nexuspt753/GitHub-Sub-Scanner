@@ -1,20 +1,43 @@
 proxies:
   - type: vless
     name: Yerevan · @VPsave
-    server: 88.218.92.157
-    port: 8443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    server: adw.dovmav.ir
+    port: 8080
+    uuid: 5af36049-9035-e0ff-2068-fe92987e5b17
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: v2n4.11676767.xyz
+    servername: graphs.4cdn.de
+    reality-opts:
+      public-key: VWvCT973Kwpyvyv1Lt0OvobOQOl6I3QAPRHx4xheSis
+      short-id: 9aedd2b94769
+    flow: xtls-rprx-vision
     xudp: true
-    network: ws
-    ws-opts:
-      path: /resource/topics
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: v2n4.11676767.xyz
+  - type: vless
+    name: Yerevan · 4Kian-3c3e672e80
+    server: adw.dovmav.ir
+    port: 8080
+    uuid: 5af36049-9035-e0ff-2068-fe92987e5b17
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: graphs.4cdn.de
+    reality-opts:
+      public-key: VWvCT973Kwpyvyv1Lt0OvobOQOl6I3QAPRHx4xheSis
+      short-id: 9aedd2b94769
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: Yerevan · 4Nika-00153d5713
+    server: adw.dovmav.ir
+    port: 8080
+    uuid: 5af36049-9035-e0ff-2068-fe92987e5b17
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: graphs.4cdn.de
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vless
     name: Yerevan · 4Mohsen-30ea8a77b6
     server: 88.218.92.157
@@ -31,13 +54,32 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: v2n4.11676767.xyz
+  - type: vless
+    name: Yerevan · 4Mohsen-9a6d52774f
+    server: 77.91.68.117
+    port: 443
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: cf-1rm.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: cf-1rm.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - Yerevan · @VPsave
+      - Yerevan · 4Kian-3c3e672e80
+      - Yerevan · 4Nika-00153d5713
       - Yerevan · 4Mohsen-30ea8a77b6
+      - Yerevan · 4Mohsen-9a6d52774f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -45,6 +87,9 @@ proxy-groups:
     tolerance: 100
     proxies:
       - Yerevan · @VPsave
+      - Yerevan · 4Kian-3c3e672e80
+      - Yerevan · 4Nika-00153d5713
       - Yerevan · 4Mohsen-30ea8a77b6
+      - Yerevan · 4Mohsen-9a6d52774f
 rules:
   - MATCH,Proxy

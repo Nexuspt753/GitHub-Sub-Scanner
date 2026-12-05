@@ -1,23 +1,52 @@
 proxies:
-  - type: ss
-    name: 4Jadi-8e82b3a143
-    server: aut.dev-kishphone.ir
-    port: 40253
-    cipher: aes-256-gcm
-    password: 0ac9c2df93eb02f75645c08126de3333
+  - type: vless
+    name: 🇬🇧237610
+    server: 3e20f9103865.xirzema.ir
+    port: 443
+    uuid: b2de1383-8852-4dbf-a78a-c046ad4636aa
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: dl.google.com
+    reality-opts:
+      public-key: IkmVj-WhZF3HhR2LyvQV_Kfsd0GrUsXUxwV13OIruUw
+      short-id: 4a7f1eab7ae636eb
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-f61aca4f15
+    server: 3e20f9103865.xirzema.ir
+    port: 443
+    uuid: b2de1383-8852-4dbf-a78a-c046ad4636aa
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: dl.google.com
+    reality-opts:
+      public-key: IkmVj-WhZF3HhR2LyvQV_Kfsd0GrUsXUxwV13OIruUw
+      short-id: 4a7f1eab7ae636eb
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-8e82b3a143
+      - 🇬🇧237610
+      - 4Nika-f61aca4f15
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-8e82b3a143
+      - 🇬🇧237610
+      - 4Nika-f61aca4f15
 rules:
   - MATCH,Proxy

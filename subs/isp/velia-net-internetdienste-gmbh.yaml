@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Sarina-977d274a8c
+    server: 193.42.62.63
+    port: 443
+    uuid: 8fcbb453-717d-4b29-8645-7e195c8daa26
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: xzf.wzs.cs.do
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: xzf.wzs.cs.do
+  - type: vless
     name: 4FreeIran-a7c062741c
     server: 193.42.62.240
     port: 8443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Sarina-977d274a8c
       - 4FreeIran-a7c062741c
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Sarina-977d274a8c
       - 4FreeIran-a7c062741c
 rules:
   - MATCH,Proxy

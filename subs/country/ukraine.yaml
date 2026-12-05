@@ -1,4 +1,11 @@
 proxies:
+  - type: ss
+    name: Kyiv · 4Mohsen-83ef7a3545
+    server: kyiv02.npvnot.com
+    port: 443
+    cipher: aes-256-gcm
+    password: MzRlYzA0ZGY0Njc2ZjQ2YTRiMTg2YTkzNjM4OGI1
+    udp: true
   - type: trojan
     name: Kyiv · 4Nika-a7915a0da5
     server: 173.242.51.189
@@ -8,6 +15,38 @@ proxies:
     tls: true
     sni: www.cordweave.com
     client-fingerprint: chrome
+  - type: vless
+    name: Zaporizhzhya · 4Sarina-74dcef249e
+    server: 45.135.235.255
+    port: 443
+    uuid: 0b7337bf-dcff-432b-9ec6-b4fb6d22fc92
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: worker3.fivon81984.workers.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: worker3.fivon81984.workers.dev
+  - type: vless
+    name: Zaporizhzhya · 4Mohsen-441931a369
+    server: 45.135.235.255
+    port: 443
+    uuid: 0b7337bf-dcff-432b-9ec6-b4fb6d22fc92
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: worker3.fivon81984.workers.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /fp=firefox
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: worker3.fivon81984.workers.dev
   - type: vless
     name: Mykolayiv · 4Jadi-28c09a4fac
     server: 194.54.80.37
@@ -27,7 +66,10 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - Kyiv · 4Mohsen-83ef7a3545
       - Kyiv · 4Nika-a7915a0da5
+      - Zaporizhzhya · 4Sarina-74dcef249e
+      - Zaporizhzhya · 4Mohsen-441931a369
       - Mykolayiv · 4Jadi-28c09a4fac
   - name: Auto
     type: url-test
@@ -35,7 +77,10 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - Kyiv · 4Mohsen-83ef7a3545
       - Kyiv · 4Nika-a7915a0da5
+      - Zaporizhzhya · 4Sarina-74dcef249e
+      - Zaporizhzhya · 4Mohsen-441931a369
       - Mykolayiv · 4Jadi-28c09a4fac
 rules:
   - MATCH,Proxy

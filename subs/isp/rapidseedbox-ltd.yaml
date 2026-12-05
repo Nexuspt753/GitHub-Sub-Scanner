@@ -5,12 +5,20 @@ proxies:
     port: 443
     password: 307ee0e53ea04dfd86a7f2f9fcd53844
     sni: s5.libertyrunet.store
+  - type: vless
+    name: 4Kian-2c83f1aa91
+    server: 45.9.117.75
+    port: 880
+    uuid: db8d013b-80ab-4f84-8173-8a826c677ff6
+    udp: true
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Jadi-8c585fa93f
+      - 4Kian-2c83f1aa91
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -18,5 +26,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Jadi-8c585fa93f
+      - 4Kian-2c83f1aa91
 rules:
   - MATCH,Proxy
