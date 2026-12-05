@@ -1,13 +1,6 @@
 proxies:
   - type: ss
-    name: ss
-    server: 91.238.180.133
-    port: 19926
-    cipher: chacha20-ietf-poly1305
-    password: ywVh2Bzd3OLZPt1VhhzopV
-    udp: true
-  - type: ss
-    name: MTMVPN-18
+    name: proxy_online_net
     server: 91.238.180.133
     port: 19926
     cipher: chacha20-ietf-poly1305
@@ -27,33 +20,22 @@ proxies:
     cipher: chacha20-ietf-poly1305
     password: ywVh2Bzd3OLZPt1VhhzopV
     udp: true
-  - type: ss
-    name: 4Nika-5e3e594194
-    server: 91.238.180.133
-    port: 19926
-    cipher: chacha20-ietf-poly1305
-    password: ywVh2Bzd3OLZPt1VhhzopV
-    udp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - ss
-      - MTMVPN-18
+      - proxy_online_net
       - Telegram
       - Telegram%@VPNConnectd
-      - 4Nika-5e3e594194
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - ss
-      - MTMVPN-18
+      - proxy_online_net
       - Telegram
       - Telegram%@VPNConnectd
-      - 4Nika-5e3e594194
 rules:
   - MATCH,Proxy

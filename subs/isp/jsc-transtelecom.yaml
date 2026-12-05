@@ -13,12 +13,27 @@ proxies:
     servername: mosaic.keldari.online
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-530dd04c29
+    server: 176.100.42.57
+    port: 443
+    uuid: 9d05a16d-d605-4302-8579-0caee1501f3f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: mosaic.keldari.online
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - VPsave
+      - 4Sarina-530dd04c29
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - VPsave
+      - 4Sarina-530dd04c29
 rules:
   - MATCH,Proxy

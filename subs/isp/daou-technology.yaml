@@ -1,30 +1,51 @@
 proxies:
-  - type: trojan
-    name: 4Mohsen-5872ad2981
-    server: 103.133.240.115
+  - type: hysteria2
+    name: 4Kian-157e2c0201
+    server: kd1.kr.fastline0927.com
     port: 443
-    password: eeb6823c-b926-4ea2-866a-5542edd26e59
+    password: LYJ3SvPxkqdHy1HvgeJcPfFU
+    sni: kd1.kr.fastline0927.com
+  - type: vless
+    name: 4Nika-801cec1d56
+    server: 27.102.129.91
+    port: 443
+    uuid: 3904fbb9-6981-4269-9ee3-a05ca187f964
     udp: true
     tls: true
-    sni: hhcm.hhxaf.cc.cd
+    client-fingerprint: firefox
+    servername: erp.earsheen.com
+    reality-opts:
+      public-key: Xfj9bft2aZL8ZzwehQOpdIQUhSn46141CoEi2P5oG3U
+      short-id: 0a8811f9c2090394
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-36a3cb3686
+    server: kd1.kr.fastline0927.com
+    port: 443
+    uuid: 3904fbb9-6981-4269-9ee3-a05ca187f964
+    udp: true
+    tls: true
     client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+    servername: erp.earsheen.com
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-5872ad2981
+      - 4Kian-157e2c0201
+      - 4Nika-801cec1d56
+      - 4FreeIran-36a3cb3686
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-5872ad2981
+      - 4Kian-157e2c0201
+      - 4Nika-801cec1d56
+      - 4FreeIran-36a3cb3686
 rules:
   - MATCH,Proxy

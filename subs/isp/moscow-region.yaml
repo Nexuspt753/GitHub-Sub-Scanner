@@ -1,12 +1,54 @@
 proxies:
   - type: vless
-    name: 4Mohsen-1ea773d192
-    server: 168.113.141.180
+    name: ConfigV2RayNG
+    server: 168.113.141.103
     port: 443
-    uuid: d6f86ea2-e932-1b5a-aa54-e5203d42c173
+    uuid: d6f86ea2-e932-1b5b-aa54-e5203d42c173
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: chrome
+    servername: charts.larchstatic.com
+    reality-opts:
+      public-key: pI3tt1STrFmME-DWvLyRNkv1cOMvhjvZivgUUVb0uHw
+      short-id: 165001f96060b6bd
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: ConfigV2RayNG-01
+    server: 168.113.143.80
+    port: 443
+    uuid: d6f86ea2-e932-1b61-aa54-e5203d42c173
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: charts.larchstatic.com
+    reality-opts:
+      public-key: pI3tt1STrFmME-DWvLyRNkv1cOMvhjvZivgUUVb0uHw
+      short-id: 165001f96060b6bd
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: VPsave
+    server: 168.113.143.80
+    port: 443
+    uuid: d6f86ea2-e932-1b61-aa54-e5203d42c173
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: charts.larchstatic.com
+    reality-opts:
+      public-key: pI3tt1STrFmME-DWvLyRNkv1cOMvhjvZivgUUVb0uHw
+      short-id: 165001f96060b6bd
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: "[10742]"
+    server: 168.113.143.80
+    port: 443
+    uuid: d6f86ea2-e932-1b61-aa54-e5203d42c173
+    udp: true
+    tls: true
+    client-fingerprint: chrome
     servername: charts.larchstatic.com
     reality-opts:
       public-key: pI3tt1STrFmME-DWvLyRNkv1cOMvhjvZivgUUVb0uHw
@@ -42,6 +84,23 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
+    name: 4Jadi-f2d1002f1c
+    server: 168.113.142.147
+    port: 2087
+    uuid: dba3f8aa-585e-49b7-b9e6-88684840b9c5
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: vk111-edge.maxleshax.icu
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /edge/v1/connect
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
     name: 4Sarina-c9c9b58868
     server: 168.113.142.147
     port: 2096
@@ -63,9 +122,13 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-1ea773d192
+      - ConfigV2RayNG
+      - ConfigV2RayNG-01
+      - VPsave
+      - "[10742]"
       - 4Mohsen-51451ca962
       - 4Jadi-e31785556f
+      - 4Jadi-f2d1002f1c
       - 4Sarina-c9c9b58868
   - name: Auto
     type: url-test
@@ -73,9 +136,13 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-1ea773d192
+      - ConfigV2RayNG
+      - ConfigV2RayNG-01
+      - VPsave
+      - "[10742]"
       - 4Mohsen-51451ca962
       - 4Jadi-e31785556f
+      - 4Jadi-f2d1002f1c
       - 4Sarina-c9c9b58868
 rules:
   - MATCH,Proxy

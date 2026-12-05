@@ -1,24 +1,46 @@
 proxies:
-  - type: hysteria2
-    name: 4Mohsen-523ab0557e
-    server: 62.113.105.235
-    port: 4443
-    password: 5db78e15-0491-4c6f-a51e-1428bd7fcfcd
-    sni: kraw-pl.fantoff.online
-    alpn:
-      - h3
+  - type: vless
+    name: meliproxyy
+    server: plato.ninonakano.info
+    port: 443
+    uuid: 910cc7cb-4255-432b-80c3-873e610ac73c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: plato.ninonakano.info
+    reality-opts:
+      public-key: bi6nc3_PcMa3ZxOkUH87JrRz8E7yiBJpv6Qnr46HCDY
+      short-id: 4098a82e9c343413
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: MTMVPN
+    server: plato.ninonakano.info
+    port: 443
+    uuid: 910cc7cb-4255-432b-80c3-873e610ac73c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: plato.ninonakano.info
+    reality-opts:
+      public-key: bi6nc3_PcMa3ZxOkUH87JrRz8E7yiBJpv6Qnr46HCDY
+      short-id: 4098a82e9c343413
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-523ab0557e
+      - meliproxyy
+      - MTMVPN
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-523ab0557e
+      - meliproxyy
+      - MTMVPN
 rules:
   - MATCH,Proxy

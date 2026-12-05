@@ -1,50 +1,45 @@
 proxies:
-  - type: vless
-    name: EPODONIOS
-    server: 216.40.86.199
+  - type: hysteria2
+    name: 4Kian-07c6d1faa3
+    server: 143.203.81.124
     port: 443
-    uuid: 00ea1041-e003-4913-8ae6-2178e1566b7b
+    password: RZFRJEdyQQ3JKgYhzhXjhuX1
+    sni: us1.fastline0927.com
+    ports: 20000-21000
+  - type: hysteria2
+    name: 4Jadi-8aa8e7511c
+    server: 143.203.81.124
+    port: 443
+    password: RZFRJEdyQQ3JKgYhzhXjhuX1
+    sni: us1.fastline0927.com
+    skip-cert-verify: true
+  - type: vless
+    name: 4Mohsen-b83a7c2397
+    server: 143.203.81.123
+    port: 443
+    uuid: 777a3ec8-ace1-4bc2-a904-f1151718a2f9
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: thus-k.netnode.cc.cd
+    servername: www.apple.com
+    flow: xtls-rprx-vision
     xudp: true
-    network: ws
-    ws-opts:
-      path: /t.me/daily_free_vpn
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: thus-k.netnode.cc.cd
-  - type: vless
-    name: THUS-K@QiangLieTuiJian
-    server: 216.40.86.199
-    port: 443
-    uuid: 00ea1041-e003-4913-8ae6-2178e1566b7b
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: thus-k.netnode.cc.cd
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /t.me/daily_free_vpn
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: thus-k.netnode.cc.cd
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - EPODONIOS
-      - THUS-K@QiangLieTuiJian
+      - 4Kian-07c6d1faa3
+      - 4Jadi-8aa8e7511c
+      - 4Mohsen-b83a7c2397
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - EPODONIOS
-      - THUS-K@QiangLieTuiJian
+      - 4Kian-07c6d1faa3
+      - 4Jadi-8aa8e7511c
+      - 4Mohsen-b83a7c2397
 rules:
   - MATCH,Proxy

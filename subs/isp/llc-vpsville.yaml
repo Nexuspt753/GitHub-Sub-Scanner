@@ -1,24 +1,48 @@
 proxies:
-  - type: hysteria2
-    name: 4FreeIran-4b8b0a9a44
-    server: 83.171.241.138
-    port: 26247
-    password: 3e0e0813-5be3-444e-b742-8a099794754c
-    sni: b1636ft.us17.h1clayd.shop
-    skip-cert-verify: true
-    fingerprint: df817af6d3b9bd450c6245173355c87352446f7a670d955568e262f6969724a9
+  - type: vless
+    name: 4Mohsen-8d97697f37
+    server: 83.171.241.173
+    port: 443
+    uuid: 33c423f2-ecba-4b23-927a-4c5d0e017ebf
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: d780cfdf.nl19.hopnode.icu
+    reality-opts:
+      public-key: rRl6Um92IHe06XWzyvcsRGvPNBO-UeU3dOC7UI1kXmM
+      short-id: 7e70a8579c560c14
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-c0ddbf544c
+    server: 45.139.184.183
+    port: 8443
+    uuid: b69cf773-da16-486e-afce-a45b94f998b3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-2ott2x.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /flow=
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-2ott2x.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-4b8b0a9a44
+      - 4Mohsen-8d97697f37
+      - 4Kian-c0ddbf544c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-4b8b0a9a44
+      - 4Mohsen-8d97697f37
+      - 4Kian-c0ddbf544c
 rules:
   - MATCH,Proxy

@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Kian-f9be920a99
+    server: fi2.huananconn.xyz
+    port: 443
+    uuid: 67433f7c-47ae-4cec-a498-346974d3fc12
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: fi2.huananconn.xyz
+    reality-opts:
+      public-key: O6EHS3Et8tzFn2Ci2XqOuF9abCLmAgScaVX59UfwZGg
+      short-id: 1ca3a17b8729
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-f9be920a99
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-f9be920a99
+rules:
+  - MATCH,Proxy

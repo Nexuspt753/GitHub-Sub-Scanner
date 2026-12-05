@@ -16,26 +16,28 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: 4Mohsen-cf4ba31f8c
-    server: 188.225.25.211
-    port: 8443
-    uuid: b8df1aa6-2e6e-4e19-86ad-c288bda77a0e
+    name: 4Nika-0af92679f8
+    server: 188.225.44.208
+    port: 443
+    uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: ok.ru
-    reality-opts:
-      public-key: lsNHZioixT8PEzz5NMKB0KhvVAT1taqbWhkVZ5bMzhU
-      short-id: b47aa0f4079793bd
-    flow: xtls-rprx-vision
+    client-fingerprint: ios
+    alpn:
+      - h2
+      - http/1.1
+    servername: origin.dgmasterai.org
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 🇳🇱
-      - 4Mohsen-cf4ba31f8c
+      - 4Nika-0af92679f8
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -43,6 +45,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 🇳🇱
-      - 4Mohsen-cf4ba31f8c
+      - 4Nika-0af92679f8
 rules:
   - MATCH,Proxy

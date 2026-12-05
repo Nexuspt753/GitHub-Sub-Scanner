@@ -1,0 +1,23 @@
+proxies:
+  - type: ss
+    name: 4Mohsen-bdf1d657cd
+    server: ir.rehan-iogsar.ir
+    port: 2089
+    cipher: 2022-blake3-aes-128-gcm
+    password: 1JvlmtT4v8y1yGczDtT6Ww==:gf6WD3HgC+A8XANWsi2kTQ==
+    udp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-bdf1d657cd
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-bdf1d657cd
+rules:
+  - MATCH,Proxy

@@ -1,0 +1,34 @@
+proxies:
+  - type: hysteria2
+    name: 4Nika-f2729e2778
+    server: api.live-weather.cloud
+    port: 42672
+    password: mGNjLC25Ma
+    sni: api.live-weather.cloud
+    skip-cert-verify: false
+    obfs: salamander
+    obfs-password: 01f5c8f2d10e8cc359a207b56f88295abc59ee0250257b73b4491e6bafaa570c
+  - type: hysteria2
+    name: 4Sarina-4ced3d3661
+    server: api.live-weather.cloud
+    port: 42672
+    password: mGNjLC25Ma
+    sni: api.live-weather.cloud
+    skip-cert-verify: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-f2729e2778
+      - 4Sarina-4ced3d3661
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-f2729e2778
+      - 4Sarina-4ced3d3661
+rules:
+  - MATCH,Proxy

@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Mohsen-c40f9229a2
+    server: 194.76.168.133
+    port: 443
+    uuid: ef5a57c7-84d5-4f86-b99c-875a16da485f
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: nemicro487.gangtype.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /realtime/client/connect
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: nemicro487.gangtype.com
+  - type: vless
     name: 4Sarina-7b288ce686
     server: 185.222.30.149
     port: 443
@@ -18,6 +34,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-c40f9229a2
       - 4Sarina-7b288ce686
   - name: Auto
     type: url-test
@@ -25,6 +42,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-c40f9229a2
       - 4Sarina-7b288ce686
 rules:
   - MATCH,Proxy

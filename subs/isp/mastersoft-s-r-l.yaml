@@ -13,12 +13,29 @@ proxies:
       short-id: cc8e0ee0b70492fa
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-d3f2e26b9c
+    server: 103.119.18.30
+    port: 443
+    uuid: 8666ab45-8e3d-4988-841b-2561d91e32d5
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: mianfei-73q.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /proxyip=154.3.33.43
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: mianfei-73q.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-e9760f3e27
+      - 4Jadi-d3f2e26b9c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +43,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-e9760f3e27
+      - 4Jadi-d3f2e26b9c
 rules:
   - MATCH,Proxy

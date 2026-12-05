@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Jadi-86736e8bb2
+    server: 156.9.34.23
+    port: 443
+    uuid: cb7caae8-91bc-4621-8b99-9bec9d1fc457
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: smotret.tv
+    reality-opts:
+      public-key: KQASJC-erEvv8cgBbvJRMfHq0Z0TApsQUNtdSwl0YQY
+      short-id: 8f3e9c4b1a8d6e21
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-86736e8bb2
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-86736e8bb2
+rules:
+  - MATCH,Proxy

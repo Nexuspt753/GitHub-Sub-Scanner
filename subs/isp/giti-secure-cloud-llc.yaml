@@ -1,4 +1,18 @@
 proxies:
+  - type: ss
+    name: 4Jadi-b36133513a
+    server: 87.107.169.4
+    port: 1100
+    cipher: chacha20-ietf-poly1305
+    password: d53a5358b35f402aa1f045176db19205
+    udp: true
+  - type: vless
+    name: vless
+    server: s2.zynetraq.ir
+    port: 2087
+    uuid: 22c6684b-cd4f-4c8e-62e3-a17fc698471f
+    udp: true
+    xudp: true
   - type: vless
     name: sora1co
     server: nl1.melkban24.ir
@@ -6,6 +20,15 @@ proxies:
     uuid: 6bf83eb4-6e1a-49e7-b966-30de57239621
     udp: true
     flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-c8a58ed972
+    server: sos.zompen.ir
+    port: 2087
+    uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+    udp: true
+    tls: true
+    client-fingerprint: chrome
     xudp: true
   - type: vless
     name: 4Jadi-156a52a9da
@@ -40,47 +63,15 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Kian-5970c718f3
-    server: dk1.melkban24.ir
+    name: 4Nika-1efb2e49b7
+    server: us1.melkban24.ir
     port: 443
     uuid: 77993544-641e-4b9a-a500-75067275fc7a
     udp: true
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Sarina-be5325b8e4
-    server: fi1.melkban24.ir
-    port: 443
-    uuid: 77993544-641e-4b9a-a500-75067275fc7a
-    udp: true
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Jadi-730302a56b
-    server: nl1.melkban24.ir
-    port: 443
-    uuid: 77993544-641e-4b9a-a500-75067275fc7a
-    udp: true
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4FreeIran-db85973a97
-    server: no1.melkban24.ir
-    port: 443
-    uuid: 77993544-641e-4b9a-a500-75067275fc7a
-    udp: true
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Kian-4ffe06d0f1
-    server: se1.melkban24.ir
-    port: 443
-    uuid: 77993544-641e-4b9a-a500-75067275fc7a
-    udp: true
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: vless
+    name: vless-01
     server: s2.zynetraq.ir
     port: 2087
     uuid: f8a8b40d-a714-43bf-022a-8b3e3ff2e642
@@ -109,42 +100,52 @@ proxies:
     udp: true
     xudp: true
     skip-cert-verify: false
+  - type: vmess
+    name: 4Nika-55c70a5515
+    server: nsmartdns.ariprivateservice.ir
+    port: 2317
+    uuid: 3449e3d9-9871-4b6d-939c-1e8ebc830025
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Jadi-b36133513a
+      - vless
       - sora1co
+      - 4Nika-c8a58ed972
       - 4Jadi-156a52a9da
       - 4Sarina-a27f994c61
       - 4FreeIran-3a261d0ae5
       - 4Kian-beb1cd50d6
-      - 4Kian-5970c718f3
-      - 4Sarina-be5325b8e4
-      - 4Jadi-730302a56b
-      - 4FreeIran-db85973a97
-      - 4Kian-4ffe06d0f1
-      - vless
+      - 4Nika-1efb2e49b7
+      - vless-01
       - 4Kian-1ae0562eca
       - 4Sarina-68487a3ae3
+      - 4Nika-55c70a5515
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-b36133513a
+      - vless
       - sora1co
+      - 4Nika-c8a58ed972
       - 4Jadi-156a52a9da
       - 4Sarina-a27f994c61
       - 4FreeIran-3a261d0ae5
       - 4Kian-beb1cd50d6
-      - 4Kian-5970c718f3
-      - 4Sarina-be5325b8e4
-      - 4Jadi-730302a56b
-      - 4FreeIran-db85973a97
-      - 4Kian-4ffe06d0f1
-      - vless
+      - 4Nika-1efb2e49b7
+      - vless-01
       - 4Kian-1ae0562eca
       - 4Sarina-68487a3ae3
+      - 4Nika-55c70a5515
 rules:
   - MATCH,Proxy

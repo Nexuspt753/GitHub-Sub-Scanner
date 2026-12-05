@@ -1,0 +1,33 @@
+proxies:
+  - type: vless
+    name: 4Nika-bc5e4f399c
+    server: 37.44.197.215
+    port: 443
+    uuid: 690e6f65-d0c1-5c3d-b1eb-28d89eedabe0
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: airlines-sl-nl.containerapps.ru
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /slws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-bc5e4f399c
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-bc5e4f399c
+rules:
+  - MATCH,Proxy

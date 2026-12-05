@@ -1,5 +1,34 @@
 proxies:
   - type: vless
+    name: 4Kian-2aec29c6b9
+    server: 31.59.155.39
+    port: 10446
+    uuid: 36c7a91d-d589-4c26-ac59-a4999d700eb2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.microsoft.com
+    reality-opts:
+      public-key: IN8KfC6wN3Mxi842pVSMSURahYpfYT4wdF8nvyx280k
+      short-id: d66f9ea5
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Nika-2e290517d2
+    server: ee.veltrosub.com
+    port: 443
+    uuid: 5c16d730-e1f7-4ae6-8f8a-406bf1bb3b85
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: ee.veltrosub.com
+    reality-opts:
+      public-key: yjdRbkSQTWinFfU_XM9vci6JruGTzvZH_87isuiyl38
+      short-id: 63b479e62953f234
+    xudp: true
+  - type: vless
     name: VPsave
     server: nl2-3volk.bogadavka.com
     port: 443
@@ -41,54 +70,26 @@ proxies:
       short-id: c5f8e2
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Kian-99d3657079
-    server: time.salphetka.ru
-    port: 443
-    uuid: 92295a0d-b610-4075-85e9-bfab09ec6f3a
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: www.unb.ca
-    reality-opts:
-      public-key: 5qe0MF8LdxPLFyPkyPkUdQs58rK9J7B0Q5TUj7tSnn4
-      short-id: 654119f9d6f01dba
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Sarina-f4eb688e42
-    server: nl2-3volk.bogadavka.com
-    port: 443
-    uuid: cd18cd93-3106-441e-94cc-b9b0397ed8bc
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: nl2-3volk.bogadavka.com
-    reality-opts:
-      public-key: 78OhSLHCPxvrBIB5Ole06TU1ifjtAUuwNH_rjjHf71c
-      short-id: c5f8e2
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Kian-2aec29c6b9
+      - 4Nika-2e290517d2
       - VPsave
       - meliproxyy
       - MTMVPN
-      - 4Kian-99d3657079
-      - 4Sarina-f4eb688e42
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-2aec29c6b9
+      - 4Nika-2e290517d2
       - VPsave
       - meliproxyy
       - MTMVPN
-      - 4Kian-99d3657079
-      - 4Sarina-f4eb688e42
 rules:
   - MATCH,Proxy
