@@ -1,30 +1,34 @@
 proxies:
   - type: vless
-    name: 4Mohsen-856b3df18a
-    server: cfg.topingr.ir
-    port: 2096
-    uuid: da1ee1ce-55e2-4c64-aa87-b7c07a02697b
+    name: 4Nika-12cee135ce
+    server: vilase73.mrgeost.ir
+    port: 443
+    uuid: ba92afaf-c97a-434c-b9bc-68d04954f68d
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: www.speedtest.net
-    reality-opts:
-      public-key: "-fgVeqH701SYt1SmJqk1CKhkmLHoV0dB3M79C1edtF8"
-      short-id: 753af8ecafe5d19d
-    flow: xtls-rprx-vision
+    alpn:
+      - http/1.1
+    servername: vilase73.mrgeost.ir
     xudp: true
+    network: ws
+    ws-opts:
+      path: /pl-cdn-9k4m7x2q
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: vilase73.mrgeost.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-856b3df18a
+      - 4Nika-12cee135ce
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-856b3df18a
+      - 4Nika-12cee135ce
 rules:
   - MATCH,Proxy

@@ -1,14 +1,5 @@
 proxies:
   - type: trojan
-    name: 4Sarina-d87bbe1675
-    server: 172.86.126.128
-    port: 443
-    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-    udp: true
-    tls: true
-    sni: uuu-2-8uuu.ccc3cosmo.top
-    client-fingerprint: chrome
-  - type: trojan
     name: 4Jadi-59490453b4
     server: 172.86.126.128
     port: 443
@@ -22,20 +13,70 @@ proxies:
       path: /images
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Jadi-ef1a33dd10
+    server: 144.172.85.49
+    port: 443
+    uuid: 3efb8794-e226-4e87-a3df-0eddf5f5b17d
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.detik.com
+    reality-opts:
+      public-key: WIKmOcu_tNikVLZV7JEId9MpXr3bu94s38C_1pUbZz8
+      short-id: c76239986946076a
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-1bc6d10d37
+    server: 172.86.105.183
+    port: 443
+    uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: eeeccc.ttttlefjljl.xyz
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /images
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: eeeccc.ttttlefjljl.xyz
+  - type: vless
+    name: 4Nika-4c7535f1eb
+    server: 172.86.105.183
+    port: 443
+    uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: eeeccc.ttttlefjljl.xyz
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /images
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: eeeccc.ttttlefjljl.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-d87bbe1675
       - 4Jadi-59490453b4
+      - 4Jadi-ef1a33dd10
+      - 4Jadi-1bc6d10d37
+      - 4Nika-4c7535f1eb
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-d87bbe1675
       - 4Jadi-59490453b4
+      - 4Jadi-ef1a33dd10
+      - 4Jadi-1bc6d10d37
+      - 4Nika-4c7535f1eb
 rules:
   - MATCH,Proxy

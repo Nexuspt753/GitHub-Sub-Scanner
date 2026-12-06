@@ -1,12 +1,5 @@
 proxies:
   - type: hysteria2
-    name: 4Kian-af08eafaef
-    server: node.codyplus.app
-    port: 443
-    password: 89a4df1a-9b59-42e9-8dea-f859b0161d29
-    sni: node.unlocknet.store
-    skip-cert-verify: true
-  - type: hysteria2
     name: 4Kian-29c0396ef3
     server: 144.31.148.87
     port: 443
@@ -29,6 +22,13 @@ proxies:
     alpn:
       - h3
   - type: hysteria2
+    name: 4Jadi-c3e8e39fa1
+    server: node.codyplus.app
+    port: 443
+    password: 89a4df1a-9b59-42e9-8dea-f859b0161d29
+    sni: node.unlocknet.store
+    skip-cert-verify: true
+  - type: hysteria2
     name: 4Sarina-db160e1aa6
     server: 31.76.30.97
     port: 443
@@ -42,6 +42,19 @@ proxies:
     password: C91FbOXGY9XRymrcEebtax9R1Nj62UizoT8S6kCb7xwey8IE
     sni: fast.wwwinternetvideo.click
     skip-cert-verify: true
+  - type: vless
+    name: VPsave
+    server: fw.papar.online
+    port: 443
+    uuid: 84a28628-23f2-41b4-a13e-e24dbe39da23
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: fw.papar.online
+    reality-opts:
+      public-key: yI6maXxTQ8zRHg39X8YMQtKW-IVfNIn0_OCUIQKmcXw
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vless
     name: daredevill_404
     server: 31.76.252.118
@@ -69,48 +82,34 @@ proxies:
       public-key: yI6maXxTQ8zRHg39X8YMQtKW-IVfNIn0_OCUIQKmcXw
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4FreeIran-71b57d1639
-    server: 31.76.252.118
-    port: 443
-    uuid: 98a7c6c3-9a2c-4ebd-a945-0e979abc9232
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: ir-012.rita-cloud.com
-    reality-opts:
-      public-key: rqxv2mDuaBynNjatS49r8sjoxv3u2EjAWHzKFwF-YTE
-      short-id: 6fa5d699cc6a6b66
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-af08eafaef
       - 4Kian-29c0396ef3
       - 4Mohsen-a81c964920
       - 4FreeIran-a66ce7c2f6
+      - 4Jadi-c3e8e39fa1
       - 4Sarina-db160e1aa6
       - 4Jadi-bf96dfcf5f
+      - VPsave
       - daredevill_404
       - 4Sarina-b25b2d1e07
-      - 4FreeIran-71b57d1639
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-af08eafaef
       - 4Kian-29c0396ef3
       - 4Mohsen-a81c964920
       - 4FreeIran-a66ce7c2f6
+      - 4Jadi-c3e8e39fa1
       - 4Sarina-db160e1aa6
       - 4Jadi-bf96dfcf5f
+      - VPsave
       - daredevill_404
       - 4Sarina-b25b2d1e07
-      - 4FreeIran-71b57d1639
 rules:
   - MATCH,Proxy

@@ -1,4 +1,20 @@
 proxies:
+  - type: vless
+    name: 4Jadi-c1f011cf5f
+    server: 130.12.47.179
+    port: 2053
+    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: v1-24z.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /fp=chromefp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: v1-24z.pages.dev
   - type: vmess
     name: 4Sarina-93665ccc41
     server: 147.45.125.231
@@ -39,6 +55,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Jadi-c1f011cf5f
       - 4Sarina-93665ccc41
       - 4Nika-23a4b79f1d
   - name: Auto
@@ -47,6 +64,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-c1f011cf5f
       - 4Sarina-93665ccc41
       - 4Nika-23a4b79f1d
 rules:

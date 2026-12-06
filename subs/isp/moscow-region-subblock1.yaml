@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-873c81d72e
+    server: 138.16.240.59
+    port: 12443
+    uuid: 4a6001ed-9a73-4d1d-8f1a-b62ee7c7b625
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: cdn-glavslush.herumhas.shop
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-873c81d72e
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-873c81d72e
+rules:
+  - MATCH,Proxy

@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Kian-ce66cf44e0
+    server: 5.157.30.2
+    port: 8443
+    uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: eeeccc.ttttlefjljl.xyz
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /images
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: eeeccc.ttttlefjljl.xyz
+  - type: vless
     name: 4Kian-9734557cfa
     server: 5.157.30.3
     port: 8443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Kian-ce66cf44e0
       - 4Kian-9734557cfa
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-ce66cf44e0
       - 4Kian-9734557cfa
 rules:
   - MATCH,Proxy

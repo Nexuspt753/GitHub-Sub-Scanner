@@ -13,12 +13,27 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Nika-52f93c09af
+    server: 23.27.124.33
+    port: 25661
+    uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: drive-spain.peregrine-sub.net
+    reality-opts:
+      public-key: 6KMo18LYdywJS5XccfIC2cRHxPrJ51MIMOHpqa5MRT4
+      short-id: 515609a16c7e755d
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Nika-be749a1bcf
+      - 4Nika-52f93c09af
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-be749a1bcf
+      - 4Nika-52f93c09af
 rules:
   - MATCH,Proxy

@@ -1,0 +1,25 @@
+proxies:
+  - type: trojan
+    name: 4Jadi-cf74b7a99b
+    server: 23.147.232.7
+    port: 2096
+    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+    udp: true
+    tls: true
+    sni: hkk-2-8hhh.ccc3cosmo.top
+    client-fingerprint: chrome
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-cf74b7a99b
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-cf74b7a99b
+rules:
+  - MATCH,Proxy

@@ -1,5 +1,13 @@
 proxies:
   - type: vless
+    name: 4Nika-a63cc081e1
+    server: 9e20f9103865.salzivo.ir
+    port: 2099
+    uuid: 090544ab-c095-4012-a3db-fa02644d45b3
+    udp: true
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-e2d27f3806
     server: tun1.pcapps.ir
     port: 8021
@@ -13,9 +21,9 @@ proxies:
       short-id: b7e45d3a65bfc319
     xudp: true
   - type: vless
-    name: 4Sarina-1f9804a6ff
-    server: tun404.app9.ir
-    port: 8023
+    name: 4Sarina-608aa4ba80
+    server: tun301.pcapps.ir
+    port: 8022
     uuid: 5331050a-259c-414f-80e6-7bf10517217b
     udp: true
     tls: true
@@ -30,15 +38,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-a63cc081e1
       - 4Kian-e2d27f3806
-      - 4Sarina-1f9804a6ff
+      - 4Sarina-608aa4ba80
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-a63cc081e1
       - 4Kian-e2d27f3806
-      - 4Sarina-1f9804a6ff
+      - 4Sarina-608aa4ba80
 rules:
   - MATCH,Proxy

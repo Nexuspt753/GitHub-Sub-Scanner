@@ -1,5 +1,19 @@
 proxies:
   - type: trojan
+    name: pass_net
+    server: 31.77.138.33
+    port: 443
+    password: dUM1T9ENeVo2XnH04YE7UrjuN-7MTM-w
+    udp: true
+    tls: true
+    sni: fl.global-cdn.org
+    alpn:
+      - h2
+    client-fingerprint: chrome
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: trojan
     name: MTMVPN-129
     server: 31.77.138.33
     port: 443
@@ -28,15 +42,6 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: trojan
-    name: 4Kian-a7e6408091
-    server: 31.77.138.33
-    port: 443
-    password: dUM1T9ENeVo2XnH04YE7UrjuN-7MTM-w
-    udp: true
-    tls: true
-    sni: fl.global-cdn.org
-    client-fingerprint: chrome
-  - type: trojan
     name: 4Nika-b69f8567a9
     server: 31.77.138.33
     port: 443
@@ -50,6 +55,20 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 🇫🇮
+    server: 31.77.168.192
+    port: 443
+    uuid: 87fd990d-ca93-440a-bbd4-e8281c4a0910
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: d3-de1.cloud-cdn.xyz
+    reality-opts:
+      public-key: SPyieysl8w1lo950icthB72kn_ElyJXkpCdKqmnjGEY
+      short-id: 494afdc75f8c2fa8
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vless
     name: 🇩🇪All⁷
     server: 31.77.56.68
@@ -99,7 +118,7 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: 4Nika-85ba03bdd2
+    name: 4Mohsen-7b826bb93d
     server: 31.77.138.5
     port: 443
     uuid: 55ba7b31-b0eb-4362-9c9b-fc53b0a53fab
@@ -143,6 +162,22 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
+    name: 4Sarina-751bd36ab6
+    server: 31.77.56.68
+    port: 2052
+    uuid: 8f154051-5b60-4e04-8880-a416c133a61b
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: cdn.ozon.ru
+    reality-opts:
+      public-key: 4UA4nr9RIIEOC6ZDK5AHkj5v0Q-e3_jNeVI5cIgPSg4
+      short-id: "24"
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4FreeIran-01f1c48a28
     server: 87.58.201.5
     port: 443
@@ -158,16 +193,18 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - pass_net
       - MTMVPN-129
       - 4Jadi-b2a82a594a
-      - 4Kian-a7e6408091
       - 4Nika-b69f8567a9
+      - 🇫🇮
       - 🇩🇪All⁷
       - hopev2ray🧡
       - YFZ
-      - 4Nika-85ba03bdd2
+      - 4Mohsen-7b826bb93d
       - 4Jadi-94c41ce18b
       - 4FreeIran-3cd6189ea3
+      - 4Sarina-751bd36ab6
       - 4FreeIran-01f1c48a28
   - name: Auto
     type: url-test
@@ -175,16 +212,18 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - pass_net
       - MTMVPN-129
       - 4Jadi-b2a82a594a
-      - 4Kian-a7e6408091
       - 4Nika-b69f8567a9
+      - 🇫🇮
       - 🇩🇪All⁷
       - hopev2ray🧡
       - YFZ
-      - 4Nika-85ba03bdd2
+      - 4Mohsen-7b826bb93d
       - 4Jadi-94c41ce18b
       - 4FreeIran-3cd6189ea3
+      - 4Sarina-751bd36ab6
       - 4FreeIran-01f1c48a28
 rules:
   - MATCH,Proxy
