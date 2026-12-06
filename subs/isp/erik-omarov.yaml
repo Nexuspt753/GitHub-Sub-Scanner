@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Jadi-f01bca3551
+    server: 201.24.201.58
+    port: 2083
+    uuid: 585fd0f9-3f6e-4b88-a5ec-3c9a5b1fea21
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: nl.cloud-media-store.ru
+    reality-opts:
+      public-key: duP4YUdCodVF7wvLlCBd5zYFzatViPJ6r2OF2gQXOHA
+      short-id: d774703ebee04d5f
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-f01bca3551
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-f01bca3551
+rules:
+  - MATCH,Proxy

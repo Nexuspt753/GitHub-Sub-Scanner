@@ -1,18 +1,20 @@
 proxies:
   - type: vless
-    name: 4Mohsen-8d97697f37
+    name: 4Nika-8a8e996339
     server: 83.171.241.173
     port: 443
     uuid: 33c423f2-ecba-4b23-927a-4c5d0e017ebf
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: d780cfdf.nl19.hopnode.icu
+    servername: 6df177g.nl19.hopnode.icu
     reality-opts:
-      public-key: rRl6Um92IHe06XWzyvcsRGvPNBO-UeU3dOC7UI1kXmM
-      short-id: 7e70a8579c560c14
-    flow: xtls-rprx-vision
+      public-key: pLu0G8IyWqBkVPpSnCAdb329ba0IvmdMlUqLRcdgNwU
+      short-id: 9a3f120fa34d26f5
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
   - type: vless
     name: 4Kian-c0ddbf544c
     server: 45.139.184.183
@@ -29,20 +31,36 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: senflarelink-node-2ott2x.pages.dev
+  - type: vless
+    name: 4FreeIran-1fa8231e9e
+    server: 83.171.241.173
+    port: 443
+    uuid: eb4b98c0-95af-40d3-9e00-371c419bdcba
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: ed2ef3t.nl19.hopnode.icu
+    reality-opts:
+      public-key: Nh5jzClQxvKC36h5Enb9mUwyiezlRIzilBdHo90ISnw
+      short-id: 958b4acf8303dccc
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-8d97697f37
+      - 4Nika-8a8e996339
       - 4Kian-c0ddbf544c
+      - 4FreeIran-1fa8231e9e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-8d97697f37
+      - 4Nika-8a8e996339
       - 4Kian-c0ddbf544c
+      - 4FreeIran-1fa8231e9e
 rules:
   - MATCH,Proxy

@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: ⚡03
+    server: 188.130.231.27
+    port: 8506
+    uuid: eccde6d3-7bd3-4f96-89fb-e6447cdb26cc
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: rakoja.karzino-connected.com
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-d92dfe2e3e
     server: 185.186.142.75
     port: 9443
@@ -20,6 +34,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - ⚡03
       - 4Kian-d92dfe2e3e
   - name: Auto
     type: url-test
@@ -27,6 +42,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - ⚡03
       - 4Kian-d92dfe2e3e
 rules:
   - MATCH,Proxy

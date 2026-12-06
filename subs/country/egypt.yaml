@@ -1,32 +1,32 @@
 proxies:
   - type: ss
-    name: Cairo · @vpnsal
-    server: 38.54.59.78
-    port: 16676
-    cipher: aes-128-gcm
-    password: v83vO30WdrVRbuvuF2AzSreF5T2FPq9n
-    udp: true
-  - type: ss
     name: Cairo · 4Nika-2fe0e1a5f1
     server: 38.54.59.78
     port: 16676
     cipher: aes-128-gcm
     password: v83vO30WdrVRbuvuF2AzSreF5T2FPq9n
     udp: true
+  - type: ss
+    name: Cairo · 4Nika-a66d489b0e
+    server: 38.54.59.102
+    port: 443
+    cipher: aes-256-gcm
+    password: pKEW8JPByTVTLtM
+    udp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - Cairo · @vpnsal
       - Cairo · 4Nika-2fe0e1a5f1
+      - Cairo · 4Nika-a66d489b0e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Cairo · @vpnsal
       - Cairo · 4Nika-2fe0e1a5f1
+      - Cairo · 4Nika-a66d489b0e
 rules:
   - MATCH,Proxy

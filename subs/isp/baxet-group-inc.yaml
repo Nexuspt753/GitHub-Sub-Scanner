@@ -1,4 +1,11 @@
 proxies:
+  - type: ss
+    name: 🇯🇵08
+    server: 167.17.179.141
+    port: 443
+    cipher: chacha20-ietf-poly1305
+    password: wZMrP9NAAYp7RVDmqUjnEg
+    udp: true
   - type: trojan
     name: leviconfigs🪐-13
     server: 193.124.46.65
@@ -18,22 +25,6 @@ proxies:
     sni: 193.124.46.65
     client-fingerprint: chrome
   - type: vless
-    name: 4Sarina-7ddd5e6cf3
-    server: 167.17.183.99
-    port: 443
-    uuid: 69279e79-7938-4e75-8560-705f3d056ade
-    udp: true
-    tls: true
-    client-fingerprint: ios
-    servername: denot-8up7.edge-mil-jgpthc.workers.dev
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /stream/DEVCOP/705f3d056ade/loc-0?ed=2048
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: denot-8up7.edge-mil-jgpthc.workers.dev
-  - type: vless
     name: 4Jadi-0ccb92bf35
     server: 103.115.18.54
     port: 443
@@ -49,24 +40,6 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: cdn8848.776676.xyz
-  - type: vmess
-    name: 4FreeIran-604b2d3079
-    server: 166.1.18.196
-    port: 443
-    uuid: 598395e6-f4e3-46fa-ba85-0a8e48c9d677
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: cg1c15.waimaojd.com
-    network: ws
-    ws-opts:
-      path: /api/v1/graphql
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: cg1c15.waimaojd.com
   - type: vmess
     name: 4Kian-f16edfba92
     server: 166.1.18.220
@@ -85,24 +58,6 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: cg1c16.waimaojd.com
-  - type: vmess
-    name: 4Mohsen-8f850f7786
-    server: 194.58.44.106
-    port: 443
-    uuid: 598395e6-f4e3-46fa-ba85-0a8e48c9d677
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: cg1c13.waimaojd.com
-    network: ws
-    ws-opts:
-      path: /api/v1/graphql
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: cg1c13.waimaojd.com
   - type: vmess
     name: 4Kian-a76bb54411
     server: 194.58.44.106
@@ -138,34 +93,50 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: cg1c14.waimaojd.com
+  - type: vmess
+    name: 4Nika-8387fee72b
+    server: cg1c07.waimaojd.com
+    port: 443
+    uuid: be8e3136-b874-4085-bd23-ec3699300490
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: cg1c07.waimaojd.com
+    network: ws
+    ws-opts:
+      path: /api/v1/graphql
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: cg1c07.waimaojd.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 🇯🇵08
       - leviconfigs🪐-13
       - 4Jadi-cb80581f91
-      - 4Sarina-7ddd5e6cf3
       - 4Jadi-0ccb92bf35
-      - 4FreeIran-604b2d3079
       - 4Kian-f16edfba92
-      - 4Mohsen-8f850f7786
       - 4Kian-a76bb54411
       - 4Jadi-cc1ab3b375
+      - 4Nika-8387fee72b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 🇯🇵08
       - leviconfigs🪐-13
       - 4Jadi-cb80581f91
-      - 4Sarina-7ddd5e6cf3
       - 4Jadi-0ccb92bf35
-      - 4FreeIran-604b2d3079
       - 4Kian-f16edfba92
-      - 4Mohsen-8f850f7786
       - 4Kian-a76bb54411
       - 4Jadi-cc1ab3b375
+      - 4Nika-8387fee72b
 rules:
   - MATCH,Proxy

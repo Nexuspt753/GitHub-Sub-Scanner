@@ -1,30 +1,50 @@
 proxies:
   - type: vless
-    name: 4FreeIran-ad6f2a6408
-    server: 192.248.183.55
-    port: 443
-    uuid: 9866c493-2cb9-4c4b-b2be-884ff3c33f3f
+    name: VPsave
+    server: rfiwnhkq.easyiran.org
+    port: 8443
+    uuid: 355c2d4c-5fc8-4a12-b8b7-a08dc787e87a
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: dl.google.com
-    reality-opts:
-      public-key: 0cF80-KndK-vhrUSuy0xTeN9XPhK_pOjOOIFKUQCwgA
-      short-id: 9577aefc8ce16d63
-    flow: xtls-rprx-vision
+    servername: rfiwnhkq.easyiran.org
     xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: rfiwnhkq.easyiran.org
+  - type: vless
+    name: 🇩🇪238160
+    server: rfiwnhkq.easyiran.org
+    port: 8443
+    uuid: 355c2d4c-5fc8-4a12-b8b7-a08dc787e87a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: rfiwnhkq.easyiran.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: rfiwnhkq.easyiran.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-ad6f2a6408
+      - VPsave
+      - 🇩🇪238160
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-ad6f2a6408
+      - VPsave
+      - 🇩🇪238160
 rules:
   - MATCH,Proxy

@@ -1,32 +1,30 @@
 proxies:
-  - type: vless
-    name: 4Nika-39971d3d2c
-    server: 194.180.191.200
+  - type: trojan
+    name: VPsave
+    server: 5.181.158.96
     port: 443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: v2n5.11676767.xyz
-    xudp: true
+    sni: uuu-2-8uuu.ccc3cosmo.top
+    client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /doujin/channels/cb
+      path: /images
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: v2n5.11676767.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-39971d3d2c
+      - VPsave
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-39971d3d2c
+      - VPsave
 rules:
   - MATCH,Proxy

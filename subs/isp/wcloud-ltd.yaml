@@ -1,0 +1,29 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-dbd6ef836b
+    server: 48.103.138.111
+    port: 443
+    uuid: 590164df-1ccc-4bc1-92cc-243a8989ebca
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: 48.103.138.111
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-dbd6ef836b
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-dbd6ef836b
+rules:
+  - MATCH,Proxy

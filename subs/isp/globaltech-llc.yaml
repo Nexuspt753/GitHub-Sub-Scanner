@@ -9,12 +9,23 @@ proxies:
     client-fingerprint: chrome
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-f5aa573bf9
+    server: 94.159.98.82
+    port: 2053
+    uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 🇩🇪
+      - 4Jadi-f5aa573bf9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -22,5 +33,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 🇩🇪
+      - 4Jadi-f5aa573bf9
 rules:
   - MATCH,Proxy

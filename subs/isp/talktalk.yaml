@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Jadi-65f57fd382
+    server: 45y43mzze.uawy-node.552213.xyz
+    port: 20000
+    uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.ragora.de
+    reality-opts:
+      public-key: cvWfxxOeo8Uwn9zkeYZ5Hx2DWnAxm9ahmVaioSf7bVI
+      short-id: "68214070"
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Sarina-051b15602d
     server: sdkmb8dke.plwy-node.552213.xyz
     port: 20000
@@ -13,34 +27,20 @@ proxies:
       short-id: "68214070"
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4FreeIran-aeb932c2ab
-    server: uejc41hge.it-node.552213.xyz
-    port: 20000
-    uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: docs.newsbank.com
-    reality-opts:
-      public-key: ZxiJPtxDoY0HSRIdacb904ZAbNQUyIkEujamOrbE6DU
-      short-id: bf978d09
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Jadi-65f57fd382
       - 4Sarina-051b15602d
-      - 4FreeIran-aeb932c2ab
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-65f57fd382
       - 4Sarina-051b15602d
-      - 4FreeIran-aeb932c2ab
 rules:
   - MATCH,Proxy

@@ -1,5 +1,12 @@
 proxies:
   - type: vless
+    name: 4Mohsen-0f96074f0d
+    server: 01-ir01.nimhub.ir
+    port: 1009
+    uuid: 68d80512-9f75-46b5-8015-eb2bf9ef8fc8
+    udp: true
+    xudp: true
+  - type: vless
     name: 4Sarina-bca5631e65
     server: snaplus.napsternetx.ir
     port: 1001
@@ -15,18 +22,29 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: cafeariel.ir
+  - type: vless
+    name: 4Sarina-224d973421
+    server: 01-ir01.nimhub.ir
+    port: 1009
+    uuid: fc80f6ff-e188-4050-9379-45276ec3d610
+    udp: true
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Mohsen-0f96074f0d
       - 4Sarina-bca5631e65
+      - 4Sarina-224d973421
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-0f96074f0d
       - 4Sarina-bca5631e65
+      - 4Sarina-224d973421
 rules:
   - MATCH,Proxy

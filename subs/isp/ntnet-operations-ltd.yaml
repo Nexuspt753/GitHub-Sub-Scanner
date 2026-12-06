@@ -1,0 +1,59 @@
+proxies:
+  - type: hysteria2
+    name: ICV2RAY
+    server: itxa1poj.zibayeman.com
+    port: 31229
+    password: ai8f50xzr51p6qwn
+    sni: itxa1poj.zibayeman.com
+    skip-cert-verify: false
+    alpn:
+      - h2
+      - http/1.1
+      - h3
+    obfs: salamander
+    obfs-password: 3o2w8n0teyh0syjs
+  - type: hysteria2
+    name: MigMigVPNSHOP
+    server: itxa1poj.zibayeman.com
+    port: 31229
+    password: ai8f50xzr51p6qwn
+    sni: itxa1poj.zibayeman.com
+    skip-cert-verify: false
+    alpn:
+      - h2
+      - http/1.1
+      - h3
+    obfs: salamander
+    obfs-password: 3o2w8n0teyh0syjs
+  - type: hysteria2
+    name: V2rayNPVTConfig
+    server: itxa1poj.zibayeman.com
+    port: 31229
+    password: ai8f50xzr51p6qwn
+    sni: itxa1poj.zibayeman.com
+    skip-cert-verify: false
+    alpn:
+      - h2
+      - http/1.1
+      - h3
+    obfs: salamander
+    obfs-password: 3o2w8n0teyh0syjs
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - ICV2RAY
+      - MigMigVPNSHOP
+      - V2rayNPVTConfig
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - ICV2RAY
+      - MigMigVPNSHOP
+      - V2rayNPVTConfig
+rules:
+  - MATCH,Proxy
