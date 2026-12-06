@@ -1,5 +1,44 @@
 proxies:
   - type: vless
+    name: MTMVPN
+    server: 46.8.220.11
+    port: 443
+    uuid: ca416814-a49f-4994-8558-b0475df6b217
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: tvsportslive.fr
+    reality-opts:
+      public-key: xMdXe0EI3-KyvXxNfAVrSXJzBhTcmQ5735LfwlByq1Q
+      short-id: 4a6efd81
+    xudp: true
+  - type: vless
+    name: Telegram
+    server: 46.8.220.11
+    port: 443
+    uuid: ca416814-a49f-4994-8558-b0475df6b217
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: tvsportslive.fr
+    reality-opts:
+      public-key: xMdXe0EI3-KyvXxNfAVrSXJzBhTcmQ5735LfwlByq1Q
+      short-id: 4a6efd81
+    xudp: true
+  - type: vless
+    name: Telegram%@VPNConnectd
+    server: 46.8.220.11
+    port: 443
+    uuid: ca416814-a49f-4994-8558-b0475df6b217
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: tvsportslive.fr
+    reality-opts:
+      public-key: xMdXe0EI3-KyvXxNfAVrSXJzBhTcmQ5735LfwlByq1Q
+      short-id: 4a6efd81
+    xudp: true
+  - type: vless
     name: ⚡03
     server: 188.130.231.27
     port: 8506
@@ -29,20 +68,42 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Kian-218aeae8c0
+    server: 188.130.231.29
+    port: 8504
+    uuid: c27cd3d2-412f-4c27-a819-1b0d2986cf29
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: janena.karzino-connected.com
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - MTMVPN
+      - Telegram
+      - Telegram%@VPNConnectd
       - ⚡03
       - 4Kian-d92dfe2e3e
+      - 4Kian-218aeae8c0
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - MTMVPN
+      - Telegram
+      - Telegram%@VPNConnectd
       - ⚡03
       - 4Kian-d92dfe2e3e
+      - 4Kian-218aeae8c0
 rules:
   - MATCH,Proxy

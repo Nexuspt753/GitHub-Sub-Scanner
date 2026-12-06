@@ -1,14 +1,5 @@
 proxies:
   - type: trojan
-    name: 4Jadi-271d38e9d7
-    server: 132.243.28.205
-    port: 443
-    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-    udp: true
-    tls: true
-    sni: uuu-2-8uuu.ccc3cosmo.top
-    client-fingerprint: chrome
-  - type: trojan
     name: 4Kian-673feafc4c
     server: 132.243.28.205
     port: 443
@@ -23,59 +14,52 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: uuu-2-8uuu.ccc3cosmo.top
-  - type: vmess
-    name: 4FreeIran-756033c66c
-    server: 185.233.203.113
+  - type: trojan
+    name: 4Kian-eb75382241
+    server: 132.243.28.205
     port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
+    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
     udp: true
-    xudp: true
-    skip-cert-verify: false
     tls: true
+    sni: uuu-2-8uuu.ccc3cosmo.top
+    client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /api/v1/gpu-stream/socket
+      path: /images
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
-  - type: vmess
-    name: 4Kian-75082a1add
-    server: 185.233.203.113
-    port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4FreeIran-855b14d422
+    server: 185.233.80.60
+    port: 8443
+    uuid: b69cf773-da16-486e-afce-a45b94f998b3
     udp: true
-    xudp: true
-    skip-cert-verify: false
     tls: true
-    servername: renderer-stream-2-62.mirra.now
+    client-fingerprint: chrome
+    servername: senflarelink-node-il65vh.pages.dev
+    xudp: true
     network: ws
     ws-opts:
-      path: /api/v1/gpu-stream/socket
+      path: /flow=
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
+        Host: senflarelink-node-il65vh.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-271d38e9d7
       - 4Kian-673feafc4c
-      - 4FreeIran-756033c66c
-      - 4Kian-75082a1add
+      - 4Kian-eb75382241
+      - 4FreeIran-855b14d422
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-271d38e9d7
       - 4Kian-673feafc4c
-      - 4FreeIran-756033c66c
-      - 4Kian-75082a1add
+      - 4Kian-eb75382241
+      - 4FreeIran-855b14d422
 rules:
   - MATCH,Proxy

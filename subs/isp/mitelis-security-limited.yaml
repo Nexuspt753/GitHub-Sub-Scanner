@@ -1,11 +1,5 @@
 proxies:
   - type: hysteria2
-    name: 4Mohsen-fcd1bd03a7
-    server: 2.26.6.2
-    port: 443
-    password: 96c05d38-f509-4968-8970-4a11918983ec
-    sni: pl.alderfield.apruxdomain.xyz
-  - type: hysteria2
     name: 4Sarina-65e9fefe7d
     server: 2.26.6.2
     port: 443
@@ -13,27 +7,28 @@ proxies:
     sni: pl.alderfield.apruxdomain.xyz
     skip-cert-verify: true
   - type: hysteria2
-    name: 4Mohsen-41e9daa175
+    name: 4Mohsen-62433c2f50
     server: pl.alderfield.apruxdomain.xyz
     port: 443
     password: 96c05d38-f509-4968-8970-4a11918983ec
     sni: pl.alderfield.apruxdomain.xyz
+    skip-cert-verify: false
+    alpn:
+      - h3
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-fcd1bd03a7
       - 4Sarina-65e9fefe7d
-      - 4Mohsen-41e9daa175
+      - 4Mohsen-62433c2f50
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-fcd1bd03a7
       - 4Sarina-65e9fefe7d
-      - 4Mohsen-41e9daa175
+      - 4Mohsen-62433c2f50
 rules:
   - MATCH,Proxy

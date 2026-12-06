@@ -1,20 +1,22 @@
 proxies:
   - type: hysteria2
-    name: 4Kian-07c6d1faa3
-    server: 143.203.81.124
-    port: 443
-    password: RZFRJEdyQQ3JKgYhzhXjhuX1
-    sni: us1.fastline0927.com
-    ports: 20000-21000
-  - type: hysteria2
     name: 4Jadi-8aa8e7511c
     server: 143.203.81.124
     port: 443
     password: RZFRJEdyQQ3JKgYhzhXjhuX1
     sni: us1.fastline0927.com
     skip-cert-verify: true
+  - type: trojan
+    name: 4Nika-49ab1aaff7
+    server: 186.241.106.5
+    port: 443
+    password: qpbw_r_Ykr5EZTGKX3mNZSVTj9liEAL3
+    udp: true
+    tls: true
+    sni: 186.241.106.5
+    client-fingerprint: chrome
   - type: vless
-    name: 4Mohsen-b83a7c2397
+    name: 4Jadi-1215c0392e
     server: 143.203.81.123
     port: 443
     uuid: 777a3ec8-ace1-4bc2-a904-f1151718a2f9
@@ -22,6 +24,9 @@ proxies:
     tls: true
     client-fingerprint: chrome
     servername: www.apple.com
+    reality-opts:
+      public-key: J17gXd889eT4F0SQQZ03PFP6OTkok-2JPILHjKYkbAI
+      short-id: 82d7f9442034245c
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -29,17 +34,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Kian-07c6d1faa3
       - 4Jadi-8aa8e7511c
-      - 4Mohsen-b83a7c2397
+      - 4Nika-49ab1aaff7
+      - 4Jadi-1215c0392e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-07c6d1faa3
       - 4Jadi-8aa8e7511c
-      - 4Mohsen-b83a7c2397
+      - 4Nika-49ab1aaff7
+      - 4Jadi-1215c0392e
 rules:
   - MATCH,Proxy

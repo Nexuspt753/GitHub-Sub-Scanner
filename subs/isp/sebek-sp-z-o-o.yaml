@@ -1,26 +1,23 @@
 proxies:
   - type: vless
-    name: 4FreeIran-aa55e856e0
+    name: vless
     server: poland.richforever.ru
     port: 443
     uuid: 71458a61-c75b-4413-9862-e3b02518d16e
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: poland.richforever.ru
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-aa55e856e0
+      - vless
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-aa55e856e0
+      - vless
 rules:
   - MATCH,Proxy

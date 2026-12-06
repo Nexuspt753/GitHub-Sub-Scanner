@@ -1,0 +1,23 @@
+proxies:
+  - type: ss
+    name: 4Nika-a9b3162d00
+    server: 145.225.92.204
+    port: 1080
+    cipher: chacha20-ietf-poly1305
+    password: ALQUUDx0IjczYJmyOz_szIveYfW8h6Bh
+    udp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-a9b3162d00
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-a9b3162d00
+rules:
+  - MATCH,Proxy

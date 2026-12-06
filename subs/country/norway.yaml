@@ -1,4 +1,18 @@
 proxies:
+  - type: trojan
+    name: Sandefjord · 4FreeIran-181f185614
+    server: 194.5.98.83
+    port: 8443
+    password: f426d3c9-fb43-43c0-868b-898dfa451a74
+    udp: true
+    tls: true
+    sni: likejennie.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
     name: Sandefjord · @VPsave
     server: 185.181.61.35
@@ -42,17 +56,31 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: Sandefjord · 4Sarina-f39f785c25
-    server: no2.starmy.store
-    port: 443
+    name: Sandefjord · 4Sarina-c851e41e5c
+    server: 185.181.61.35
+    port: 8443
     uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: no2.starmy.store
+    servername: no1.nfnpx.online
     reality-opts:
-      public-key: dKvUWTu7FLs8g46_N_-FSMeGd9OWBFH3x9NrS71bNFM
-      short-id: e956f10dc81ca4e0
+      public-key: 0umbNTMuKSeaTCDhINV7qSjDVagQtDcXMt1wXoz9TzQ
+      short-id: 80658c8c412c90a1
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: Sandefjord · 4FreeIran-8b693bf050
+    server: 87.120.104.60
+    port: 24443
+    uuid: e2ea4e27-3497-4174-a085-734d6473f2f2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: cdn.shopify.com
+    reality-opts:
+      public-key: BdP6J16lFLZtQKwujGOU-EF0sDsKPxM6GREJTxo3mlE
+      short-id: e4
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -60,19 +88,23 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - Sandefjord · 4FreeIran-181f185614
       - Sandefjord · @VPsave
       - Sandefjord · [11387]
       - Sandefjord · 🇳🇴238245
-      - Sandefjord · 4Sarina-f39f785c25
+      - Sandefjord · 4Sarina-c851e41e5c
+      - Sandefjord · 4FreeIran-8b693bf050
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - Sandefjord · 4FreeIran-181f185614
       - Sandefjord · @VPsave
       - Sandefjord · [11387]
       - Sandefjord · 🇳🇴238245
-      - Sandefjord · 4Sarina-f39f785c25
+      - Sandefjord · 4Sarina-c851e41e5c
+      - Sandefjord · 4FreeIran-8b693bf050
 rules:
   - MATCH,Proxy

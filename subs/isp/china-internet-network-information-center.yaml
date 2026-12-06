@@ -1,12 +1,4 @@
 proxies:
-  - type: hysteria2
-    name: 4Nika-1c992dc34b
-    server: 103.118.211.224
-    port: 443
-    password: khy2_b31bfe07f728410ab1b34a393cdef611_IvsrJxXU8qOu5bbYtAKAjnwxemPr3yPlOmvmEPVRONU
-    sni: panel.kimicu.online
-    obfs: salamander
-    obfs-password: 6Fd7ZJIxGkeOXD1hU0HSvNvb-kGZh55j
   - type: vless
     name: MTMVPN-105
     server: 103.118.211.224
@@ -21,37 +13,34 @@ proxies:
       short-id: c01c651e840afe9e
     flow: xtls-rprx-vision
     xudp: true
-  - type: vmess
-    name: 4Nika-b8630bc7fb
-    server: 124.222.189.225
-    port: 80
-    uuid: a8c9ad5b-1f58-4234-b5fe-a895bee9a047
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4Kian-a5302cc2d5
+    server: 103.118.211.224
+    port: 8443
+    uuid: 2da4d8ab-7070-40d2-b8e4-a3e967537b8c
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: j0aOXsDbBatQhT5rXmlRj0UeW3V1a7ryVn9QivZSwXg
+      short-id: c01c651e840afe9e
+    flow: xtls-rprx-vision
     xudp: true
-    skip-cert-verify: false
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-1c992dc34b
       - MTMVPN-105
-      - 4Nika-b8630bc7fb
+      - 4Kian-a5302cc2d5
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-1c992dc34b
       - MTMVPN-105
-      - 4Nika-b8630bc7fb
+      - 4Kian-a5302cc2d5
 rules:
   - MATCH,Proxy

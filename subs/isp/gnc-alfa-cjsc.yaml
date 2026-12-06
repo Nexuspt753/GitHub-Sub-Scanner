@@ -1,32 +1,31 @@
 proxies:
-  - type: vless
-    name: 4Mohsen-95d45ef3c4
-    server: 88.218.92.157
-    port: 8443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+  - type: trojan
+    name: 4Nika-aec5629f90
+    server: 88.218.92.205
+    port: 443
+    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: v2n4.11676767.xyz
-    xudp: true
+    sni: 0o3vr2n5k2.bpuk2026.top
+    client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /
+      path: /images
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: v2n4.11676767.xyz
+        Host: 0o3vr2n5k2.bpuk2026.top
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-95d45ef3c4
+      - 4Nika-aec5629f90
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-95d45ef3c4
+      - 4Nika-aec5629f90
 rules:
   - MATCH,Proxy

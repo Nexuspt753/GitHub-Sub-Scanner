@@ -1,6 +1,6 @@
 proxies:
   - type: hysteria2
-    name: 4Mohsen-80f4d8594c
+    name: 4Sarina-2cdf826a5d
     server: 94.183.164.119
     port: 24403
     password: 549766c3-fa5f-471e-8031-ffc1f8d5064f
@@ -40,24 +40,33 @@ proxies:
       short-id: 4640a2f00a8b7e07
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-5511e633e3
+    server: 777.gosru.com
+    port: 443
+    uuid: b6198933-aa7b-4e4c-b1eb-6c48ee438481
+    udp: true
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-80f4d8594c
+      - 4Sarina-2cdf826a5d
       - 4Sarina-df82d4b299
       - 4Sarina-ae0528b633
       - 4Kian-cf54891a0b
+      - 4Mohsen-5511e633e3
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-80f4d8594c
+      - 4Sarina-2cdf826a5d
       - 4Sarina-df82d4b299
       - 4Sarina-ae0528b633
       - 4Kian-cf54891a0b
+      - 4Mohsen-5511e633e3
 rules:
   - MATCH,Proxy

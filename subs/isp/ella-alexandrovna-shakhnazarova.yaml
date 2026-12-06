@@ -1,12 +1,25 @@
 proxies:
   - type: vless
-    name: 4Kian-84d9ec7ca0
+    name: VPsave
     server: pl-rakora1.maxtelemost.com
     port: 443
     uuid: dfca7e82-0e41-44df-9983-35003c17612d
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: chrome
+    servername: pl-rakora1.maxtelemost.com
+    reality-opts:
+      public-key: xkkZ9c9fKpqAEtxayliz20XNyDb-tk1Xx4waH4hkEGM
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-2ed4d24ba7
+    server: pl-rakora1.maxtelemost.com
+    port: 443
+    uuid: dfca7e82-0e41-44df-9983-35003c17612d
+    udp: true
+    tls: true
+    client-fingerprint: chrome
     servername: pl-rakora1.maxtelemost.com
     reality-opts:
       public-key: xkkZ9c9fKpqAEtxayliz20XNyDb-tk1Xx4waH4hkEGM
@@ -17,13 +30,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Kian-84d9ec7ca0
+      - VPsave
+      - 4Jadi-2ed4d24ba7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-84d9ec7ca0
+      - VPsave
+      - 4Jadi-2ed4d24ba7
 rules:
   - MATCH,Proxy

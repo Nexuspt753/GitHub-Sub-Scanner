@@ -1,0 +1,43 @@
+proxies:
+  - type: vless
+    name: 4Sarina-1df862985e
+    server: 103.234.53.85
+    port: 443
+    uuid: 6495846c-991c-4e99-a555-da4f06599c4b
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-48ee6f5400
+    server: 103.234.53.85
+    port: 443
+    uuid: 6495846c-991c-4e99-a555-da4f06599c4b
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: QWNeFVmJBxtOl64IBIAY5o1ism_k7QxxIFvxo3ogoRg
+      short-id: ad9b6a66314311a0
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-1df862985e
+      - 4Kian-48ee6f5400
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-1df862985e
+      - 4Kian-48ee6f5400
+rules:
+  - MATCH,Proxy

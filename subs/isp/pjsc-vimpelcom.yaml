@@ -1,27 +1,28 @@
 proxies:
-  - type: vless
-    name: v2ray313
-    server: 78.159.250.83
+  - type: trojan
+    name: 4Nika-637d6f8306
+    server: 78.159.250.172
     port: 443
-    uuid: f656c4b9-54dc-44cc-a142-e242ce687e56
+    password: Gg5snHQEs98NHtcDVuv7AfAKLzE2Zhxt
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: dualarrow.net
-    flow: xtls-rprx-vision
-    xudp: true
+    sni: node228.overgroup.cloud
+    alpn:
+      - h2
+      - http/1.1
+    client-fingerprint: firefox
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - v2ray313
+      - 4Nika-637d6f8306
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - v2ray313
+      - 4Nika-637d6f8306
 rules:
   - MATCH,Proxy

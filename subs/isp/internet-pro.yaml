@@ -1,23 +1,48 @@
 proxies:
-  - type: hysteria2
-    name: 4Nika-2848301b9a
-    server: 94.141.102.196
-    port: 21
-    password: GIFCjtpiGVOsrCy2kgBmgndXX5lUP7Eb
-    sni: fin9.cft-razor.online
-    skip-cert-verify: true
+  - type: vless
+    name: 4FreeIran-157df68855
+    server: 2.58.126.215
+    port: 443
+    uuid: 26a4988c-903e-479a-9ab9-54cd72717278
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: kz-kazilik.fantoff.online
+    reality-opts:
+      public-key: c8IEc_c_QBmI5YAwILoVH0xw2xC4AJgJDKEYKcmKogo
+      short-id: 7f2e9c4b1a8d6e55
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-0326c4360c
+    server: 2.58.126.215
+    port: 8443
+    uuid: 26a4988c-903e-479a-9ab9-54cd72717278
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: lt-lietuva.fantoff.online
+    reality-opts:
+      public-key: 2VDvK_MUMJQou2QHniofZOKRHcslWrJ6wtblKf2AilY
+      short-id: 7f2e9c4b1a8d6e55
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-2848301b9a
+      - 4FreeIran-157df68855
+      - 4FreeIran-0326c4360c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-2848301b9a
+      - 4FreeIran-157df68855
+      - 4FreeIran-0326c4360c
 rules:
   - MATCH,Proxy
