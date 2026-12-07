@@ -1,4 +1,24 @@
 proxies:
+  - type: hysteria2
+    name: 4Jadi-ce4a81f55b
+    server: 135.126.63.155
+    port: 443
+    password: 98dbcab7-e4e4-482e-bdf2-8da003bf11d4
+    sni: berlin.stopurban.ru
+  - type: vless
+    name: MTMVPN-113
+    server: 135.126.63.10
+    port: 443
+    uuid: 6260affa-b5c5-4bf5-9968-a172032ffd5d
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: de2.edge-sync.one
+    reality-opts:
+      public-key: Vubvp6rCc4TCm_vzdjNSenPFZ2VK1rIxat61wQifx3g
+      short-id: 7a4e91c2b805d3f6
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vless
     name: 4Nika-3998dd5189
     server: 135.126.63.10
@@ -13,18 +33,38 @@ proxies:
       short-id: 7a4e91c2b805d3f6
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-0884dafac9
+    server: pl1.klicdnru.top
+    port: 443
+    uuid: b883936e-4bf5-4e11-ada5-06e55f5bb8b6
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: pl1.klicdnru.top
+    reality-opts:
+      public-key: X0KpG1lJ-DfdUqLF9ixEvVokoQbyNBb5s_6XUQiFZRo
+      short-id: 1d166c3300ef64b3
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Jadi-ce4a81f55b
+      - MTMVPN-113
       - 4Nika-3998dd5189
+      - 4Sarina-0884dafac9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-ce4a81f55b
+      - MTMVPN-113
       - 4Nika-3998dd5189
+      - 4Sarina-0884dafac9
 rules:
   - MATCH,Proxy

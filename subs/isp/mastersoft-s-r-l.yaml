@@ -13,12 +13,41 @@ proxies:
       short-id: cc8e0ee0b70492fa
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-eb657c6a9f
+    server: cz.unlocknet.store
+    port: 443
+    uuid: 42c5c37a-a19f-49ec-ab76-f76f8ba43b84
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: cz.unlocknet.store
+    reality-opts:
+      public-key: yV5L3uAs0sXblP5zHJ1VBEuv0B3BuW1ncKJNSxNb8Q0
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-297c2e60b7
+    server: demsn.welnax.ir
+    port: 9443
+    uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: demsn.welnax.ir
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-e9760f3e27
+      - 4Sarina-eb657c6a9f
+      - 4Kian-297c2e60b7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +55,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-e9760f3e27
+      - 4Sarina-eb657c6a9f
+      - 4Kian-297c2e60b7
 rules:
   - MATCH,Proxy

@@ -13,12 +13,23 @@ proxies:
       short-id: 8f1672adae6b9a11
     flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: 4Jadi-f7f055611f
+    server: t1.mehchannel.ir
+    port: 2212
+    uuid: 6aa092b8-cad6-4573-8442-e5c3f7cc90c3
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-3545ee8f76
+      - 4Jadi-f7f055611f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +37,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-3545ee8f76
+      - 4Jadi-f7f055611f
 rules:
   - MATCH,Proxy

@@ -1,29 +1,29 @@
 proxies:
   - type: vless
-    name: 4Mohsen-dbd6ef836b
-    server: 48.103.138.111
-    port: 443
-    uuid: 590164df-1ccc-4bc1-92cc-243a8989ebca
+    name: 4Nika-9870968b2a
+    server: 177.202.118.69
+    port: 3356
+    uuid: f4068b0c-ce37-4de2-9652-9e6dd86a5d49
     udp: true
     tls: true
     client-fingerprint: firefox
-    alpn:
-      - http/1.1
-    servername: 48.103.138.111
-    flow: xtls-rprx-vision
+    servername: fr1-v6k.wcloud.su
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-dbd6ef836b
+      - 4Nika-9870968b2a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-dbd6ef836b
+      - 4Nika-9870968b2a
 rules:
   - MATCH,Proxy

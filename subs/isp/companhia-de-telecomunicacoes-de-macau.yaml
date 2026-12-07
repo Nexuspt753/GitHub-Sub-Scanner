@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-d579f2776e
+    server: 60.246.11.122
+    port: 443
+    uuid: 0926cac2-cdb1-405a-9454-796585658a24
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: proxytunnel-d7r.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: proxytunnel-d7r.pages.dev
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-d579f2776e
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-d579f2776e
+rules:
+  - MATCH,Proxy

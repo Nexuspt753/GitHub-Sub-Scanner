@@ -1,28 +1,27 @@
 proxies:
-  - type: trojan
-    name: 4Nika-637d6f8306
-    server: 78.159.250.172
+  - type: vless
+    name: 4Sarina-0f58479863
+    server: 78.159.250.83
     port: 443
-    password: Gg5snHQEs98NHtcDVuv7AfAKLzE2Zhxt
+    uuid: f656c4b9-54dc-44cc-a142-e242ce687e56
     udp: true
     tls: true
-    sni: node228.overgroup.cloud
-    alpn:
-      - h2
-      - http/1.1
-    client-fingerprint: firefox
+    client-fingerprint: chrome
+    servername: dualarrow.net
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-637d6f8306
+      - 4Sarina-0f58479863
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-637d6f8306
+      - 4Sarina-0f58479863
 rules:
   - MATCH,Proxy

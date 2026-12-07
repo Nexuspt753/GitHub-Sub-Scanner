@@ -1,5 +1,20 @@
 proxies:
   - type: vless
+    name: تلگرام
+    server: spain.smartpump.ir
+    port: 2080
+    uuid: f560ffe1-8f05-430a-92d9-fc0ce7644691
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: irss.smartpump.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
     name: 4Jadi-d4df8f6dba
     server: server1.sub-rock.ir
     port: 1370
@@ -11,6 +26,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - تلگرام
       - 4Jadi-d4df8f6dba
   - name: Auto
     type: url-test
@@ -18,6 +34,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - تلگرام
       - 4Jadi-d4df8f6dba
 rules:
   - MATCH,Proxy

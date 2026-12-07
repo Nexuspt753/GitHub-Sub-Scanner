@@ -1,10 +1,10 @@
 proxies:
   - type: ss
-    name: Tel-@AZARBAYJAB1🍶
+    name: ss
     server: 216.105.168.18
     port: 443
     cipher: chacha20-ietf-poly1305
-    password: bQZl7HDxSabr1FurTYQHFU
+    password: hCCWOcIsK5wrFz4OX70rWf
     udp: true
   - type: ss
     name: ghand_sheken
@@ -14,37 +14,44 @@ proxies:
     password: 4e501338a6c03d7626f2fa0e09ed66d6
     udp: true
   - type: ss
-    name: 4FreeIran-83d0ecfa63
-    server: 103.214.109.42
-    port: 11735
-    cipher: aes-128-gcm
-    password: 042fcab1108c2f8c5c08efbed4a16cfa
-    udp: true
-  - type: ss
     name: 4Nika-5b6af41340
     server: 66.23.205.30
     port: 13420
     cipher: aes-128-gcm
     password: d9973d4a38a34170b639b6138219b109
     udp: true
+  - type: vless
+    name: 4Nika-ea507cbbb9
+    server: 172.96.164.67
+    port: 443
+    uuid: bb91dcce-035d-4759-b2d5-bd5bd63a283c
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: usanode.velox-network.org
+    reality-opts:
+      public-key: 3XDozLVIfNqaBb7viWiGxeraYaD7N0ejmmOpjPIV100
+      short-id: a1ab5a56bcca12
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - Tel-@AZARBAYJAB1🍶
+      - ss
       - ghand_sheken
-      - 4FreeIran-83d0ecfa63
       - 4Nika-5b6af41340
+      - 4Nika-ea507cbbb9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Tel-@AZARBAYJAB1🍶
+      - ss
       - ghand_sheken
-      - 4FreeIran-83d0ecfa63
       - 4Nika-5b6af41340
+      - 4Nika-ea507cbbb9
 rules:
   - MATCH,Proxy

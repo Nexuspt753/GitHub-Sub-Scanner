@@ -1,0 +1,50 @@
+proxies:
+  - type: vless
+    name: 4Jadi-5a029697a1
+    server: proxy999.alwaysdata.net
+    port: 443
+    uuid: 5efabea4-f6d4-91fd-b8f0-17e004c89c60
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: proxy999.alwaysdata.net
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /node/5efabea4
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: proxy999.alwaysdata.net
+  - type: vless
+    name: 4Jadi-f9148e0f69
+    server: proxy999.alwaysdata.net
+    port: 443
+    uuid: 5efabea4-f6d4-91fd-b8f0-17e004c89c60
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: proxy999.alwaysdata.net
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /node/5efabea4fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: proxy999.alwaysdata.net
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-5a029697a1
+      - 4Jadi-f9148e0f69
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-5a029697a1
+      - 4Jadi-f9148e0f69
+rules:
+  - MATCH,Proxy

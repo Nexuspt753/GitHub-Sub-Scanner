@@ -1,9 +1,51 @@
 proxies:
+  - type: hysteria2
+    name: 4Sarina-7efe2d5469
+    server: 132.243.229.119
+    port: 443
+    password: 1601f6a5-bebb-4287-b65f-d7f118a58c44
+    sni: pl.norrbitch.pro
+  - type: hysteria2
+    name: 4Jadi-4bb851c5ce
+    server: 5.10.217.98
+    port: 443
+    password: 1601f6a5-bebb-4287-b65f-d7f118a58c44
+    sni: at.norrbitch.pro
+  - type: hysteria2
+    name: 4Jadi-7736caed24
+    server: at.norrbitch.pro
+    port: 443
+    password: 1601f6a5-bebb-4287-b65f-d7f118a58c44
+    sni: at.norrbitch.pro
+    alpn:
+      - h3
+  - type: hysteria2
+    name: 4Nika-a8a02befcd
+    server: pl.norrbitch.pro
+    port: 443
+    password: 1601f6a5-bebb-4287-b65f-d7f118a58c44
+    sni: pl.norrbitch.pro
+    alpn:
+      - h3
   - type: vless
-    name: 4Sarina-1d087cae5b
+    name: 4Sarina-cbe86bf688
+    server: 153.52.79.88
+    port: 8443
+    uuid: 1601f6a5-bebb-4287-b65f-d7f118a58c44
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: vandrel.cloud
+    reality-opts:
+      public-key: cynncQk7kKzEQaExg-FN7pMqFaZPSXEi_Ggy7AXXmVg
+      short-id: 3f8ad1
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-d95e1b386f
     server: endpoints.m2ip-video.cloud
     port: 8443
-    uuid: b648ba8d-7e13-411c-92ab-3284456c3821
+    uuid: 1601f6a5-bebb-4287-b65f-d7f118a58c44
     udp: true
     tls: true
     client-fingerprint: firefox
@@ -18,13 +60,23 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Sarina-1d087cae5b
+      - 4Sarina-7efe2d5469
+      - 4Jadi-4bb851c5ce
+      - 4Jadi-7736caed24
+      - 4Nika-a8a02befcd
+      - 4Sarina-cbe86bf688
+      - 4Kian-d95e1b386f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-1d087cae5b
+      - 4Sarina-7efe2d5469
+      - 4Jadi-4bb851c5ce
+      - 4Jadi-7736caed24
+      - 4Nika-a8a02befcd
+      - 4Sarina-cbe86bf688
+      - 4Kian-d95e1b386f
 rules:
   - MATCH,Proxy

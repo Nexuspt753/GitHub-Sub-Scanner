@@ -1,5 +1,12 @@
 proxies:
   - type: hysteria2
+    name: 4Nika-e8e6116bb0
+    server: 108.181.17.92
+    port: 51430
+    password: 2c366360-0333-4738-9423-6d5b378e3594
+    sni: api.push.apple.com
+    skip-cert-verify: true
+  - type: hysteria2
     name: 4Mohsen-a5e71d8d36
     server: 108.181.17.92
     port: 51993
@@ -13,6 +20,28 @@ proxies:
     password: 2c366360-0333-4738-9423-6d5b378e3594
     sni: api.push.apple.com
     skip-cert-verify: true
+  - type: hysteria2
+    name: 4Mohsen-d55d09d765
+    server: 108.181.9.242
+    port: 51768
+    password: 2c366360-0333-4738-9423-6d5b378e3594
+    sni: iosapps.itunes.apple.com
+    skip-cert-verify: true
+  - type: hysteria2
+    name: 4Kian-c3a8bbea42
+    server: 108.181.9.242
+    port: 443
+    password: 2c366360-0333-4738-9423-6d5b378e3594
+    sni: iosapps.itunes.apple.com
+    skip-cert-verify: true
+  - type: hysteria2
+    name: 4FreeIran-07aa206a4a
+    server: 108.181.9.242
+    port: 50000
+    password: 2c366360-0333-4738-9423-6d5b378e3594
+    sni: iosapps.itunes.apple.com
+    skip-cert-verify: true
+    fingerprint: cf7790610abd92e3c38d6bcf932d34ace22b8edfa9260d6a1270722359595502
   - type: hysteria2
     name: 4Kian-839567ec34
     server: 108.181.17.92
@@ -33,13 +62,6 @@ proxies:
     port: 443
     cipher: chacha20-ietf-poly1305
     password: 6yzcGxLalx0T
-    udp: true
-  - type: ss
-    name: 4Sarina-bd2a135202
-    server: 108.181.122.170
-    port: 443
-    cipher: chacha20-ietf-poly1305
-    password: CJmTCCx7Ltud
     udp: true
   - type: ss
     name: 4Jadi-dca1c25b13
@@ -76,47 +98,61 @@ proxies:
     cipher: chacha20-ietf-poly1305
     password: qItG8SueYQcP
     udp: true
-  - type: ss
-    name: 🇪🇸ES-108.181.121.170-0190
-    server: 108.181.121.170
-    port: 443
-    cipher: chacha20-ietf-poly1305
-    password: qItG8SueYQcP
+  - type: trojan
+    name: 4Mohsen-fc46eed505
+    server: 53-us-1.lovebaipiao.net
+    port: 2053
+    password: 2c366360-0333-4738-9423-6d5b378e3594
     udp: true
+    tls: true
+    sni: 53-us-1.lovebaipiao.net
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /images
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 53-us-1.lovebaipiao.net
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Nika-e8e6116bb0
       - 4Mohsen-a5e71d8d36
       - 4FreeIran-3b3af90063
+      - 4Mohsen-d55d09d765
+      - 4Kian-c3a8bbea42
+      - 4FreeIran-07aa206a4a
       - 4Kian-839567ec34
       - 4Kian-e3154202d2
       - 4Sarina-09ee60e8a6
-      - 4Sarina-bd2a135202
       - 4Jadi-dca1c25b13
       - 4Nika-cfdabfa5bc
       - 4Nika-38a4820b00
       - 🇪🇸
       - 4Kian-17602af85c
-      - 🇪🇸ES-108.181.121.170-0190
+      - 4Mohsen-fc46eed505
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-e8e6116bb0
       - 4Mohsen-a5e71d8d36
       - 4FreeIran-3b3af90063
+      - 4Mohsen-d55d09d765
+      - 4Kian-c3a8bbea42
+      - 4FreeIran-07aa206a4a
       - 4Kian-839567ec34
       - 4Kian-e3154202d2
       - 4Sarina-09ee60e8a6
-      - 4Sarina-bd2a135202
       - 4Jadi-dca1c25b13
       - 4Nika-cfdabfa5bc
       - 4Nika-38a4820b00
       - 🇪🇸
       - 4Kian-17602af85c
-      - 🇪🇸ES-108.181.121.170-0190
+      - 4Mohsen-fc46eed505
 rules:
   - MATCH,Proxy

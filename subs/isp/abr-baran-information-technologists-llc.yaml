@@ -26,39 +26,26 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: iran.panelsaz.com
   - type: vless
-    name: 4Jadi-cdbf33c970
-    server: runner.panelsaz.com
-    port: 2053
-    uuid: b77a18ef-5ca0-41a2-ab3a-a8bfbc28671d
+    name: 4Mohsen-8c15d56f29
+    server: psychology.nabatibooks.ir
+    port: 50054
+    uuid: 7a3d4380-c883-4c5f-b4fc-394f21935386
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.digikala.com
+    reality-opts:
+      public-key: 56PAmRz_ScZ88o3ANQUQi61kbm_InJBthqHbc3cqTAI
+      short-id: 2615ac13919f5bd9
     xudp: true
-    network: ws
-    ws-opts:
-      path: /free
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: iran.panelsaz.com
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
   - type: vmess
     name: 4Kian-8e27ed4e7f
     server: rma2.rmaaccshop.ir
     port: 12146
     uuid: 83c21735-22a2-4b90-8457-365a6e7fef15
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    network: ws
-    ws-opts:
-      path: /rma
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: rma4.rmaaccshop.ir
-  - type: vmess
-    name: 4Mohsen-3e52590932
-    server: rma4.rmaaccshop.ir
-    port: 44808
-    uuid: 0a6c6c12-d4bd-485e-9bf1-59acec564eef
     alterId: 0
     cipher: auto
     udp: true
@@ -86,6 +73,22 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: rma4.rmaaccshop.ir
+  - type: vmess
+    name: 4Jadi-0651677131
+    server: rma7.rmaaccshop.ir
+    port: 12146
+    uuid: 9d1bb4a3-1800-4a12-96fc-962719b47b2c
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /rma
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: rma4.rmaaccshop.ir
 proxy-groups:
   - name: Proxy
     type: select
@@ -93,10 +96,10 @@ proxy-groups:
       - Auto
       - VPsave
       - TEHRANARGO@
-      - 4Jadi-cdbf33c970
+      - 4Mohsen-8c15d56f29
       - 4Kian-8e27ed4e7f
-      - 4Mohsen-3e52590932
       - 4Kian-eef8979ca9
+      - 4Jadi-0651677131
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -105,9 +108,9 @@ proxy-groups:
     proxies:
       - VPsave
       - TEHRANARGO@
-      - 4Jadi-cdbf33c970
+      - 4Mohsen-8c15d56f29
       - 4Kian-8e27ed4e7f
-      - 4Mohsen-3e52590932
       - 4Kian-eef8979ca9
+      - 4Jadi-0651677131
 rules:
   - MATCH,Proxy

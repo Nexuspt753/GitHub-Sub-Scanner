@@ -13,12 +13,27 @@ proxies:
       short-id: 79b420e34e67b356
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-ca3405d16b
+    server: 85.155.228.23
+    port: 443
+    uuid: d54a7bcb-8ef0-4048-8098-e1864293880c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: bab00in2.nat0nenkogo.pics
+    reality-opts:
+      public-key: FHz8UphJsAywB1sIO6G1zEsSyxhkWifNN364wJE6bQU
+      short-id: 79b420e34e67b356
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - VPsave
+      - 4Jadi-ca3405d16b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - VPsave
+      - 4Jadi-ca3405d16b
 rules:
   - MATCH,Proxy

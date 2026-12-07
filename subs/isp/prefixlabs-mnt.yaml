@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: MTMVPN
+    server: nl2-3volk.bogadavka.com
+    port: 443
+    uuid: cd18cd93-3106-441e-94cc-b9b0397ed8bc
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: nl2-3volk.bogadavka.com
+    reality-opts:
+      public-key: 78OhSLHCPxvrBIB5Ole06TU1ifjtAUuwNH_rjjHf71c
+      short-id: c5f8e2
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-99d3657079
     server: time.salphetka.ru
     port: 443
@@ -13,18 +27,36 @@ proxies:
       short-id: 654119f9d6f01dba
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Kian-fd1493e894
+    server: nl2-3volk.bogadavka.com
+    port: 443
+    uuid: cd18cd93-3106-441e-94cc-b9b0397ed8bc
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: nl2-3volk.bogadavka.com
+    reality-opts:
+      public-key: 78OhSLHCPxvrBIB5Ole06TU1ifjtAUuwNH_rjjHf71c
+      short-id: c5f8e2
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - MTMVPN
       - 4Kian-99d3657079
+      - 4Kian-fd1493e894
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - MTMVPN
       - 4Kian-99d3657079
+      - 4Kian-fd1493e894
 rules:
   - MATCH,Proxy

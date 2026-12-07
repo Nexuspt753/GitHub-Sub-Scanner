@@ -1,53 +1,32 @@
 proxies:
-  - type: vmess
-    name: 4Sarina-41da2db273
-    server: 185.36.143.71
+  - type: vless
+    name: 4Nika-c9213b7739
+    server: 194.117.88.72
     port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
+    uuid: 868f8edb-1dad-4ce5-bb3a-57eee507650b
     udp: true
-    xudp: true
-    skip-cert-verify: false
     tls: true
-    network: ws
-    ws-opts:
-      path: /api/v1/gpu-stream/socket
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
-  - type: vmess
-    name: 4Mohsen-c2593cd9c0
-    server: 185.36.143.71
-    port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
-    udp: true
+    client-fingerprint: qq
+    servername: nl2.alexdevtool.com
+    reality-opts:
+      public-key: 9luurS6sq0SlLnKxisDVpeRJSL0ltg9HiReisaoB4m4
+      short-id: 9c3c82cd428c66d8
     xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: renderer-stream-2-62.mirra.now
-    network: ws
-    ws-opts:
-      path: /api/v1/gpu-stream/socket
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-41da2db273
-      - 4Mohsen-c2593cd9c0
+      - 4Nika-c9213b7739
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-41da2db273
-      - 4Mohsen-c2593cd9c0
+      - 4Nika-c9213b7739
 rules:
   - MATCH,Proxy

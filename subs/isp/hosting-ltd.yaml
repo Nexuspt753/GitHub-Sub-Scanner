@@ -1,29 +1,34 @@
 proxies:
   - type: vless
-    name: 4Mohsen-444ca4ed2d
-    server: 178.250.242.202
-    port: 443
-    uuid: 1d723b81-03e7-4d8e-83b7-9b1d9f4557ef
+    name: 4Jadi-11fc6127f7
+    server: 178.250.242.34
+    port: 8443
+    uuid: 4e9c44d1-2bb1-4086-97fd-d9fe83d0ad86
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: major.astmatik.xyz
-    reality-opts:
-      public-key: MKAk3lSEdu0EOlN9XbIP3gczlPi-BA92a9C6iUJ8bzg
-    flow: xtls-rprx-vision
+    alpn:
+      - http/1.1
+    servername: files.conversiyalive.org
     xudp: true
+    network: ws
+    ws-opts:
+      path: /assets/g/c6c4a58bfc8c46fa18a6/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: edge-major.gruzit.my
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-444ca4ed2d
+      - 4Jadi-11fc6127f7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-444ca4ed2d
+      - 4Jadi-11fc6127f7
 rules:
   - MATCH,Proxy

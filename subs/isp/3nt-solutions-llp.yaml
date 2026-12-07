@@ -1,30 +1,27 @@
 proxies:
-  - type: hysteria2
-    name: 4FreeIran-9d1be70866
-    server: 185.200.199.179
-    port: 54706
-    password: Cqx5aT9Zux
-    sni: 185.200.199.179
-  - type: hysteria2
-    name: 4Sarina-221aa760e3
-    server: 185.200.199.179
-    port: 54706
-    password: Cqx5aT9Zux
-    skip-cert-verify: true
+  - type: vless
+    name: 4Nika-bc8eb65359
+    server: 38.180.209.211
+    port: 8443
+    uuid: 6cd4e17f-f08f-40d4-9b67-e7e38f4260a9
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    reality-opts:
+      public-key: EltWI8AOqkN8lMjRycweRRoFRah5hu6xiKtgBmQOdE8
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-9d1be70866
-      - 4Sarina-221aa760e3
+      - 4Nika-bc8eb65359
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-9d1be70866
-      - 4Sarina-221aa760e3
+      - 4Nika-bc8eb65359
 rules:
   - MATCH,Proxy

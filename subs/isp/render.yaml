@@ -1,4 +1,31 @@
 proxies:
+  - type: vless
+    name: vless
+    server: render.com
+    port: 2083
+    uuid: 189979b6-32b9-491a-8e5d-901d5d6650ed
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h3
+      - h2
+      - http/1.1
+    xudp: true
+  - type: trojan
+    name: 4Jadi-c16c34a987
+    server: 216.24.57.7
+    port: 443
+    password: humanity
+    udp: true
+    tls: true
+    sni: www.ignitelimit.com
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: "%2Fassignment"
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: trojan
     name: 4Mohsen-7a20a2a900
     server: render.com
@@ -48,19 +75,6 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: www.comoiran.ir
   - type: vless
-    name: 4Sarina-779a6d6a85
-    server: 216.24.57.40
-    port: 8880
-    uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
-    udp: true
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: vms.lifetime28.workers.dev
-  - type: vless
     name: 4FreeIran-ad9e56a89d
     server: cache-cdn.uploadboy.info
     port: 443
@@ -101,10 +115,11 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - vless
+      - 4Jadi-c16c34a987
       - 4Mohsen-7a20a2a900
       - 4FreeIran-e1bfba76e9
       - MTMVPN-25
-      - 4Sarina-779a6d6a85
       - 4FreeIran-ad9e56a89d
       - 4Nika-6044551fe6
   - name: Auto
@@ -113,10 +128,11 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - vless
+      - 4Jadi-c16c34a987
       - 4Mohsen-7a20a2a900
       - 4FreeIran-e1bfba76e9
       - MTMVPN-25
-      - 4Sarina-779a6d6a85
       - 4FreeIran-ad9e56a89d
       - 4Nika-6044551fe6
 rules:

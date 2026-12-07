@@ -1,30 +1,32 @@
 proxies:
-  - type: trojan
-    name: 4Jadi-cc30ecaf5f
-    server: 91.250.248.151
-    port: 443
-    password: humanity
+  - type: vless
+    name: 4Mohsen-2a1d2ebf48
+    server: go.kndrsxraybot.com
+    port: 8443
+    uuid: c7967377-1789-4b1f-a163-a39003684698
     udp: true
     tls: true
-    sni: www.cordweave.com
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /assignment
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+    client-fingerprint: firefox
+    servername: go.kndrsxraybot.com
+    reality-opts:
+      public-key: UO7ZkELABpx__GQWC8UdpX21C12v14jMq2ZpZIX4xms
+      short-id: 9b5a5867f922686e
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-cc30ecaf5f
+      - 4Mohsen-2a1d2ebf48
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-cc30ecaf5f
+      - 4Mohsen-2a1d2ebf48
 rules:
   - MATCH,Proxy

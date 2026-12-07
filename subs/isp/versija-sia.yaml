@@ -13,12 +13,42 @@ proxies:
       short-id: 4c9499e6fc251e0c
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4FreeIran-168dbd3255
+    server: 213.21.200.223
+    port: 10001
+    uuid: f747b027-7786-4cd5-b674-7c60e536051b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: assets.staticdeliverycdn.com
+    reality-opts:
+      public-key: lRgGleThmoAL5mOh1WoeNObl9gEJzxxRoX_-l7WvBGU
+      short-id: 42a92d1e
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-2bf73138ae
+    server: 213.21.200.223
+    port: 10002
+    uuid: f747b027-7786-4cd5-b674-7c60e536051b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: media.staticdeliverycdn.com
+    reality-opts:
+      public-key: vOJTxWzrZSzlCh-am1wwA3Ae6Z_5bH7KEtlg5LU7iEc
+      short-id: f738d12502dfdf7f
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4FreeIran-ccad3ddecd
+      - 4FreeIran-168dbd3255
+      - 4Sarina-2bf73138ae
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +56,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4FreeIran-ccad3ddecd
+      - 4FreeIran-168dbd3255
+      - 4Sarina-2bf73138ae
 rules:
   - MATCH,Proxy

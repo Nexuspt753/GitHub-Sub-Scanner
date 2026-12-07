@@ -11,12 +11,27 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Nika-756e616195
+    server: edge-57ed87.cdn-edge-cache.art
+    port: 443
+    uuid: 896ff149-c3cf-4cb7-96ab-eab4f5559650
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: edge-57ed87.cdn-edge-cache.art
+    reality-opts:
+      public-key: tIL8mgcG0IWFA538K_cVma848BqVw-XOlNvXeDwDQ30
+      short-id: 6cdef1e8aaca616f
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4FreeIran-fe5e656ad7
+      - 4Nika-756e616195
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -24,5 +39,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4FreeIran-fe5e656ad7
+      - 4Nika-756e616195
 rules:
   - MATCH,Proxy
