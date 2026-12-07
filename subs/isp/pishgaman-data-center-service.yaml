@@ -1,24 +1,9 @@
 proxies:
-  - type: hysteria2
-    name: 4Nika-4a8974491e
-    server: ir.config7x.site
-    port: 26503
-    password: Telegram--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X-
-    sni: hy.config7x.site
-    skip-cert-verify: false
-  - type: hysteria2
-    name: 4Nika-aa0b923dfd
-    server: ir.config7x.site
-    port: 26503
-    password: Telegram--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X-
-    sni: hy.config7x.site
-    skip-cert-verify: false
-    fingerprint: 22760B9798F4726D9B76C2F8FB4D5CEE6FDA9C6A75B391137937674AC5B2505F
   - type: vless
-    name: 4Sarina-fa334b165e
-    server: s2.tehranionliine.ir
+    name: 4Mohsen-3e21250582
+    server: yas.ertebatgoostar.ir
     port: 80
-    uuid: b1ac23fb-b336-4d37-a3c0-64b29c4ef3a4
+    uuid: 036fdabc-3430-4cee-9ad5-edff5fcc50e8
     udp: true
     xudp: true
     network: ws
@@ -26,34 +11,38 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vmess
-    name: 4Kian-b487dc001b
-    server: dnsarm.szerofast.ir
-    port: 3535
-    uuid: 14b8aca8-c7cd-11f1-ad50-920007d7ced9
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4Kian-051dd83697
+    server: m2.mobirammax.com
+    port: 443
+    uuid: 4399f9a7-2389-429b-a460-88ba13878c28
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+      - h3
     xudp: true
-    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-4a8974491e
-      - 4Nika-aa0b923dfd
-      - 4Sarina-fa334b165e
-      - 4Kian-b487dc001b
+      - 4Mohsen-3e21250582
+      - 4Kian-051dd83697
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-4a8974491e
-      - 4Nika-aa0b923dfd
-      - 4Sarina-fa334b165e
-      - 4Kian-b487dc001b
+      - 4Mohsen-3e21250582
+      - 4Kian-051dd83697
 rules:
   - MATCH,Proxy

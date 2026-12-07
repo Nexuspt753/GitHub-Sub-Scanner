@@ -1,31 +1,31 @@
 proxies:
   - type: hysteria2
-    name: 4Sarina-4a073d16bf
-    server: kd1.kr.fastline0927.com
-    port: 443
-    password: LYJ3SvPxkqdHy1HvgeJcPfFU
-    sni: kd1.kr.fastline0927.com
-    skip-cert-verify: true
-  - type: hysteria2
     name: 4Sarina-c8a2cee2e5
     server: 27.102.129.91
     port: 443
     password: LYJ3SvPxkqdHy1HvgeJcPfFU
     sni: kd1.kr.fastline0927.com
+  - type: hysteria2
+    name: 4Sarina-bb839c86b6
+    server: kd1.kr.fastline0927.com
+    port: 443
+    password: LYJ3SvPxkqdHy1HvgeJcPfFU
+    sni: kd1.kr.fastline0927.com
+    skip-cert-verify: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-4a073d16bf
       - 4Sarina-c8a2cee2e5
+      - 4Sarina-bb839c86b6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-4a073d16bf
       - 4Sarina-c8a2cee2e5
+      - 4Sarina-bb839c86b6
 rules:
   - MATCH,Proxy

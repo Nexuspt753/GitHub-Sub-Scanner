@@ -1,50 +1,29 @@
 proxies:
-  - type: vmess
-    name: 4Jadi-a7cbeb551a
-    server: tun1.warzhost.ir
-    port: 2052
-    uuid: c6685dbb-ded3-4c3c-b2c5-f631892a3fe6
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4Jadi-38576b8f48
+    server: 94.184.6.223
+    port: 8080
+    uuid: 213f8312-5546-4f33-b7e6-499f5a4212ed
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: api-stg.semiconductor.samsung.cn
+    reality-opts:
+      public-key: Wn-c0P_oN5zRYNZZo7pimx8EGFG41xDAYlAK9C76BHA
+      short-id: "20"
     xudp: true
-    skip-cert-verify: false
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: play.google.com
-  - type: vmess
-    name: 4Sarina-21cc875c63
-    server: tun1.warzhost.ir
-    port: 2082
-    uuid: c6685dbb-ded3-4c3c-b2c5-f631892a3fe6
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: play.google.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-a7cbeb551a
-      - 4Sarina-21cc875c63
+      - 4Jadi-38576b8f48
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-a7cbeb551a
-      - 4Sarina-21cc875c63
+      - 4Jadi-38576b8f48
 rules:
   - MATCH,Proxy

@@ -10,12 +10,30 @@ proxies:
     alpn:
       - h2
     xudp: true
+  - type: vmess
+    name: 4FreeIran-8f3365fe41
+    server: v2ray.online
+    port: 443
+    uuid: 00BBF5B8-173E-6818-9927-5AD1AA073C7D
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /speedtest
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: Kansas.v2ray.online
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - vless
+      - 4FreeIran-8f3365fe41
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -23,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - vless
+      - 4FreeIran-8f3365fe41
 rules:
   - MATCH,Proxy

@@ -1,5 +1,23 @@
 proxies:
   - type: vless
+    name: تلگرام
+    server: test.shahankhan.ir
+    port: 443
+    uuid: fcd0df49-8d42-4672-99c6-87ff7981cb22
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: test.shahankhan.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /api
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: test.shahankhan.ir
+  - type: vless
     name: 4Nika-805e6ee977
     server: test.shahankhan.ir
     port: 443
@@ -22,6 +40,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - تلگرام
       - 4Nika-805e6ee977
   - name: Auto
     type: url-test
@@ -29,6 +48,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - تلگرام
       - 4Nika-805e6ee977
 rules:
   - MATCH,Proxy

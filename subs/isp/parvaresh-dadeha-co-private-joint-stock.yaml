@@ -1,5 +1,15 @@
 proxies:
   - type: vmess
+    name: 4Mohsen-f6ca11d18c
+    server: s1.connect.bloroxy.net
+    port: 1139
+    uuid: 8149b012-5f2f-47db-b564-f2c6975a24eb
+    alterId: 0
+    cipher: aes-128-gcm
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+  - type: vmess
     name: 4Nika-27eb55412e
     server: s1.connect.bloroxy.net
     port: 1178
@@ -15,6 +25,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-f6ca11d18c
       - 4Nika-27eb55412e
   - name: Auto
     type: url-test
@@ -22,6 +33,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-f6ca11d18c
       - 4Nika-27eb55412e
 rules:
   - MATCH,Proxy

@@ -1,14 +1,5 @@
 proxies:
   - type: trojan
-    name: 4Mohsen-79ff5c5fc7
-    server: 193.219.97.183
-    port: 443
-    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-    udp: true
-    tls: true
-    sni: uuu-2-8uuu.ccc3cosmo.top
-    client-fingerprint: chrome
-  - type: trojan
     name: 4Nika-1d234e03d5
     server: 193.219.97.183
     port: 443
@@ -22,6 +13,22 @@ proxies:
       path: /images
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: vless
+    server: 193.219.97.198
+    port: 443
+    uuid: 99c5b713-dedf-4a10-8070-916ff3f49b0e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: fs.qicai99.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: fs.qicai99.com
   - type: vless
     name: 4Mohsen-2402fefd8a
     server: 193.219.97.198
@@ -43,8 +50,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-79ff5c5fc7
       - 4Nika-1d234e03d5
+      - vless
       - 4Mohsen-2402fefd8a
   - name: Auto
     type: url-test
@@ -52,8 +59,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-79ff5c5fc7
       - 4Nika-1d234e03d5
+      - vless
       - 4Mohsen-2402fefd8a
 rules:
   - MATCH,Proxy

@@ -1,4 +1,11 @@
 proxies:
+  - type: hysteria2
+    name: Riyadh · 4Nika-bfc9e55530
+    server: starlink-sa.251313.xyz
+    port: 443
+    password: d91XKJU2awhSJj-b67lPDD5I
+    sni: www.cloudflare.com
+    skip-cert-verify: true
   - type: vless
     name: Jeddah · 🇸🇦
     server: 81.208.170.142
@@ -15,54 +22,20 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
-  - type: vless
-    name: Jeddah · 4Mohsen-95f5364f81
-    server: 81.208.170.142
-    port: 1500
-    uuid: e332f028-d343-5b44-8016-b3130f39e133
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.ebay.com
-    reality-opts:
-      public-key: VQxVgczORkbSNdDrkNOYs6zMBINpViztTKDuWCeQsVE
-      short-id: 775eb6408888248e
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
-    name: Jeddah · 4Mohsen-72aa18ed43
-    server: 81.208.170.142
-    port: 1500
-    uuid: e332f028-d343-5b44-8016-b3130f39e133
-    udp: true
-    tls: true
-    client-fingerprint: random
-    servername: www.ebay.com
-    reality-opts:
-      public-key: VQxVgczORkbSNdDrkNOYs6zMBINpViztTKDuWCeQsVE
-      short-id: 775eb6408888248e
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - Riyadh · 4Nika-bfc9e55530
       - Jeddah · 🇸🇦
-      - Jeddah · 4Mohsen-95f5364f81
-      - Jeddah · 4Mohsen-72aa18ed43
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - Riyadh · 4Nika-bfc9e55530
       - Jeddah · 🇸🇦
-      - Jeddah · 4Mohsen-95f5364f81
-      - Jeddah · 4Mohsen-72aa18ed43
 rules:
   - MATCH,Proxy

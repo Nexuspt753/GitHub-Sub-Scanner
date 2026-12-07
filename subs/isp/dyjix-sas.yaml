@@ -1,4 +1,11 @@
 proxies:
+  - type: ss
+    name: v2ray_configs_pools
+    server: dash.chiex.ir
+    port: 1349
+    cipher: chacha20-ietf-poly1305
+    password: BR5N5pNQ43QeEjGrwwypsBMdUGsvSo6-
+    udp: true
   - type: vless
     name: daredevill_404
     server: 185.171.202.105
@@ -49,7 +56,7 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4FreeIran-e7a2b796f9
+    name: 4Kian-1ab0070295
     server: 45.154.96.24
     port: 443
     uuid: 5f06d628-56ac-49d0-ad60-99f185796a19
@@ -62,30 +69,47 @@ proxies:
     uuid: 81fca083-427c-4832-b8c8-b6186ce544ee
     udp: true
     xudp: true
+  - type: vless
+    name: 4Mohsen-7603682f30
+    server: 45.154.96.24
+    port: 443
+    uuid: b92fa8ab-5a4b-4202-8e2d-af8e8b332193
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: firmwaresign.partners.nvidia.com
+    reality-opts:
+      public-key: o2KcQK-yk3JFACI2IuGoYLa23sClJ2_Az_mKzIj2PhY
+      short-id: 40c55f20dfbf097c
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - v2ray_configs_pools
       - daredevill_404
       - VConfing
       - 🇫🇷@IRAN_V2PING
       - 🇫🇷@IRAN_V2PING-01
       - 4Kian-06904a320e
-      - 4FreeIran-e7a2b796f9
+      - 4Kian-1ab0070295
       - 4Mohsen-734dc85d0d
+      - 4Mohsen-7603682f30
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - v2ray_configs_pools
       - daredevill_404
       - VConfing
       - 🇫🇷@IRAN_V2PING
       - 🇫🇷@IRAN_V2PING-01
       - 4Kian-06904a320e
-      - 4FreeIran-e7a2b796f9
+      - 4Kian-1ab0070295
       - 4Mohsen-734dc85d0d
+      - 4Mohsen-7603682f30
 rules:
   - MATCH,Proxy

@@ -1,0 +1,48 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-a744acc472
+    server: 131.123.31.161
+    port: 443
+    uuid: 7a23916f-217d-4121-af44-b6f0f9ee31a6
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: assets.mediahubcorp.uk
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Jadi-7dd053c7db
+    server: assets.mediahubcorp.uk
+    port: 443
+    uuid: 7a23916f-217d-4121-af44-b6f0f9ee31a6
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: assets.mediahubcorp.uk
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-a744acc472
+      - 4Jadi-7dd053c7db
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-a744acc472
+      - 4Jadi-7dd053c7db
+rules:
+  - MATCH,Proxy

@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: WallWeb
+    server: 184.107.141.234
+    port: 443
+    uuid: 34828cb8-369c-4aae-8814-24c2e4e60559
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: wallweb-3482-web-9ec8daf9.hosted.cumin.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: wallweb-3482-web-9ec8daf9.hosted.cumin.dev
+  - type: vless
     name: WallWeb-39fb
     server: wallweb-39fb-web-5686cfaf.hosted.cumin.dev
     port: 443
@@ -36,6 +52,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - WallWeb
       - WallWeb-39fb
       - 4FreeIran-1c3eefe879
   - name: Auto
@@ -44,6 +61,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - WallWeb
       - WallWeb-39fb
       - 4FreeIran-1c3eefe879
 rules:

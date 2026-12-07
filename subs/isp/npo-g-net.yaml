@@ -1,23 +1,34 @@
 proxies:
-  - type: hysteria2
-    name: 4Nika-8be023dd11
-    server: serv21.strettenvpn.com
-    port: 443
-    password: 707db87b-9cbf-438f-b4c7-9d984c8e944a
-    sni: serv21.strettenvpn.com
-    skip-cert-verify: true
+  - type: vless
+    name: vless
+    server: 109.122.195.183
+    port: 25565
+    uuid: 06fcc3c9-1853-4eaa-8ba4-de6b9a798939
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.pinterest.com
+    reality-opts:
+      public-key: SH1_0D6JE-K7bwRHK8vQGfFWv19R9vTH9IBrFm-VfWo
+      short-id: fdf99d671c6af0
+    xudp: true
+    network: http
+    http-opts:
+      path:
+        - /
+      headers: "{}"
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-8be023dd11
+      - vless
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-8be023dd11
+      - vless
 rules:
   - MATCH,Proxy

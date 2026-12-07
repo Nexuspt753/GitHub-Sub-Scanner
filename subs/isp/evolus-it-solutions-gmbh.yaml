@@ -1,5 +1,24 @@
 proxies:
   - type: vless
+    name: 4Mohsen-a77412379a
+    server: 3e20f9103865.xirzema.ir
+    port: 2096
+    uuid: 56f3c769-4498-4cf9-a931-e89433ddcd22
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: www.amd.com
+    reality-opts:
+      public-key: g6Iy_yc7IK3XWL3OqKx4g5qNYrZ9HaMSqivRiakDTWw
+      short-id: e545aee2896a5609
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4Nika-f61aca4f15
     server: 3e20f9103865.xirzema.ir
     port: 443
@@ -16,18 +35,32 @@ proxies:
       short-id: 4a7f1eab7ae636eb
     flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: 4Kian-0ee8507aae
+    server: 93.157.138.137
+    port: 1125
+    uuid: 78c8ab17-814e-4c10-a642-f616c9be979d
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Mohsen-a77412379a
       - 4Nika-f61aca4f15
+      - 4Kian-0ee8507aae
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-a77412379a
       - 4Nika-f61aca4f15
+      - 4Kian-0ee8507aae
 rules:
   - MATCH,Proxy

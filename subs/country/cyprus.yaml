@@ -1,6 +1,6 @@
 proxies:
   - type: vless
-    name: Limassol · 4Sarina-efe6bb2ad7
+    name: Limassol · 4Kian-467b03367a
     server: 213.111.177.107
     port: 443
     uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
@@ -15,18 +15,36 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: vlso5.1d.mom
+  - type: vless
+    name: Limassol · 4Sarina-f40af2ac14
+    server: 213.111.177.107
+    port: 443
+    uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: vlso5.1d.mom
+    xudp: true
+    network: ws
+    ws-opts:
+      path: "%2Fsocks5%3D888%3A888%40hkip.1d.mom%3A1080"
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: vlso5.1d.mom
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - Limassol · 4Sarina-efe6bb2ad7
+      - Limassol · 4Kian-467b03367a
+      - Limassol · 4Sarina-f40af2ac14
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Limassol · 4Sarina-efe6bb2ad7
+      - Limassol · 4Kian-467b03367a
+      - Limassol · 4Sarina-f40af2ac14
 rules:
   - MATCH,Proxy

@@ -1,32 +1,22 @@
 proxies:
-  - type: vless
-    name: 4Jadi-460d5ad941
-    server: 45.8.173.250
-    port: 443
-    uuid: fdc48be3-a615-41ac-8bd1-ed844c931048
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: edgetunnel-4uw.pages.dev
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: edgetunnel-4uw.pages.dev
+  - type: hysteria2
+    name: 4Jadi-9e075d578f
+    server: 87.86.94.121
+    port: 62315
+    password: GINMlzqF714JjlUQCjeh1i4i
+    skip-cert-verify: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-460d5ad941
+      - 4Jadi-9e075d578f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-460d5ad941
+      - 4Jadi-9e075d578f
 rules:
   - MATCH,Proxy

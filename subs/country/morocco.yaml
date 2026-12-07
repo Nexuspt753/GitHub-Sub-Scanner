@@ -1,0 +1,41 @@
+proxies:
+  - type: hysteria2
+    name: Casablanca · 4Nika-fa49920f67
+    server: starlink-ma.251313.xyz
+    port: 443
+    password: CG-LPMl3zidAEVb2mib0SPkW
+    sni: www.cloudflare.com
+    skip-cert-verify: true
+  - type: hysteria2
+    name: Casablanca · 4FreeIran-d488caaa89
+    server: starlink-ma.251313.xyz
+    port: 443
+    password: Mk6sj10DZqYyrZOLFJhXucSV
+    sni: www.cloudflare.com
+    skip-cert-verify: true
+  - type: hysteria2
+    name: Casablanca · 4Kian-18c6780a07
+    server: starlink-ma.251313.xyz
+    port: 443
+    password: jdKAsg6qEbypIQ7JZv6QAGXZ
+    sni: www.cloudflare.com
+    skip-cert-verify: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - Casablanca · 4Nika-fa49920f67
+      - Casablanca · 4FreeIran-d488caaa89
+      - Casablanca · 4Kian-18c6780a07
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - Casablanca · 4Nika-fa49920f67
+      - Casablanca · 4FreeIran-d488caaa89
+      - Casablanca · 4Kian-18c6780a07
+rules:
+  - MATCH,Proxy

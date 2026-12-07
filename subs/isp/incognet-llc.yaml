@@ -1,4 +1,17 @@
 proxies:
+  - type: vless
+    name: 🇳🇱238736
+    server: 23.137.249.110
+    port: 20671
+    uuid: 3623e982-580a-4e7a-9f23-56a7f52b604e
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 23.137.249.110
   - type: vmess
     name: 4Nika-ddc100197b
     server: 23.137.249.110
@@ -19,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 🇳🇱238736
       - 4Nika-ddc100197b
   - name: Auto
     type: url-test
@@ -26,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 🇳🇱238736
       - 4Nika-ddc100197b
 rules:
   - MATCH,Proxy

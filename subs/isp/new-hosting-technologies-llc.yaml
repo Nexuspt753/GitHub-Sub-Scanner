@@ -1,19 +1,5 @@
 proxies:
   - type: vless
-    name: 4Mohsen-e342d29f27
-    server: 94.159.96.127
-    port: 443
-    uuid: 4227ec09-0a75-4955-90ee-95a2d138794d
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: in-es.wgcsrv.stream
-    reality-opts:
-      public-key: LzOt-fwiOoXZ4xafsGtpPj_VHtFLMOF2srC3ztjYcU0
-      short-id: 0068397a
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4Jadi-e9e9b417f1
     server: 194.55.239.57
     port: 666
@@ -61,24 +47,37 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Nika-bdbe63cf6c
+    server: 194.55.239.121
+    port: 443
+    uuid: 702d73b6-db80-436b-bd7f-69c820b24089
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: it.amplik.net
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-e342d29f27
       - 4Jadi-e9e9b417f1
       - 4FreeIran-200ab8fe95
       - 4Jadi-6a97cda5bc
+      - 4Nika-bdbe63cf6c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-e342d29f27
       - 4Jadi-e9e9b417f1
       - 4FreeIran-200ab8fe95
       - 4Jadi-6a97cda5bc
+      - 4Nika-bdbe63cf6c
 rules:
   - MATCH,Proxy

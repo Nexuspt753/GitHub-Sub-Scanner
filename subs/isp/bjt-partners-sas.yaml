@@ -15,12 +15,43 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: shazam.wbciran.com
+  - type: vless
+    name: 4FreeIran-f57373f8f4
+    server: 185.16.110.62
+    port: 2052
+    uuid: 85432578-96fd-4613-a255-e235a81cc94b
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /?ed=2052
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: cd90.u8o.lol
+  - type: vmess
+    name: 4Jadi-a9eca04d1e
+    server: 185.16.110.212
+    port: 8880
+    uuid: b209dfbf-6bb0-30b2-a77a-286e230466b5
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /dabai
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: TG.WangCai2.s4.db-link02.top
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - ConfigV2RayNG
+      - 4FreeIran-f57373f8f4
+      - 4Jadi-a9eca04d1e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -28,5 +59,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - ConfigV2RayNG
+      - 4FreeIran-f57373f8f4
+      - 4Jadi-a9eca04d1e
 rules:
   - MATCH,Proxy

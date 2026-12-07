@@ -1,20 +1,5 @@
 proxies:
   - type: vless
-    name: 4Nika-2f4ffcc78b
-    server: 213.183.53.49
-    port: 8465
-    uuid: 9708a7c5-cf08-454c-bde8-c2100d854b56
-    udp: true
-    tls: true
-    client-fingerprint: android
-    servername: packs.plumstatic.com
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
     name: 4Jadi-8ff95d6794
     server: 213.183.45.23
     port: 8444
@@ -29,37 +14,18 @@ proxies:
       path: /ws
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4Sarina-8753c8b250
-    server: 213.183.45.23
-    port: 8450
-    uuid: eb62cabf-5901-403a-aa0c-b1d9ed1b346d
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: fonts.plumstatic.com
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-2f4ffcc78b
       - 4Jadi-8ff95d6794
-      - 4Sarina-8753c8b250
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-2f4ffcc78b
       - 4Jadi-8ff95d6794
-      - 4Sarina-8753c8b250
 rules:
   - MATCH,Proxy

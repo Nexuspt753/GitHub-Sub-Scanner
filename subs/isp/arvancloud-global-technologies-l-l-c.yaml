@@ -1,6 +1,44 @@
 proxies:
+  - type: trojan
+    name: 4FreeIran-f76f27c2d1
+    server: trj.thugiping.com
+    port: 443
+    password: 3da30d24-e366-4b06-9cf4-1faa68cecd3d
+    udp: true
+    tls: true
+    sni: grmtrj.thugiping.com
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: trojan
+    name: 🇩🇪@IRAN_V2PING
+    server: trj.thugiping.com
+    port: 443
+    password: 3da30d24-e366-4b06-9cf4-1faa68cecd3d
+    udp: true
+    tls: true
+    sni: grmtrj.thugiping.com
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Mohsen-dc4ab6b163
+    server: arvan.shapina-demo.ir
+    port: 1211
+    uuid: a98e0a8c-d1ea-44a7-9a51-75b412f3f633
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: arvan.shapina-demo.ir
+    xudp: true
   - type: vmess
-    name: 4FreeIran-61d53c565f
+    name: 🇦🇪AE-185.215.235.21-0054
     server: 185.215.235.21
     port: 80
     uuid: b831381d-6324-4d53-ad4f-8cda48b30811
@@ -20,13 +58,19 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4FreeIran-61d53c565f
+      - 4FreeIran-f76f27c2d1
+      - 🇩🇪@IRAN_V2PING
+      - 4Mohsen-dc4ab6b163
+      - 🇦🇪AE-185.215.235.21-0054
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-61d53c565f
+      - 4FreeIran-f76f27c2d1
+      - 🇩🇪@IRAN_V2PING
+      - 4Mohsen-dc4ab6b163
+      - 🇦🇪AE-185.215.235.21-0054
 rules:
   - MATCH,Proxy
