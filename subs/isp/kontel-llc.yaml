@@ -1,40 +1,74 @@
 proxies:
   - type: vless
-    name: 4Sarina-b069ba4ea5
-    server: 188.130.231.30
-    port: 8508
-    uuid: 927fc5e8-0f82-4975-ad9d-3240debc62d3
+    name: 4Jadi-df8eb9530b
+    server: 185.186.142.75
+    port: 9443
+    uuid: 7dd1c08c-5dc9-4574-ae3b-ed9f008597c2
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: sebocu.karzino-connected.com
-    flow: xtls-rprx-vision
+    servername: cdn.okko.tv
+    reality-opts:
+      public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
+      short-id: 91c91e25817ab51c
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Kian-723fbe78bf
+    server: 46.8.220.11
+    port: 443
+    uuid: ca416814-a49f-4994-8558-b0475df6b217
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: tvsportslive.fr
+    reality-opts:
+      public-key: xMdXe0EI3-KyvXxNfAVrSXJzBhTcmQ5735LfwlByq1Q
+      short-id: 4a6efd81
     xudp: true
   - type: vless
-    name: 4Nika-28c3602121
-    server: 188.130.231.29
-    port: 8506
-    uuid: e6d6baa6-eac5-4953-8cae-dbf4d4a93b95
+    name: 4Jadi-43ee0a2d61
+    server: 46.8.220.11
+    port: 443
+    uuid: ca416814-a49f-4994-8558-b0475df6b217
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: janena.karzino-connected.com
-    flow: xtls-rprx-vision
+    client-fingerprint: chrome
+    servername: tvsportslive.fr
+    reality-opts:
+      public-key: xMdXe0EI3-KyvXxNfAVrSXJzBhTcmQ5735LfwlByq1Q
+      short-id: 4a6efd81
+    xudp: true
+  - type: vless
+    name: 4FreeIran-c6479ac678
+    server: 46.8.220.11
+    port: 443
+    uuid: ca416814-a49f-4994-8558-b0475df6b217
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: tvsportslive.fr
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-b069ba4ea5
-      - 4Nika-28c3602121
+      - 4Jadi-df8eb9530b
+      - 4Kian-723fbe78bf
+      - 4Jadi-43ee0a2d61
+      - 4FreeIran-c6479ac678
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-b069ba4ea5
-      - 4Nika-28c3602121
+      - 4Jadi-df8eb9530b
+      - 4Kian-723fbe78bf
+      - 4Jadi-43ee0a2d61
+      - 4FreeIran-c6479ac678
 rules:
   - MATCH,Proxy

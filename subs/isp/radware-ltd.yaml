@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Sarina-68ed3d86c2
+    server: 148.177.146.71
+    port: 443
+    uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: vip.freevpn.cloudns.biz
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: vip.freevpn.cloudns.biz
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-68ed3d86c2
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-68ed3d86c2
+rules:
+  - MATCH,Proxy

@@ -1,28 +1,15 @@
 proxies:
   - type: vless
-    name: 4Mohsen-6bc7c9b97e
-    server: 187.55.160.52
+    name: 4Mohsen-17e559e7df
+    server: 187.55.160.228
     port: 443
-    uuid: 7ea5cbf3-79eb-40f2-98d1-d50e51a6e3e5
-    udp: true
-    tls: true
-    client-fingerprint: qq
-    servername: thistle-reach.cdn.cachefleet.com
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
-    name: 4Sarina-2bbb0bd623
-    server: 187.55.160.52
-    port: 443
-    uuid: 7ea5cbf3-79eb-40f2-98d1-d50e51a6e3e5
+    uuid: c02437b5-e6cb-4359-8b0d-0ab6d2c49edf
     udp: true
     tls: true
     client-fingerprint: qq
     alpn:
       - h2
-    servername: thistle-reach.cdn.cachefleet.com
+    servername: dune-vale.cdn.cachefleet.com
     xudp: true
     network: grpc
     grpc-opts:
@@ -32,15 +19,13 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-6bc7c9b97e
-      - 4Sarina-2bbb0bd623
+      - 4Mohsen-17e559e7df
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-6bc7c9b97e
-      - 4Sarina-2bbb0bd623
+      - 4Mohsen-17e559e7df
 rules:
   - MATCH,Proxy

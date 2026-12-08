@@ -1,20 +1,33 @@
 proxies:
   - type: hysteria2
-    name: 4Jadi-92492c1f99
-    server: 189.74.106.172
-    port: 54183
-    password: dc48b8fd-4814-4a13-a7c7-5161b574a20f
-    sni: outh.yandex-cloud.org
-    alpn:
-      - h3
-  - type: hysteria2
-    name: 4Sarina-7b972c808f
+    name: 4Sarina-5cee338610
     server: outh.yandex-cloud.org
     port: 54183
-    password: dc48b8fd-4814-4a13-a7c7-5161b574a20f
+    password: c7124b1a-1ca6-4086-8d1b-ba777674e59a
+    sni: outh.yandex-cloud.org
+    skip-cert-verify: true
+  - type: hysteria2
+    name: 4FreeIran-46665d8083
+    server: outh.yandex-cloud.org
+    port: 54183
+    password: 3a18794c-de7c-40d9-81e0-ea05d17f0dd1
     sni: outh.yandex-cloud.org
     alpn:
       - h3
+  - type: vless
+    name: 4Kian-27e7ed7621
+    server: api.setevoypriliv.cc
+    port: 443
+    uuid: 3a18794c-de7c-40d9-81e0-ea05d17f0dd1
+    udp: true
+    tls: true
+    client-fingerprint: safari
+    servername: api.setevoypriliv.cc
+    reality-opts:
+      public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+      short-id: a8
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vless
     name: 4FreeIran-cb09b4e83a
     server: api.oblachnyservis.cc
@@ -30,10 +43,33 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
+    name: vless
+    server: api.oblachnyservis.cc
+    port: 443
+    uuid: 805fe539-33fb-428d-8290-548730a8a41e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
+  - type: vless
     name: 4FreeIran-9e30e0321f
     server: api.oblachnyservis.cc
     port: 443
     uuid: 805fe539-33fb-428d-8290-548730a8a41e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: api.oblachnyservis.cc
+    reality-opts:
+      public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+      short-id: a8
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-90eab79ae1
+    server: 189.74.116.44
+    port: 443
+    uuid: c7124b1a-1ca6-4086-8d1b-ba777674e59a
     udp: true
     tls: true
     client-fingerprint: firefox
@@ -58,24 +94,10 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Nika-71b81c757c
-    server: api.mediaroshcha.cc
-    port: 443
-    uuid: dc48b8fd-4814-4a13-a7c7-5161b574a20f
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: api.mediaroshcha.cc
-    reality-opts:
-      public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
-      short-id: a8
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Sarina-9dd74fdc21
+    name: 4Jadi-8e1d8de1e2
     server: api.setevoypriliv.cc
     port: 443
-    uuid: dc48b8fd-4814-4a13-a7c7-5161b574a20f
+    uuid: e7b14ffd-03f5-47df-a2fc-8e4aba327196
     udp: true
     tls: true
     client-fingerprint: safari
@@ -90,25 +112,29 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Jadi-92492c1f99
-      - 4Sarina-7b972c808f
+      - 4Sarina-5cee338610
+      - 4FreeIran-46665d8083
+      - 4Kian-27e7ed7621
       - 4FreeIran-cb09b4e83a
+      - vless
       - 4FreeIran-9e30e0321f
+      - 4Kian-90eab79ae1
       - 4Kian-ab3c0ffa11
-      - 4Nika-71b81c757c
-      - 4Sarina-9dd74fdc21
+      - 4Jadi-8e1d8de1e2
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-92492c1f99
-      - 4Sarina-7b972c808f
+      - 4Sarina-5cee338610
+      - 4FreeIran-46665d8083
+      - 4Kian-27e7ed7621
       - 4FreeIran-cb09b4e83a
+      - vless
       - 4FreeIran-9e30e0321f
+      - 4Kian-90eab79ae1
       - 4Kian-ab3c0ffa11
-      - 4Nika-71b81c757c
-      - 4Sarina-9dd74fdc21
+      - 4Jadi-8e1d8de1e2
 rules:
   - MATCH,Proxy

@@ -1,0 +1,65 @@
+proxies:
+  - type: vless
+    name: AhmadV2ray
+    server: 48.103.141.101
+    port: 443
+    uuid: 75cf3abc-2b5a-446b-aee5-7a9c1651bfbd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: yybmjzq0gd.eu1.flow.gripe
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /DWIoio39dskd03dsj93f
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: Telegram
+    server: 48.103.141.97
+    port: 443
+    uuid: 75cf3abc-2b5a-446b-aee5-7a9c1651bfbd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 8o6z6e30dm.eu1.flow.gripe
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /DWIoio39dskd03dsj93f
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: AhmadV2ray-01
+    server: 48.103.141.97
+    port: 443
+    uuid: 75cf3abc-2b5a-446b-aee5-7a9c1651bfbd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 8o6z6e30dm.eu1.flow.gripe
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /DWIoio39dskd03dsj93f
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - AhmadV2ray
+      - Telegram
+      - AhmadV2ray-01
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - AhmadV2ray
+      - Telegram
+      - AhmadV2ray-01
+rules:
+  - MATCH,Proxy

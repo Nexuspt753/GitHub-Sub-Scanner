@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Sarina-18823fd6c8
+    server: 213.21.217.252
+    port: 10001
+    uuid: f747b027-7786-4cd5-b674-7c60e536051b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: assets.staticdeliverycdn.com
+    reality-opts:
+      public-key: lRgGleThmoAL5mOh1WoeNObl9gEJzxxRoX_-l7WvBGU
+      short-id: 42a92d1e
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-18823fd6c8
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-18823fd6c8
+rules:
+  - MATCH,Proxy

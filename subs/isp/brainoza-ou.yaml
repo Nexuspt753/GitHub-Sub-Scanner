@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Mohsen-22adc023d1
+    server: 185.36.143.123
+    port: 443
+    uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: vip.freevpn.cloudns.biz
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: vip.freevpn.cloudns.biz
+  - type: vless
     name: 4Nika-c9213b7739
     server: 194.117.88.72
     port: 443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-22adc023d1
       - 4Nika-c9213b7739
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-22adc023d1
       - 4Nika-c9213b7739
 rules:
   - MATCH,Proxy

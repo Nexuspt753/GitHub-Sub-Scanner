@@ -1,0 +1,39 @@
+proxies:
+  - type: hysteria2
+    name: 4Sarina-ea639938bc
+    server: 48.102.130.17
+    port: 443
+    password: PEisy6m-98HcX1TWZt0yXiCS7jRZG4IzKQTXo6k1qb4
+    sni: de2.substituteme.space
+    skip-cert-verify: true
+  - type: vless
+    name: AhmadV2ray
+    server: 13.143.64.3
+    port: 443
+    uuid: a630709a-5f26-4979-a24a-bb16cc653e86
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: cavestory.one
+    reality-opts:
+      public-key: 7rJYzNjhk38XMG6Oainze07J6QBVYMqnA6un-2u7cVw
+      short-id: 68e4afce
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-ea639938bc
+      - AhmadV2ray
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-ea639938bc
+      - AhmadV2ray
+rules:
+  - MATCH,Proxy

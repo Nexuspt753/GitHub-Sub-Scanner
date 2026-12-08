@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Jadi-1aadd343c8
+    server: api.videolenta.cc
+    port: 443
+    uuid: 3a18794c-de7c-40d9-81e0-ea05d17f0dd1
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: api.videolenta.cc
+    reality-opts:
+      public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+      short-id: a8
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-3a6814749f
     server: api.videobereg.cc
     port: 443
@@ -12,6 +26,15 @@ proxies:
       public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
       short-id: a8
     flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: vless
+    server: api.videobereg.cc
+    port: 443
+    uuid: 805fe539-33fb-428d-8290-548730a8a41e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
     xudp: true
   - type: vless
     name: 4Jadi-1f9db56feb
@@ -32,7 +55,9 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Jadi-1aadd343c8
       - 4Kian-3a6814749f
+      - vless
       - 4Jadi-1f9db56feb
   - name: Auto
     type: url-test
@@ -40,7 +65,9 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-1aadd343c8
       - 4Kian-3a6814749f
+      - vless
       - 4Jadi-1f9db56feb
 rules:
   - MATCH,Proxy

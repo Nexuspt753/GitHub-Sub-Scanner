@@ -1,31 +1,30 @@
 proxies:
   - type: vless
-    name: 4Sarina-c593306cd3
-    server: india.fastdbn.com
-    port: 8443
-    uuid: e3b4183a-a631-4afa-ba34-e092ed662b6c
+    name: 4Kian-d4736754bb
+    server: 145.223.19.117
+    port: 443
+    uuid: 73615ac1-d383-4a53-a362-7de354de74ec
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: ftp.debian.org
+    servername: n1-in.sys-api-gateway.net
     reality-opts:
-      public-key: 12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM
+      public-key: qs_0t7KsEHxksJRpZ3WzO6pyvV39PQ0e9gsJfIrpBUs
+      short-id: "112661"
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-c593306cd3
+      - 4Kian-d4736754bb
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-c593306cd3
+      - 4Kian-d4736754bb
 rules:
   - MATCH,Proxy

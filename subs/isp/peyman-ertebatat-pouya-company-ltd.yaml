@@ -1,27 +1,5 @@
 proxies:
   - type: vless
-    name: vless
-    server: iroo7.netbazshop.ir
-    port: 2083
-    uuid: c37c337b-e675-4c8c-a24d-a627ba65d37e
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    xudp: true
-  - type: vless
-    name: 4Sarina-d76d18feb1
-    server: dl.2.uploadeliasiran03.ir
-    port: 443
-    uuid: b49ec7e3-9744-40b1-977f-0df4f922b041
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.aparat.com
-    reality-opts:
-      public-key: uh67g4brJ3f4oGMcRpp2UyBD3R7HydwLMUFyhdBENxk
-      short-id: 164b2cb4ee0e9352
-    xudp: true
-  - type: vless
     name: 4Mohsen-04ca637b6a
     server: ser4.plasmoon.ir
     port: 2060
@@ -33,25 +11,6 @@ proxies:
       - http/1.1
     servername: tun2.plasmoon.ir
     xudp: true
-  - type: vmess
-    name: 4FreeIran-f9cd93b603
-    server: getnet.serversubasli.top
-    port: 8080
-    uuid: d2b67e48-c341-47ba-8caa-5658df693ac4
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: getnet.serversubasli.top
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vmess
     name: 4Jadi-f5bbf8b537
     server: markovps.iransazentworkteh.top
@@ -82,28 +41,39 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Jadi-30cf080784
+    server: s7.tiiizshop.com
+    port: 8880
+    uuid: bc7c3ef8-e853-469c-8feb-6b2d88576957
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - vless
-      - 4Sarina-d76d18feb1
       - 4Mohsen-04ca637b6a
-      - 4FreeIran-f9cd93b603
       - 4Jadi-f5bbf8b537
       - 4Sarina-406ef6f8c8
+      - 4Jadi-30cf080784
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - vless
-      - 4Sarina-d76d18feb1
       - 4Mohsen-04ca637b6a
-      - 4FreeIran-f9cd93b603
       - 4Jadi-f5bbf8b537
       - 4Sarina-406ef6f8c8
+      - 4Jadi-30cf080784
 rules:
   - MATCH,Proxy

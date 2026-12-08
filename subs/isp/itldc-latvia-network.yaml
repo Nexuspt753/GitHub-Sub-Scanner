@@ -1,16 +1,30 @@
 proxies:
   - type: vless
-    name: 4Nika-2a1cc81384
+    name: VPsave
     server: kreativ.meadowlaneatelier.com
     port: 443
     uuid: 92d4c312-abe8-4a21-82bd-4d68bc9135d8
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: chrome
     servername: kreativ.meadowlaneatelier.com
     reality-opts:
       public-key: fF0Cr6U8RVl0ti1lQn4EQ1fGc7-2PUaBJ-p5odjsM0c
       short-id: 3306be60de417551
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-97281227e3
+    server: 195.123.209.159
+    port: 8443
+    uuid: 9a597d68-6688-4046-bf24-a5a541e115e0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: 6FI4VM9WlQEGVjyCvLDQLz1jOkrzzhtfGl9eQTBn6HU
+      short-id: f8d0271b4b5f9efc
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -18,13 +32,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Nika-2a1cc81384
+      - VPsave
+      - 4Mohsen-97281227e3
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-2a1cc81384
+      - VPsave
+      - 4Mohsen-97281227e3
 rules:
   - MATCH,Proxy

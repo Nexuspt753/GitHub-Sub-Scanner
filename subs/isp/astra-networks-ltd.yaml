@@ -1,22 +1,50 @@
 proxies:
-  - type: hysteria2
-    name: 4Nika-8b216b7fe3
-    server: 201.8.71.59
+  - type: vless
+    name: 4Jadi-807ff6abb9
+    server: 13.143.239.64
     port: 443
-    password: 23c82941-70f4-4381-90db-bd28e9a902e9
-    sni: steel7.hadsvpn.com
+    uuid: 5277afc8-abb3-4e87-9df6-b4f11fcb9311
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 6df177g.nl19.hopnode.icu
+    reality-opts:
+      public-key: pLu0G8IyWqBkVPpSnCAdb329ba0IvmdMlUqLRcdgNwU
+      short-id: 9a3f120fa34d26f5
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Mohsen-21faf5a192
+    server: 13.143.239.64
+    port: 443
+    uuid: ab27691b-0e39-4505-bf1a-2e19561e4dda
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 6df177g.nl19.hopnode.icu
+    reality-opts:
+      public-key: pLu0G8IyWqBkVPpSnCAdb329ba0IvmdMlUqLRcdgNwU
+      short-id: 9a3f120fa34d26f5
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-8b216b7fe3
+      - 4Jadi-807ff6abb9
+      - 4Mohsen-21faf5a192
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-8b216b7fe3
+      - 4Jadi-807ff6abb9
+      - 4Mohsen-21faf5a192
 rules:
   - MATCH,Proxy

@@ -12,12 +12,28 @@ proxies:
       public-key: eQmyPp6zc4NU90fdOU5xSb0LwWyba0TFHkHEGHSmdVM
       short-id: d353c2b708854a12
     xudp: true
+  - type: vmess
+    name: 4Sarina-deb52b427c
+    server: al1.vipsite2.top
+    port: 2052
+    uuid: d7ce743c-76ad-4158-b2f0-1c59c0393a12
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: alman1.rendai.ir
+    alpn:
+      - h2
+      - http/1.1
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-23e944835b
+      - 4Sarina-deb52b427c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -25,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-23e944835b
+      - 4Sarina-deb52b427c
 rules:
   - MATCH,Proxy

@@ -1,6 +1,6 @@
 proxies:
   - type: vless
-    name: 4Mohsen-451998771b
+    name: 4FreeIran-71894e2ca0
     server: 103.76.130.155
     port: 443
     uuid: 09cf3270-bf1a-42fd-b70b-4b41a6ca25a3
@@ -15,18 +15,36 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Mohsen-bd8e924d9a
+    server: 89.144.21.3
+    port: 8443
+    uuid: a782cd2d-194c-49e8-b184-b52090a3b747
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: nl89-3.homelab-cdn.cloud
+    reality-opts:
+      public-key: NW2c4t6gXODenb0_Mo5Qf-1nrJr5xFQm30zf-IVfHjY
+      short-id: "08"
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-451998771b
+      - 4FreeIran-71894e2ca0
+      - 4Mohsen-bd8e924d9a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-451998771b
+      - 4FreeIran-71894e2ca0
+      - 4Mohsen-bd8e924d9a
 rules:
   - MATCH,Proxy

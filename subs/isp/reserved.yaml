@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Nika-5a583c4b2e
+    server: 41.222.38.198
+    port: 443
+    uuid: 73615ac1-d383-4a53-a362-7de354de74ec
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: gw-za-s2.api-mesh.dev
+    reality-opts:
+      public-key: AqKOV1_TppVTDK8A2rx_-NZn5RKp-OvE1n08UzTQbgw
+      short-id: 2c3af3232c690b49
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-5a583c4b2e
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-5a583c4b2e
+rules:
+  - MATCH,Proxy

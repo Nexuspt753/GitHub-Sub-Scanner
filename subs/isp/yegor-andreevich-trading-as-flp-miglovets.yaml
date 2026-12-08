@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Nika-55ae5a7536
+    server: 185.197.75.2
+    port: 443
+    uuid: 48b4baf5-184c-4ded-84f0-aed211097b86
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.nu.nl
+    reality-opts:
+      public-key: YhMLolsiIcuwGz88ElEoLp9Qyj6itDtwypnxeeWKQXQ
+      short-id: b35661b050e12e8e
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-55ae5a7536
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-55ae5a7536
+rules:
+  - MATCH,Proxy

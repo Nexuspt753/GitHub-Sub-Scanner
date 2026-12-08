@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: AhmadV2ray
+    server: 156.9.34.23
+    port: 443
+    uuid: cb7caae8-91bc-4621-8b99-9bec9d1fc457
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: smotret.tv
+    reality-opts:
+      public-key: KQASJC-erEvv8cgBbvJRMfHq0Z0TApsQUNtdSwl0YQY
+      short-id: 8f3e9c4b1a8d6e21
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4Jadi-d2f210e1cc
     server: 156.9.34.23
     port: 443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - AhmadV2ray
       - 4Jadi-d2f210e1cc
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - AhmadV2ray
       - 4Jadi-d2f210e1cc
 rules:
   - MATCH,Proxy

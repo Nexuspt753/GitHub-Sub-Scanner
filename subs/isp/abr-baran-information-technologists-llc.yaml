@@ -1,18 +1,5 @@
 proxies:
   - type: vless
-    name: VPsave
-    server: runner.panelsaz.com
-    port: 2053
-    uuid: b77a18ef-5ca0-41a2-ab3a-a8bfbc28671d
-    udp: true
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /free
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: iran.panelsaz.com
-  - type: vless
     name: TEHRANARGO@
     server: runner.panelsaz.com
     port: 2053
@@ -41,6 +28,19 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Jadi-cdbf33c970
+    server: runner.panelsaz.com
+    port: 2053
+    uuid: b77a18ef-5ca0-41a2-ab3a-a8bfbc28671d
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /free
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: iran.panelsaz.com
   - type: vmess
     name: 4Kian-8e27ed4e7f
     server: rma2.rmaaccshop.ir
@@ -73,44 +73,26 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: rma4.rmaaccshop.ir
-  - type: vmess
-    name: 4Jadi-0651677131
-    server: rma7.rmaaccshop.ir
-    port: 12146
-    uuid: 9d1bb4a3-1800-4a12-96fc-962719b47b2c
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    network: ws
-    ws-opts:
-      path: /rma
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: rma4.rmaaccshop.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - VPsave
       - TEHRANARGO@
       - 4Mohsen-8c15d56f29
+      - 4Jadi-cdbf33c970
       - 4Kian-8e27ed4e7f
       - 4Kian-eef8979ca9
-      - 4Jadi-0651677131
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - VPsave
       - TEHRANARGO@
       - 4Mohsen-8c15d56f29
+      - 4Jadi-cdbf33c970
       - 4Kian-8e27ed4e7f
       - 4Kian-eef8979ca9
-      - 4Jadi-0651677131
 rules:
   - MATCH,Proxy
