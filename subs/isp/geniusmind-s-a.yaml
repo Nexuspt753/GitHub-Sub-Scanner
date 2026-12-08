@@ -1,50 +1,26 @@
 proxies:
-  - type: vless
-    name: 4Mohsen-0f2f12cf4d
-    server: 01-ir01.nimhub.ir
-    port: 777
-    uuid: 4b6b9656-c533-45c9-9358-2b2c0e8a6fdd
+  - type: vmess
+    name: 4Mohsen-0b9712ad1f
+    server: kif.talachandnimhub-net.ir
+    port: 1021
+    uuid: 93da07ec-45d0-47fb-8f9b-8b80ee476286
+    alterId: 0
+    cipher: auto
     udp: true
     xudp: true
-  - type: vless
-    name: 4Mohsen-0f96074f0d
-    server: 01-ir01.nimhub.ir
-    port: 1009
-    uuid: 68d80512-9f75-46b5-8015-eb2bf9ef8fc8
-    udp: true
-    xudp: true
-  - type: vless
-    name: 4Sarina-bca5631e65
-    server: snaplus.napsternetx.ir
-    port: 1001
-    uuid: d415d4a1-1126-4b2c-b28a-ffdd1f5b5453
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: pasarguard.nimhub.ir
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: cafeariel.ir
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-0f2f12cf4d
-      - 4Mohsen-0f96074f0d
-      - 4Sarina-bca5631e65
+      - 4Mohsen-0b9712ad1f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-0f2f12cf4d
-      - 4Mohsen-0f96074f0d
-      - 4Sarina-bca5631e65
+      - 4Mohsen-0b9712ad1f
 rules:
   - MATCH,Proxy

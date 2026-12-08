@@ -1,30 +1,34 @@
 proxies:
-  - type: vless
-    name: 4Kian-91cdd3b251
-    server: 95.133.240.116
+  - type: hysteria2
+    name: 4Kian-8172ff2286
+    server: 45.139.196.53
     port: 443
-    uuid: d54a7bcb-8ef0-4048-8098-e1864293880c
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: k1r1k1.gorec.lol
-    reality-opts:
-      public-key: W-zf_ncm9sYALF5EqvUsxqTkYGdAw-tQczT2SqwVMGE
-      short-id: ff776ff77be48b88
-    flow: xtls-rprx-vision
-    xudp: true
+    password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+    sni: us.oneokser.com
+    alpn:
+      - h3
+  - type: hysteria2
+    name: 4Jadi-552632437f
+    server: 45.139.196.56
+    port: 443
+    password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+    sni: edge1.oneokser.com
+    alpn:
+      - h3
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-91cdd3b251
+      - 4Kian-8172ff2286
+      - 4Jadi-552632437f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-91cdd3b251
+      - 4Kian-8172ff2286
+      - 4Jadi-552632437f
 rules:
   - MATCH,Proxy

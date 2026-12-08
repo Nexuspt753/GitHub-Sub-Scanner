@@ -6,12 +6,39 @@ proxies:
     password: V_PzBLuAVI339iLj3pn7Opbd
     sni: www.cloudflare.com
     skip-cert-verify: true
+  - type: trojan
+    name: Cicurug · 4Nika-4a4e0a73bd
+    server: 103.226.139.201
+    port: 443
+    password: idc117okt
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+  - type: vmess
+    name: Jakarta · 4Kian-122cff80cc
+    server: CObpeFkyjxNUQCnw.v.3dns.vip
+    port: 443
+    uuid: b664cc36-4896-454b-bb9c-1377c76176de
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /ws-vmess
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: CObpeFkyjxNUQCnw.v.3dns.vip
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - Batam · 4Kian-1de4240250
+      - Cicurug · 4Nika-4a4e0a73bd
+      - Jakarta · 4Kian-122cff80cc
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -19,5 +46,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - Batam · 4Kian-1de4240250
+      - Cicurug · 4Nika-4a4e0a73bd
+      - Jakarta · 4Kian-122cff80cc
 rules:
   - MATCH,Proxy

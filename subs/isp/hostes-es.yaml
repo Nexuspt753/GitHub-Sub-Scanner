@@ -1,29 +1,32 @@
 proxies:
   - type: vless
-    name: 4Jadi-3b36d47d8c
-    server: 217.60.14.70
-    port: 6789
-    uuid: 4748fc40-2026-4d6a-a64d-5dba4f7f6ef8
+    name: 4Nika-21d09e3798
+    server: 31.58.182.10
+    port: 443
+    uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: orvexe.app
+    client-fingerprint: chrome
+    servername: 31-58-182-10.sslip.io
     reality-opts:
-      public-key: 45XSrBkQt7S1y2XaD51M3dmF4MjBfIrg5vF-56EeeEw
-    flow: xtls-rprx-vision
+      public-key: m0IFq-dqKgxqezj9LVq_lgr3rhL_2BIZHM4C7Jybmwc
+      short-id: 011cbb7196964a86
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-3b36d47d8c
+      - 4Nika-21d09e3798
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-3b36d47d8c
+      - 4Nika-21d09e3798
 rules:
   - MATCH,Proxy

@@ -6,6 +6,15 @@ proxies:
     password: AJ02ZEa6nTedX4HpVsdk
     sni: www.lovelive-anime.jp
     skip-cert-verify: true
+  - type: trojan
+    name: 4Nika-ecc8f663e6
+    server: 104.160.44.203
+    port: 443
+    password: 600421cf-11d7-429f-a65b-c30397f1bc03
+    udp: true
+    tls: true
+    sni: la14.freeguard.org
+    client-fingerprint: chrome
   - type: vless
     name: 4Mohsen-86ca225b47
     server: 23.106.155.178
@@ -22,13 +31,31 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: mymi.zhmajcl.dpdns.org
+  - type: vless
+    name: 4Nika-2494021904
+    server: 23.106.155.178
+    port: 802
+    uuid: 59ded0dc-106a-4c00-aef8-1d7a6ffb931c
+    udp: true
+    tls: true
+    client-fingerprint: random
+    servername: mymi.zhmajcl.dpdns.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: mymi.zhmajcl.dpdns.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-e1337bac08
+      - 4Nika-ecc8f663e6
       - 4Mohsen-86ca225b47
+      - 4Nika-2494021904
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -36,6 +63,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-e1337bac08
+      - 4Nika-ecc8f663e6
       - 4Mohsen-86ca225b47
+      - 4Nika-2494021904
 rules:
   - MATCH,Proxy

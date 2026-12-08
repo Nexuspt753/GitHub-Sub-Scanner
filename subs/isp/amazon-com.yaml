@@ -6,17 +6,24 @@ proxies:
     cipher: 2022-blake3-aes-256-gcm
     password: k8IgRTFAIZdpbdRBVtNQpsYvc9ey30MXxTXzjhRs0Uw=:HaUACYvs7z4EUqvZCtOryKvG02thRCZezfzusIfPlMQ=
     udp: true
-  - type: trojan
-    name: 4Sarina-5b5441ce06
-    server: 56.228.1.76
-    port: 8054
-    password: bkod2kzcke1rgm5u
+  - type: vless
+    name: 4Jadi-a60c89b172
+    server: 13.158.71.221
+    port: 443
+    uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
     udp: true
     tls: true
-    sni: us.amazon.com
-    client-fingerprint: chrome
+    client-fingerprint: firefox
+    servername: vip.freevpn.cloudns.biz
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: vip.freevpn.cloudns.biz
   - type: vless
-    name: 4Kian-1a7b287cbd
+    name: Channel
     server: 56.228.1.76
     port: 2080
     uuid: 4bf21c3c-b27c-457c-8dd3-41b32b13b011
@@ -53,19 +60,6 @@ proxies:
       - http/1.1
     xudp: true
   - type: vless
-    name: ConfigV2RayNG
-    server: 63.189.233.45
-    port: 39011
-    uuid: eb4732c1-b7c4-4dae-8d6d-ca0237fcc831
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - h2
-      - http/1.1
-    servername: 63.189.233.45
-    xudp: true
-  - type: vless
     name: 4Mohsen-7c1d2147d7
     server: 63.189.233.45
     port: 39011
@@ -78,85 +72,28 @@ proxies:
       - http/1.1
     servername: 63.189.233.45
     xudp: true
-  - type: vless
-    name: 4Kian-45d51d2cb3
-    server: 63.189.233.45
-    port: 39011
-    uuid: eb4732c1-b7c4-4dae-8d6d-ca0237fcc831
+  - type: vmess
+    name: 4FreeIran-166494cce4
+    server: 8wqz1eh-g03.jp02-e3-vm0.entry.fr0528.art
+    port: 11775
+    uuid: 9b46460c-cc69-30a9-be58-73ddd1d9dff9
+    alterId: 1
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: 63.189.233.45
     xudp: true
-  - type: vless
-    name: 4Sarina-f295eb960b
-    server: dede.pabloaimar.ir
-    port: 2030
-    uuid: f3c7c84d-64cc-40c6-abb2-adcb9633bc53
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: yahoo.com
-    reality-opts:
-      public-key: IZqWahXwnggmn4rg8ThuEfqtbk7veJABw0eqH_Co3C8
-      short-id: 689cabeb6dbcef29
-    xudp: true
-  - type: vless
-    name: 4FreeIran-dd38ce30c1
-    server: gemini.pabloaimar.ir
-    port: 2001
-    uuid: f3c7c84d-64cc-40c6-abb2-adcb9633bc53
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: yahoo.com
-    reality-opts:
-      public-key: PMmXWFtqjwIJ6jHl72eJFacFYtrIeVKq9nJq8pa1HhY
-      short-id: 3c4ce3490ad20173
-    xudp: true
-  - type: vless
-    name: 4FreeIran-56320074a7
-    server: gemini.pabloaimar.ir
-    port: 2003
-    uuid: f3c7c84d-64cc-40c6-abb2-adcb9633bc53
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: dynu.com
-    reality-opts:
-      public-key: PMmXWFtqjwIJ6jHl72eJFacFYtrIeVKq9nJq8pa1HhY
-      short-id: 3c4ce3490ad20173
-    xudp: true
-  - type: vless
-    name: 4Sarina-4b681410b8
-    server: gemini.pabloaimar.ir
-    port: 2009
-    uuid: f3c7c84d-64cc-40c6-abb2-adcb9633bc53
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: dynu.com
-    reality-opts:
-      public-key: PMmXWFtqjwIJ6jHl72eJFacFYtrIeVKq9nJq8pa1HhY
-      short-id: 3c4ce3490ad20173
-    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-618bbae1bd
-      - 4Sarina-5b5441ce06
-      - 4Kian-1a7b287cbd
+      - 4Jadi-a60c89b172
+      - Channel
       - 4Nika-56ef7b390d
       - 4Kian-a31ba3fef7
-      - ConfigV2RayNG
       - 4Mohsen-7c1d2147d7
-      - 4Kian-45d51d2cb3
-      - 4Sarina-f295eb960b
-      - 4FreeIran-dd38ce30c1
-      - 4FreeIran-56320074a7
-      - 4Sarina-4b681410b8
+      - 4FreeIran-166494cce4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -164,16 +101,11 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-618bbae1bd
-      - 4Sarina-5b5441ce06
-      - 4Kian-1a7b287cbd
+      - 4Jadi-a60c89b172
+      - Channel
       - 4Nika-56ef7b390d
       - 4Kian-a31ba3fef7
-      - ConfigV2RayNG
       - 4Mohsen-7c1d2147d7
-      - 4Kian-45d51d2cb3
-      - 4Sarina-f295eb960b
-      - 4FreeIran-dd38ce30c1
-      - 4FreeIran-56320074a7
-      - 4Sarina-4b681410b8
+      - 4FreeIran-166494cce4
 rules:
   - MATCH,Proxy

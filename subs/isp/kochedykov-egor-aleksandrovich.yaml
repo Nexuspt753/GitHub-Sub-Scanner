@@ -1,19 +1,5 @@
 proxies:
   - type: vless
-    name: VPsave
-    server: 177.3.252.240
-    port: 8443
-    uuid: 0067e012-5c5b-44e1-83b2-e718483837ce
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: hub.zadonat.net
-    reality-opts:
-      public-key: SL9omNDVpeF6vWnbTPI5mN6ATl1L1eiMIKYx9XF7IVI
-      short-id: a1ab5a56bccba12e
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4Kian-bb06b2bc67
     server: 177.3.252.240
     port: 8443
@@ -27,36 +13,18 @@ proxies:
       short-id: a1ab5a56bccba12e
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Sarina-f6f0dca605
-    server: 177.3.252.249
-    port: 8443
-    uuid: a6b08e74-dc24-468e-b3ff-f10c691e08f6
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: hub.zadonat.net
-    reality-opts:
-      public-key: SL9omNDVpeF6vWnbTPI5mN6ATl1L1eiMIKYx9XF7IVI
-      short-id: a1ab5a56bccba12e
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - VPsave
       - 4Kian-bb06b2bc67
-      - 4Sarina-f6f0dca605
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - VPsave
       - 4Kian-bb06b2bc67
-      - 4Sarina-f6f0dca605
 rules:
   - MATCH,Proxy

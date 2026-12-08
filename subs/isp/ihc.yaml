@@ -1,29 +1,33 @@
 proxies:
   - type: vless
-    name: 4FreeIran-423d10be54
-    server: 46.254.18.27
+    name: 4Mohsen-0f1228e536
+    server: 185.22.235.36
     port: 443
-    uuid: 2daecc81-dc8e-0007-8148-239a66ebb477
+    uuid: c7910050-1c79-41db-a98f-1a7fb45c89c4
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: yabro-wbplugin.edadeal.yandex.ru
-    reality-opts:
-      public-key: V-wRiXvhBx01utmXJbrThJ_DE4tNJfK6mnzo9EB3fVA
-    flow: xtls-rprx-vision
+    client-fingerprint: edge
+    alpn:
+      - http/1.1
+    servername: admin4.veliknat.band
     xudp: true
+    network: ws
+    ws-opts:
+      path: /api/v1/events
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-423d10be54
+      - 4Mohsen-0f1228e536
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-423d10be54
+      - 4Mohsen-0f1228e536
 rules:
   - MATCH,Proxy

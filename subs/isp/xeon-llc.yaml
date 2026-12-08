@@ -1,13 +1,13 @@
 proxies:
   - type: vless
-    name: 4FreeIran-f940c3b62e
-    server: 82.202.180.134
+    name: 4FreeIran-8d95dd9241
+    server: 82.202.181.16
     port: 443
-    uuid: 008b075f-7e6a-4671-ba93-37a6659d4be3
+    uuid: ada7e824-5efe-46f9-bbe9-0568f7798800
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: h6.smart-life.agency
+    servername: dvd-books.smart-life.agency
     reality-opts:
       public-key: w_hrubefrDzoh5rEB3jFTx4j-t7o1HMyyo1bAE1a8D0
       short-id: 316d0a3751f3122d
@@ -15,18 +15,33 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Nika-e2a1beb149
+    server: smart-api02.burevestnik.io
+    port: 443
+    uuid: ada7e824-5efe-46f9-bbe9-0568f7798800
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: smart-api02.burevestnik.io
+    reality-opts:
+      public-key: miAzzpf234iyPJChEahIpLp_VPl9ACPDbJ5ByzRzigI
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-f940c3b62e
+      - 4FreeIran-8d95dd9241
+      - 4Nika-e2a1beb149
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-f940c3b62e
+      - 4FreeIran-8d95dd9241
+      - 4Nika-e2a1beb149
 rules:
   - MATCH,Proxy

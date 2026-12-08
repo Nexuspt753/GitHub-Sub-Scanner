@@ -1,6 +1,6 @@
 proxies:
   - type: vmess
-    name: 🇺🇸US-204.12.225.226-1745
+    name: 🇺🇸US-204.12.225.226-0606
     server: 204.12.225.226
     port: 443
     uuid: ee716238-0808-4db5-a6be-145dab475114
@@ -10,6 +10,7 @@ proxies:
     xudp: true
     skip-cert-verify: false
     tls: true
+    servername: avgobeat.org
     network: ws
     ws-opts:
       path: /linkvws
@@ -35,24 +36,7 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: avgobeat.org
   - type: vmess
-    name: 4Sarina-32194de464
-    server: 204.12.225.226
-    port: 443
-    uuid: ee716238-0808-4db5-a6be-145dab475114
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    network: ws
-    ws-opts:
-      path: /linkvws
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: avgobeat.org
-  - type: vmess
-    name: 4Jadi-8f5c0a1372
+    name: 4Sarina-ccfac8740b
     server: 204.12.225.226
     port: 443
     uuid: ee716238-0808-4db5-a6be-145dab475114
@@ -68,24 +52,41 @@ proxies:
       path: /linkvws
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Nika-33d96afba3
+    server: 204.12.225.226
+    port: 443
+    uuid: ee716238-0808-4db5-a6be-145dab475114
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /linkvws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: avgobeat.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 🇺🇸US-204.12.225.226-1745
+      - 🇺🇸US-204.12.225.226-0606
       - 4Jadi-caf3b1b9a2
-      - 4Sarina-32194de464
-      - 4Jadi-8f5c0a1372
+      - 4Sarina-ccfac8740b
+      - 4Nika-33d96afba3
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 🇺🇸US-204.12.225.226-1745
+      - 🇺🇸US-204.12.225.226-0606
       - 4Jadi-caf3b1b9a2
-      - 4Sarina-32194de464
-      - 4Jadi-8f5c0a1372
+      - 4Sarina-ccfac8740b
+      - 4Nika-33d96afba3
 rules:
   - MATCH,Proxy

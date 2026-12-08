@@ -1,5 +1,50 @@
 proxies:
   - type: vless
+    name: 4Mohsen-ebc3b22dea
+    server: mt.parhamm1.ir
+    port: 26181
+    uuid: 38b48a66-6ded-4d12-9895-ebbf46250abe
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: wikipedia.org
+    reality-opts:
+      public-key: "-iX3lVRjEk6pwISY7bhMVueewch6F3xSXo_cEkvQuk0"
+      short-id: 5634ffbc9295b548
+    xudp: true
+  - type: vless
+    name: 4Sarina-1907eaa200
+    server: mt.parhamm1.ir
+    port: 7443
+    uuid: 38b48a66-6ded-4d12-9895-ebbf46250abe
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: mt.parhamm1.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: mt.parhamm1.ir
+  - type: vless
+    name: 4Nika-15fdb4d5c3
+    server: mt.parhamm1.ir
+    port: 7444
+    uuid: 38b48a66-6ded-4d12-9895-ebbf46250abe
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: mt.parhamm1.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: mt.parhamm1.ir
+  - type: vless
     name: 4Mohsen-2f94e5fd91
     server: gift.configfast.pro
     port: 8686
@@ -12,30 +57,24 @@ proxies:
       public-key: BR3Q_CEEv-EcB9nC68AWjM6-83rP9yISzaoq-_agmV4
       short-id: 41ff
     xudp: true
-  - type: vmess
-    name: 4Nika-b6d1b87752
-    server: faniran.mohalux.ir
-    port: 61404
-    uuid: 83817217-839d-407c-8c2d-60b1c13900e1
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Mohsen-ebc3b22dea
+      - 4Sarina-1907eaa200
+      - 4Nika-15fdb4d5c3
       - 4Mohsen-2f94e5fd91
-      - 4Nika-b6d1b87752
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-ebc3b22dea
+      - 4Sarina-1907eaa200
+      - 4Nika-15fdb4d5c3
       - 4Mohsen-2f94e5fd91
-      - 4Nika-b6d1b87752
 rules:
   - MATCH,Proxy

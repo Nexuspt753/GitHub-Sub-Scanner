@@ -13,12 +13,42 @@ proxies:
       short-id: a72c9a8e8ab585b0
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-96f806c9d1
+    server: 5.231.80.70
+    port: 443
+    uuid: 524d7779-867a-426a-af78-cb282ef48573
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: img.zorropizza.top
+    reality-opts:
+      public-key: 22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-0ef7e17fad
+    server: 5.231.80.70
+    port: 8443
+    uuid: 524d7779-867a-426a-af78-cb282ef48573
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: img.zorropizza.top
+    reality-opts:
+      public-key: 22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Jadi-64c29fd5dd
+      - 4Mohsen-96f806c9d1
+      - 4Nika-0ef7e17fad
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +56,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Jadi-64c29fd5dd
+      - 4Mohsen-96f806c9d1
+      - 4Nika-0ef7e17fad
 rules:
   - MATCH,Proxy

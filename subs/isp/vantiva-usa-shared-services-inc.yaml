@@ -1,14 +1,5 @@
 proxies:
   - type: trojan
-    name: 4Sarina-9c18c986d0
-    server: us3.78b6f218-a566-9905-b660-cd30c9ea0e03.c97248df.the-best-airport.com
-    port: 443
-    password: 8c77c9ba-92ee-4869-88b3-ab37a57631ac
-    udp: true
-    tls: true
-    sni: update.microsoft.com
-    client-fingerprint: chrome
-  - type: trojan
     name: 4FreeIran-36d33a1c38
     server: 157.254.18.193
     port: 443
@@ -22,33 +13,18 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4Kian-ef9a715641
-    server: hk3.78b6f218-a566-9905-b660-cd30c9ea0e03.fec87cb9.the-best-airport.com
-    port: 443
-    uuid: 8c77c9ba-92ee-4869-88b3-ab37a57631ac
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: baidu.com
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-9c18c986d0
       - 4FreeIran-36d33a1c38
-      - 4Kian-ef9a715641
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-9c18c986d0
       - 4FreeIran-36d33a1c38
-      - 4Kian-ef9a715641
 rules:
   - MATCH,Proxy

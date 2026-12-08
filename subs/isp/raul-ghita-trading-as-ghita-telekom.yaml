@@ -1,4 +1,10 @@
 proxies:
+  - type: hysteria2
+    name: 4Mohsen-94cf9e35d6
+    server: 94.249.148.28
+    port: 30443
+    password: 3354842e-8323-4ea1-88a9-e8c2e2c2427c
+    sni: de.vitalbest.site
   - type: vless
     name: "[173951]"
     server: 144.31.150.140
@@ -14,13 +20,13 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4FreeIran-73e63d62c5
+    name: 4Mohsen-05b915c112
     server: 87.232.116.50
     port: 443
     uuid: 645710cd-317d-420b-bb07-db6620cc65d0
     udp: true
     tls: true
-    client-fingerprint: ios
+    client-fingerprint: edge
     servername: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
     xudp: true
     network: grpc
@@ -40,22 +46,44 @@ proxies:
       short-id: ae64c9b46bff174a
     flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: 4Nika-931f8f37fe
+    server: germanyhetz.onlinernet.ir
+    port: 443
+    uuid: 11edc5c6-bd3f-48f5-ae44-7b61758f323b
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: germanyhetz.onlinernet.ir
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: germanyhetz.onlinernet.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Mohsen-94cf9e35d6
       - "[173951]"
-      - 4FreeIran-73e63d62c5
+      - 4Mohsen-05b915c112
       - 4Nika-64b56ce3cf
+      - 4Nika-931f8f37fe
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-94cf9e35d6
       - "[173951]"
-      - 4FreeIran-73e63d62c5
+      - 4Mohsen-05b915c112
       - 4Nika-64b56ce3cf
+      - 4Nika-931f8f37fe
 rules:
   - MATCH,Proxy
