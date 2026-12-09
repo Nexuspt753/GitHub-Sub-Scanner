@@ -1,0 +1,29 @@
+proxies:
+  - type: vless
+    name: 4Kian-0ca62568a3
+    server: 13.143.254.117
+    port: 8445
+    uuid: 8e28a23c-3fab-42a7-9929-bef6b44565e0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.sony.it
+    reality-opts:
+      public-key: whxIDBa2rUSXNRt4-4QDFRrek94i9z3nSe9wHXinfzY
+      short-id: 3f8ad1
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-0ca62568a3
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-0ca62568a3
+rules:
+  - MATCH,Proxy

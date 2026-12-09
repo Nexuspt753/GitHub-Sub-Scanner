@@ -16,12 +16,30 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: cacerts.digicert.com
+  - type: vmess
+    name: 4Mohsen-8596993d73
+    server: cacerts.digicert.com
+    port: 443
+    uuid: c6747da4-fb2e-4a2a-bdb7-8614bdd6b0b3
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /sshkit/1736960111/63859b5b38f53/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: sg1-v2ray.sshkit.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-91e4d5faa8
+      - 4Mohsen-8596993d73
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -29,5 +47,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-91e4d5faa8
+      - 4Mohsen-8596993d73
 rules:
   - MATCH,Proxy

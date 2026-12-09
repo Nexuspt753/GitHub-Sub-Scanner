@@ -1,19 +1,45 @@
 proxies:
   - type: vless
-    name: 4Mohsen-eb46584105
-    server: r03f6c3d8db605da719.welzora.ir
-    port: 8080
-    uuid: 090544ab-c095-4ff4-a3db-fa02644d45b3
+    name: 4Nika-c30b6a5594
+    server: 5.175.138.168
+    port: 443
+    uuid: 10db96d1-281d-44bc-95d1-fe18f68a3857
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: suboard.net
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /mp3/all
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: suboard.net
+  - type: vless
+    name: 4Sarina-5f04cc7403
+    server: 217.69.167.109
+    port: 43000
+    uuid: 2dad0a95-42cd-4c80-8f8f-41b34277afc0
     udp: true
     tls: true
     client-fingerprint: chrome
-    alpn:
-      - h2
-      - http/1.1
-    servername: www.hexogate.net
     reality-opts:
-      public-key: ihxbXRaDi8sm0HoDD9-4s27ZCr9VcH_mYKInU1IL4z0
-      short-id: 4929945ae38b7ded
+      public-key: ZO-6cvZcKAXa-bYkxsn8BK1wYxRl61kSjSLIiF8bYTY
+      short-id: 574be2b6
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-4d6a051916
+    server: 217.69.167.214
+    port: 43000
+    uuid: ede99a99-241d-4435-9c83-3dc6886afd85
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 217.69.167.214
+    reality-opts:
+      public-key: 9Tdu4aueAyXP09xWzjsvafcWiJgm6i5t_IyTy2D-L1c
+      short-id: 1e1ce2f0
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
@@ -29,7 +55,9 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-eb46584105
+      - 4Nika-c30b6a5594
+      - 4Sarina-5f04cc7403
+      - 4Jadi-4d6a051916
       - 4Jadi-bed730b15d
   - name: Auto
     type: url-test
@@ -37,7 +65,9 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-eb46584105
+      - 4Nika-c30b6a5594
+      - 4Sarina-5f04cc7403
+      - 4Jadi-4d6a051916
       - 4Jadi-bed730b15d
 rules:
   - MATCH,Proxy

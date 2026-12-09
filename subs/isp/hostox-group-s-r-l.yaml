@@ -13,19 +13,6 @@ proxies:
     sni: blogs.blog-forme.ru
     skip-cert-verify: true
   - type: vless
-    name: hex_proxy
-    server: 103.102.229.107
-    port: 443
-    uuid: 7d63243c-983e-44db-a1b8-13dc3fd6f7a2
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: cdnjs.com
-    reality-opts:
-      public-key: "-JkmtskeFbthODWxFT1s7ljl-803v_t_XfLINDZuPgE"
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4Mohsen-d65e6609aa
     server: 103.102.229.107
     port: 443
@@ -38,6 +25,19 @@ proxies:
       public-key: "-JkmtskeFbthODWxFT1s7ljl-803v_t_XfLINDZuPgE"
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-b29f7bad99
+    server: 5.181.183.82
+    port: 8452
+    uuid: 8e28a23c-3fab-42a7-9929-bef6b44565e0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: amazonaws-china.com
+    reality-opts:
+      public-key: 4u0go8Gi-J4BDtry0TYCGs5ICWyBgRw_EvnAbcPX6ms
+      short-id: 6e713ccaf090
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
@@ -45,8 +45,8 @@ proxy-groups:
       - Auto
       - 4Kian-93d5a7981d
       - 4Jadi-2d3b9a931a
-      - hex_proxy
       - 4Mohsen-d65e6609aa
+      - 4Jadi-b29f7bad99
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -55,7 +55,7 @@ proxy-groups:
     proxies:
       - 4Kian-93d5a7981d
       - 4Jadi-2d3b9a931a
-      - hex_proxy
       - 4Mohsen-d65e6609aa
+      - 4Jadi-b29f7bad99
 rules:
   - MATCH,Proxy

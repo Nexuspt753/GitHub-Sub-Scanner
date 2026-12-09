@@ -1,33 +1,32 @@
 proxies:
   - type: vless
-    name: 4Mohsen-0f1228e536
-    server: 185.22.235.36
+    name: 4Sarina-17ca657edb
+    server: 46.254.17.242
     port: 443
-    uuid: c7910050-1c79-41db-a98f-1a7fb45c89c4
+    uuid: 6ef65067-bf1e-4910-a95b-bb14b15ac41d
     udp: true
     tls: true
-    client-fingerprint: edge
+    client-fingerprint: firefox
     alpn:
+      - h2
       - http/1.1
-    servername: admin4.veliknat.band
+    servername: polyartwo.speedload.ru
     xudp: true
-    network: ws
-    ws-opts:
-      path: /api/v1/events
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-0f1228e536
+      - 4Sarina-17ca657edb
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-0f1228e536
+      - 4Sarina-17ca657edb
 rules:
   - MATCH,Proxy

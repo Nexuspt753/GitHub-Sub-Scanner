@@ -1,31 +1,32 @@
 proxies:
-  - type: vmess
-    name: 4Jadi-0d5a2cc369
-    server: 38.55.96.246
-    port: 2082
-    uuid: e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4Mohsen-d89cb5a3af
+    server: 45.135.119.123
+    port: 443
+    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: v1n3.11676767.xyz
     xudp: true
-    skip-cert-verify: false
     network: ws
     ws-opts:
-      path: /vmess
+      path: /go.php/products
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: v1n3.11676767.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-0d5a2cc369
+      - 4Mohsen-d89cb5a3af
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-0d5a2cc369
+      - 4Mohsen-d89cb5a3af
 rules:
   - MATCH,Proxy

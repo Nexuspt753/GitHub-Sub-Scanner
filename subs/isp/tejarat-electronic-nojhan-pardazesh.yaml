@@ -1,46 +1,9 @@
 proxies:
-  - type: trojan
-    name: 4Mohsen-65bbc93594
-    server: sevira.helpower.ir
-    port: 31211
-    password: Q7xholY8sXk4MDiAxxdmyE9N3QT06qLW
-    udp: true
-    tls: true
-    sni: sevira.helpower.ir
-    alpn:
-      - h2
-      - http/1.1
-    client-fingerprint: chrome
   - type: vless
     name: 4Jadi-9fe3b257f9
     server: sevira.helpower.ir
     port: 31209
     uuid: 2d1f141c-b527-41e7-9d10-2c6326961826
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: sevira.helpower.ir
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /spws
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: /?Telegram---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP
-  - type: vless
-    name: 4Kian-1bec9ad683
-    server: sevira.helpower.ir
-    port: 31205
-    uuid: 69b7bc2f-1564-40c8-84e8-3bfeaa9c9c42
-    udp: true
-    xudp: true
-  - type: vless
-    name: 4Kian-deb4842e41
-    server: sevira.helpower.ir
-    port: 31209
-    uuid: 69b7bc2f-1564-40c8-84e8-3bfeaa9c9c42
     udp: true
     tls: true
     client-fingerprint: chrome
@@ -62,34 +25,36 @@ proxies:
     udp: true
     xudp: true
   - type: vless
-    name: 4Jadi-f903470dba
+    name: 4Mohsen-a62911bd17
     server: sevira.helpower.ir
-    port: 31203
+    port: 31207
     uuid: d832dfcb-8f92-4298-ad16-0f10002feacb
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: www.microsoft.com
+    reality-opts:
+      public-key: mJ9MAJmFs89mkAZGeMsTdRoYaWc-0Ym1_5SnARx270I
+      short-id: 0123456789abcdef
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-65bbc93594
       - 4Jadi-9fe3b257f9
-      - 4Kian-1bec9ad683
-      - 4Kian-deb4842e41
       - 4Kian-a9351432b1
-      - 4Jadi-f903470dba
+      - 4Mohsen-a62911bd17
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-65bbc93594
       - 4Jadi-9fe3b257f9
-      - 4Kian-1bec9ad683
-      - 4Kian-deb4842e41
       - 4Kian-a9351432b1
-      - 4Jadi-f903470dba
+      - 4Mohsen-a62911bd17
 rules:
   - MATCH,Proxy

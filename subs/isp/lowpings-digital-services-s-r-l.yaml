@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-649f590b33
+    server: 87.76.164.4
+    port: 443
+    uuid: 06285b43-b428-4512-9e49-715154406d4a
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: lv-outgress.cdn.msemse.ru
+    reality-opts:
+      public-key: tkvZv6vOQHNQIhbPTf-RakrxeCoM0ZMFbje6aGbVohE
+      short-id: f88163fb9c4da491
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-649f590b33
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-649f590b33
+rules:
+  - MATCH,Proxy

@@ -1,27 +1,92 @@
 proxies:
+  - type: hysteria2
+    name: 4Sarina-11bd394e30
+    server: 171.22.138.6
+    port: 8443
+    password: fb721937-6284-4892-9cbd-c3ba2cb66b4a
+    sni: 171-22-138-6.sslip.io
   - type: vless
-    name: 4FreeIran-99e24e74ec
-    server: 85.8.201.186
+    name: 4Nika-d0739df111
+    server: 91.207.183.168
     port: 443
-    uuid: 7aa77858-f235-000c-9434-7ab060848b17
+    uuid: 645b4b57-d18c-4695-88b2-230e5cfef014
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: uru1.piggy-videos.art
+    reality-opts:
+      public-key: rqBzKesQkXd7nMVzvu9NTnmyeq_S2dDE1EUUIh8EeUc
+      short-id: f3f55ffc6e64e4c6
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Kian-dc8a646eb6
+    server: uru1.piggy-videos.art
+    port: 443
+    uuid: 645b4b57-d18c-4695-88b2-230e5cfef014
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: cdn.mornismp.ru
-    flow: xtls-rprx-vision
+    servername: uru1.piggy-videos.art
+    reality-opts:
+      public-key: rqBzKesQkXd7nMVzvu9NTnmyeq_S2dDE1EUUIh8EeUc
+      short-id: f3f55ffc6e64e4c6
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4FreeIran-571e62d0a5
+    server: atelier.marmeliones.ru
+    port: 30123
+    uuid: 81020057-1cf3-40ad-8e3d-0c4978836f92
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+    servername: atelier.marmeliones.ru
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Jadi-a1e4b1d922
+    server: atelier.marmeliones.ru
+    port: 30123
+    uuid: b214c5ce-6da1-492d-a166-da051607878b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+    servername: atelier.marmeliones.ru
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-99e24e74ec
+      - 4Sarina-11bd394e30
+      - 4Nika-d0739df111
+      - 4Kian-dc8a646eb6
+      - 4FreeIran-571e62d0a5
+      - 4Jadi-a1e4b1d922
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-99e24e74ec
+      - 4Sarina-11bd394e30
+      - 4Nika-d0739df111
+      - 4Kian-dc8a646eb6
+      - 4FreeIran-571e62d0a5
+      - 4Jadi-a1e4b1d922
 rules:
   - MATCH,Proxy

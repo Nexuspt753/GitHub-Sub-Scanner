@@ -7,19 +7,34 @@ proxies:
     sni: pl.alderfield.apruxdomain.xyz
     skip-cert-verify: true
   - type: hysteria2
-    name: 4Sarina-7a9992ee3f
+    name: 4Kian-6519616004
     server: pl.alderfield.apruxdomain.xyz
     port: 443
     password: 96c05d38-f509-4968-8970-4a11918983ec
     sni: pl.alderfield.apruxdomain.xyz
-    skip-cert-verify: false
+    skip-cert-verify: true
+  - type: vless
+    name: 4Sarina-6ee6dde075
+    server: 177.3.211.15
+    port: 7443
+    uuid: 5900dd04-09b0-418f-ac45-1908ea4b7a49
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: twitch.tv
+    reality-opts:
+      public-key: kzhPwgKmXTIwn9kd3tMnqYnfUAVGmybuXgkRFktcrjE
+      short-id: 2eed55aa231b90bd
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-65e9fefe7d
-      - 4Sarina-7a9992ee3f
+      - 4Kian-6519616004
+      - 4Sarina-6ee6dde075
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -27,6 +42,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-65e9fefe7d
-      - 4Sarina-7a9992ee3f
+      - 4Kian-6519616004
+      - 4Sarina-6ee6dde075
 rules:
   - MATCH,Proxy

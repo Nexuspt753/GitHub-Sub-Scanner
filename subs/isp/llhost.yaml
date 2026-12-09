@@ -1,0 +1,29 @@
+proxies:
+  - type: vless
+    name: 4Jadi-677e7487ee
+    server: ee1.offertube.space
+    port: 443
+    uuid: fcf6d83c-e8a0-4afa-ac4a-0e2109f7f241
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.yahoo.com
+    reality-opts:
+      public-key: uVwRV31gpiGSl0EpHof_vtK8HW0I2K6Cd_DTBDfjrGQ
+      short-id: cd02457b7409923f
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-677e7487ee
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-677e7487ee
+rules:
+  - MATCH,Proxy

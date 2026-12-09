@@ -1,40 +1,32 @@
 proxies:
   - type: vless
-    name: 4Sarina-678f8e7c9c
-    server: 95.38.38.201
-    port: 2080
-    uuid: 9a6a8346-43fc-485f-936f-877f98a95cd1
+    name: 4Nika-5e45ecdffa
+    server: ir2.katooniha.my.id
+    port: 9090
+    uuid: 95f6b172-789f-4ea5-be94-7e7d13f0b037
     udp: true
     tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: g37.vcommunity.ir
+    client-fingerprint: firefox
+    servername: albani.katooniha.my.id
     xudp: true
-  - type: vmess
-    name: 4Nika-0595140de6
-    server: vip1.showtimeless.site
-    port: 8880
-    uuid: 90ee55d8-2651-4d0a-b9dc-f3d4bdc7c295
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: snapp.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-678f8e7c9c
-      - 4Nika-0595140de6
+      - 4Nika-5e45ecdffa
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-678f8e7c9c
-      - 4Nika-0595140de6
+      - 4Nika-5e45ecdffa
 rules:
   - MATCH,Proxy

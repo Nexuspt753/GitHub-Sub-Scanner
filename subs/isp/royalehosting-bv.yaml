@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4FreeIran-fa84942e27
+    server: 85.203.42.39
+    port: 443
+    uuid: 48b4baf5-184c-4ded-84f0-aed211097b86
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: www.kpn.com
+    reality-opts:
+      public-key: uRBP2B2RXktk9e40umPGSLWqvKwDhnPOq28mKX4ifks
+      short-id: 7ac6d433de806822
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4Sarina-cbe015345e
     server: 84.245.18.199
     port: 26630
@@ -10,36 +26,54 @@ proxies:
     servername: nl2g.klen.team
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Mohsen-2a1d2ebf48
-    server: go.kndrsxraybot.com
-    port: 8443
-    uuid: c7967377-1789-4b1f-a163-a39003684698
+  - type: vmess
+    name: 4FreeIran-f6fbe9a42d
+    server: 185.227.252.204
+    port: 8080
+    uuid: 3b8687aa-e824-4a29-a6f7-d21297545c3f
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: go.kndrsxraybot.com
-    reality-opts:
-      public-key: UO7ZkELABpx__GQWC8UdpX21C12v14jMq2ZpZIX4xms
-      short-id: 9b5a5867f922686e
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Mohsen-a1948a3bfa
+    server: 185.227.252.204
+    port: 8080
+    uuid: b3c6fb30-1416-47fc-87a1-784aeb75b526
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4FreeIran-fa84942e27
       - 4Sarina-cbe015345e
-      - 4Mohsen-2a1d2ebf48
+      - 4FreeIran-f6fbe9a42d
+      - 4Mohsen-a1948a3bfa
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-fa84942e27
       - 4Sarina-cbe015345e
-      - 4Mohsen-2a1d2ebf48
+      - 4FreeIran-f6fbe9a42d
+      - 4Mohsen-a1948a3bfa
 rules:
   - MATCH,Proxy

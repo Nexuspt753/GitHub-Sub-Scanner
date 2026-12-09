@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Sarina-3d57de287e
+    server: 200.102.178.158
+    port: 443
+    uuid: 2aff1e7e-7afe-4c0d-9f2c-7ea921875ddd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: heron-vault.cdn.cachefleet.com
+    reality-opts:
+      public-key: 98AVTYtptt4oodWPgSJpXy2LrW1HdPlgt0cPfeeccSI
+      short-id: 206ea660
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: hex_proxy
     server: 201.24.204.71
     port: 443
@@ -14,6 +28,19 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
+    name: 4Mohsen-6bc7c9b97e
+    server: 187.55.160.52
+    port: 443
+    uuid: 7ea5cbf3-79eb-40f2-98d1-d50e51a6e3e5
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: thistle-reach.cdn.cachefleet.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4Kian-6e4db32296
     server: 187.55.160.228
     port: 443
@@ -23,6 +50,33 @@ proxies:
     client-fingerprint: qq
     alpn:
       - h2
+    servername: dune-vale.cdn.cachefleet.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4FreeIran-f5c4dc68f3
+    server: 201.24.204.71
+    port: 443
+    uuid: ae014c9d-b53d-493c-a7f3-341688d8cbc1
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: quill-marsh.cdn.cachefleet.com
+    reality-opts:
+      public-key: xSdOk3W0M_3Cnu8rPipYoiwnw1DOkv8DfHwVLuAGMBA
+      short-id: 1cbb10b8b9e1b4b8
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-a2ea419eca
+    server: 187.55.160.228
+    port: 443
+    uuid: c02437b5-e6cb-4359-8b0d-0ab6d2c49edf
+    udp: true
+    tls: true
+    client-fingerprint: chrome
     servername: dune-vale.cdn.cachefleet.com
     xudp: true
     network: grpc
@@ -47,8 +101,12 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Sarina-3d57de287e
       - hex_proxy
+      - 4Mohsen-6bc7c9b97e
       - 4Kian-6e4db32296
+      - 4FreeIran-f5c4dc68f3
+      - 4Kian-a2ea419eca
       - 4Nika-d5b89b49cc
   - name: Auto
     type: url-test
@@ -56,8 +114,12 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Sarina-3d57de287e
       - hex_proxy
+      - 4Mohsen-6bc7c9b97e
       - 4Kian-6e4db32296
+      - 4FreeIran-f5c4dc68f3
+      - 4Kian-a2ea419eca
       - 4Nika-d5b89b49cc
 rules:
   - MATCH,Proxy

@@ -1,52 +1,83 @@
 proxies:
   - type: vless
-    name: 4Sarina-dba5f4c431
-    server: 188.255.157.153
+    name: 4FreeIran-3af477868f
+    server: 142.111.17.243
     port: 443
-    uuid: 5e90a83d-4082-42c1-abcf-bd5f06dee084
+    uuid: a0cbcae7-53b0-5972-a140-c896694207c2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.microsoft.com
+    reality-opts:
+      public-key: QaUDS7LuBlI9nqp38If1qiSgCJDJfnLiaSOGgs3HyWw
+      short-id: 85338d3f6157600a
+    xudp: true
+  - type: vless
+    name: 4Jadi-a7e4bc23d4
+    server: 188.255.156.218
+    port: 443
+    uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: 8t.de5.net
+    servername: senflarelink-node-nwz76h.pages.dev
     xudp: true
     network: ws
     ws-opts:
-      path: /5e90a83d-4082-42c1-abcf-bd5f06dee084?ed=2048fp=chrome
+      path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: 8t.de5.net
-  - type: vmess
-    name: 4Sarina-52aadaa28a
-    server: 144.225.130.23
+        Host: senflarelink-node-nwz76h.pages.dev
+  - type: vless
+    name: 4Sarina-c3fc347c78
+    server: 188.255.156.218
     port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
+    uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
     udp: true
-    xudp: true
-    skip-cert-verify: false
     tls: true
-    servername: renderer-stream-2-62.mirra.now
+    client-fingerprint: chrome
+    servername: senflarelink-node-nwz76h.pages.dev
+    xudp: true
     network: ws
     ws-opts:
-      path: /api/v1/gpu-stream/socket
+      path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
+        Host: senflarelink-node-nwz76h.pages.dev
+  - type: vless
+    name: 4Sarina-1df880e072
+    server: 188.255.156.218
+    port: 443
+    uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-nwz76h.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-nwz76h.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-dba5f4c431
-      - 4Sarina-52aadaa28a
+      - 4FreeIran-3af477868f
+      - 4Jadi-a7e4bc23d4
+      - 4Sarina-c3fc347c78
+      - 4Sarina-1df880e072
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-dba5f4c431
-      - 4Sarina-52aadaa28a
+      - 4FreeIran-3af477868f
+      - 4Jadi-a7e4bc23d4
+      - 4Sarina-c3fc347c78
+      - 4Sarina-1df880e072
 rules:
   - MATCH,Proxy

@@ -1,31 +1,26 @@
 proxies:
-  - type: vless
-    name: 4Sarina-d85ee842ff
+  - type: vmess
+    name: 4Jadi-c6f4611fbb
     server: spain.smartpump.ir
-    port: 2080
-    uuid: f560ffe1-8f05-430a-92d9-fc0ce7644691
+    port: 5049
+    uuid: 8786ddc4-af32-4484-881d-42201e73613b
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: irss.smartpump.ir
     xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-d85ee842ff
+      - 4Jadi-c6f4611fbb
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-d85ee842ff
+      - 4Jadi-c6f4611fbb
 rules:
   - MATCH,Proxy

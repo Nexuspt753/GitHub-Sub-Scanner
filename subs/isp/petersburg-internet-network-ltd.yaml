@@ -1,33 +1,50 @@
 proxies:
-  - type: hysteria2
-    name: 4FreeIran-bcf1c414ca
-    server: 193.233.112.221
-    port: 443
-    password: 81f705b5-9039-4adf-8671-783095bba0e8
-    sni: rumos1.sky-vault.top
-  - type: hysteria2
-    name: 4FreeIran-2a46086664
-    server: rumos1.sky-vault.top
-    port: 443
-    password: 81f705b5-9039-4adf-8671-783095bba0e8
-    sni: rumos1.sky-vault.top
-    skip-cert-verify: false
-    alpn:
-      - h3
+  - type: vless
+    name: 4Kian-087e7f1cac
+    server: 193.233.113.47
+    port: 13443
+    uuid: ea3c32ff-8f23-4cde-b6ff-beed320fba82
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: editorial.quietharbor-press.uk
+    reality-opts:
+      public-key: JiLstru4AUUlD97_u-2RYI4cq7DCuOMbPbNUwJIKnxA
+      short-id: 5d6956fa
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Mohsen-dc64d299bd
+    server: 193.233.113.47
+    port: 13443
+    uuid: ea3c32ff-8f23-4cde-b6ff-beed320fba82
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: editorial.quietharbor-press.uk
+    reality-opts:
+      public-key: JiLstru4AUUlD97_u-2RYI4cq7DCuOMbPbNUwJIKnxA
+      short-id: 5d6956fa
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-bcf1c414ca
-      - 4FreeIran-2a46086664
+      - 4Kian-087e7f1cac
+      - 4Mohsen-dc64d299bd
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-bcf1c414ca
-      - 4FreeIran-2a46086664
+      - 4Kian-087e7f1cac
+      - 4Mohsen-dc64d299bd
 rules:
   - MATCH,Proxy

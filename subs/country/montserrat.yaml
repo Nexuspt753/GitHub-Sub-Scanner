@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: Plymouth · 4Mohsen-e23ccec5f8
+    server: 87.232.225.118
+    port: 443
+    uuid: bab9e76b-2d72-46c1-aa37-961316e05688
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: sehex.krusofiya.fun
+    reality-opts:
+      public-key: eWflEFyhxepFatf_bMcZOfWwr3g7SAil8uiCV3-ysxE
+      short-id: 205ba341b1c2dc7e
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - Plymouth · 4Mohsen-e23ccec5f8
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - Plymouth · 4Mohsen-e23ccec5f8
+rules:
+  - MATCH,Proxy

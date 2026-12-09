@@ -1,29 +1,24 @@
 proxies:
-  - type: vless
-    name: 4Nika-fd787659f8
-    server: cd11m.clonodes.top
-    port: 6443
-    uuid: 0d4807a7-260b-4d66-a71e-5e793c46c66e
-    udp: true
-    tls: true
-    client-fingerprint: qq
-    servername: max.ru
-    reality-opts:
-      public-key: pGFgy_rrpU51v3IFm-dYHOJskMDJO0kCAkIIHJdUSF8
-      short-id: f3e8b2b1
-    xudp: true
+  - type: hysteria2
+    name: 4Kian-c74df4ba13
+    server: 151.236.114.252
+    port: 8444
+    password: 0d428835-f81a-4915-91bb-e450a4fafdf0
+    sni: o3.origincache.net
+    alpn:
+      - h3
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-fd787659f8
+      - 4Kian-c74df4ba13
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-fd787659f8
+      - 4Kian-c74df4ba13
 rules:
   - MATCH,Proxy

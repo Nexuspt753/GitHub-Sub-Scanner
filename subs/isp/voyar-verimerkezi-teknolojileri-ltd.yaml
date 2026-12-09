@@ -1,0 +1,50 @@
+proxies:
+  - type: vless
+    name: 4Jadi-b566d28382
+    server: tr.pixrate.net
+    port: 443
+    uuid: 8611ab33-20c1-4ffc-a1fa-eafdb0ae5f9b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: tr.pixrate.net
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Sarina-2822b35822
+    server: ws.tr.pixrate.net
+    port: 443
+    uuid: 8611ab33-20c1-4ffc-a1fa-eafdb0ae5f9b
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: ws.tr.pixrate.net
+    reality-opts:
+      public-key: gwIhhzyNaxKPez4l1MTExqFPn9MKhkBwiRiBWvACBnk
+      short-id: 25808bbac83eb65f
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-b566d28382
+      - 4Sarina-2822b35822
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-b566d28382
+      - 4Sarina-2822b35822
+rules:
+  - MATCH,Proxy

@@ -1,20 +1,35 @@
 proxies:
   - type: vless
-    name: 4Mohsen-d53de13759
-    server: 213.145.87.240
-    port: 443
-    uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+    name: 4Kian-67836af09f
+    server: 82.139.242.104
+    port: 35738
+    uuid: 399c9cc0-6b40-4e09-a1c6-be1aaecedbfe
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: vip.freevpn.cloudns.biz
+    servername: www.ebay.com
+    reality-opts:
+      public-key: CM0vAEuuLqfexrGRaaVquGcGU2udn4Y8FbmWVxlYVAo
+    flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: 4Mohsen-85333631a4
+    server: 82.139.242.5
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: renderer-stream-2-62.mirra.now
     network: ws
     ws-opts:
-      path: /0bb8b560-b056-4245-8b9d-231a0a78c54b?ed=2048
+      path: /api/v1/gpu-stream/socket
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: vip.freevpn.cloudns.biz
+        Host: renderer-stream-2-62.mirra.now
   - type: vmess
     name: 4Nika-5ee5bb37f0
     server: 82.139.242.5
@@ -37,7 +52,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-d53de13759
+      - 4Kian-67836af09f
+      - 4Mohsen-85333631a4
       - 4Nika-5ee5bb37f0
   - name: Auto
     type: url-test
@@ -45,7 +61,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-d53de13759
+      - 4Kian-67836af09f
+      - 4Mohsen-85333631a4
       - 4Nika-5ee5bb37f0
 rules:
   - MATCH,Proxy

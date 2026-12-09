@@ -1,0 +1,29 @@
+proxies:
+  - type: vless
+    name: 4Nika-36b7a6f9e1
+    server: ir5.pptel.ir
+    port: 2010
+    uuid: 95f6b172-789f-4ea5-be94-7e7d13f0b037
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: digikala.com
+    reality-opts:
+      public-key: roxp5Ym-jgPbTovcwoGr7O8-5xUtAospDIkHfUVe7i8
+      short-id: 21c8f6b05be4f1ca
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-36b7a6f9e1
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-36b7a6f9e1
+rules:
+  - MATCH,Proxy

@@ -1,32 +1,46 @@
 proxies:
   - type: vless
-    name: 4Jadi-17e8eed1f4
-    server: 91.218.230.227
+    name: 4Mohsen-e0193317be
+    server: 95.142.42.160
     port: 443
-    uuid: 3db78846-c0c2-421a-a820-840ae06363dc
+    uuid: 5a65c79c-13b4-41ea-ad5b-6c8b784b3e62
     udp: true
     tls: true
     client-fingerprint: firefox
-    alpn:
-      - h2
-      - http/1.1
-    servername: polyarone.speedload.ru
+    servername: unlockvpn.online
+    reality-opts:
+      public-key: LATjlYyKfG7X-N5n8Bjm9cyb8Vge42zftyVO73wh1mA
+      short-id: 7d4cebe9427c5416
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+  - type: vless
+    name: 4Mohsen-f0aa3cc95e
+    server: 95.142.42.160
+    port: 8443
+    uuid: 5a65c79c-13b4-41ea-ad5b-6c8b784b3e62
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: unlockvpn.online
+    reality-opts:
+      public-key: LATjlYyKfG7X-N5n8Bjm9cyb8Vge42zftyVO73wh1mA
+      short-id: 7d4cebe9427c5416
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-17e8eed1f4
+      - 4Mohsen-e0193317be
+      - 4Mohsen-f0aa3cc95e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-17e8eed1f4
+      - 4Mohsen-e0193317be
+      - 4Mohsen-f0aa3cc95e
 rules:
   - MATCH,Proxy

@@ -1,4 +1,35 @@
 proxies:
+  - type: hysteria2
+    name: 4Mohsen-3cde87b33c
+    server: sg-gcp-01.xn--9kqp42aims.top
+    port: 65502
+    password: 5156b999-b946-4d6f-a17f-91df2d1101dc
+    sni: sg-gcp-01.xn--9kqp42aims.top
+  - type: hysteria2
+    name: 4FreeIran-849aa40065
+    server: img.chesslore.wiki
+    port: 443
+    password: 106a7dd1-8701-4016-82fb-eb75226390ff
+    sni: img.chesslore.wiki
+    alpn:
+      - h3
+  - type: hysteria2
+    name: 4Mohsen-ee3b0c5f54
+    server: status.kwaratskhelia.top
+    port: 443
+    password: 106a7dd1-8701-4016-82fb-eb75226390ff
+    sni: status.kwaratskhelia.top
+    alpn:
+      - h3
+  - type: trojan
+    name: 4Jadi-687bd267c5
+    server: hkff.fzvip1.com
+    port: 27110
+    password: 9ec9f3de-cb43-418e-9377-22e5e404c784
+    udp: true
+    tls: true
+    sni: www.biliimg.com
+    client-fingerprint: chrome
   - type: vless
     name: TEL:Father_vpn
     server: a.r-o-o-t3.ir
@@ -28,48 +59,6 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Nika-a3dc820d05
-    server: login.woodjoint.wiki
-    port: 443
-    uuid: 524d7779-867a-426a-af78-cb282ef48573
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: login.woodjoint.wiki
-    reality-opts:
-      public-key: 22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Nika-77ee8a13a6
-    server: status.kwaratskhelia.top
-    port: 8443
-    uuid: 524d7779-867a-426a-af78-cb282ef48573
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: status.kwaratskhelia.top
-    reality-opts:
-      public-key: 22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
-    name: 4Kian-439a551053
-    server: ddixx-1dd1.dankenet.help
-    port: 16895
-    uuid: 82febe8f-7b35-4890-bf1a-b2ce87b87125
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.lamer.com.sg
-    reality-opts:
-      public-key: WJzpV_gWmHcWPcnCOZcUiVqameKQZKprSonfDFT4gDw
-      short-id: b1a82dc6
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4FreeIran-110d04a4e0
     server: 34.176.137.90
     port: 443
@@ -95,6 +84,20 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: onlytesla4.sarasimano.com
+  - type: vless
+    name: 4FreeIran-ba3370feeb
+    server: rbjpavhhddnlmcs.jiedddym.com
+    port: 443
+    uuid: b59b6535-5309-4646-b2ee-b57ed5519c56
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: fastcdn.hoyoverse.com
+    reality-opts:
+      public-key: j1fUBhMFG8WkVWFqdtcTvTkzaBUcugiU_DMO2wn-fhw
+      short-id: 4d34f7c30d94
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vmess
     name: 4Nika-fc5f25bb56
     server: 34.175.202.195
@@ -106,6 +109,24 @@ proxies:
     xudp: true
     skip-cert-verify: false
     tls: true
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
+  - type: vmess
+    name: 4Mohsen-67613b1f5b
+    server: 34.175.202.195
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: renderer-stream-2-62.mirra.now
     network: ws
     ws-opts:
       path: /api/v1/gpu-stream/socket
@@ -152,14 +173,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-3cde87b33c
+      - 4FreeIran-849aa40065
+      - 4Mohsen-ee3b0c5f54
+      - 4Jadi-687bd267c5
       - TEL:Father_vpn
       - 4Sarina-412618fac7
-      - 4Nika-a3dc820d05
-      - 4Nika-77ee8a13a6
-      - 4Kian-439a551053
       - 4FreeIran-110d04a4e0
       - 4FreeIran-c84649ce72
+      - 4FreeIran-ba3370feeb
       - 4Nika-fc5f25bb56
+      - 4Mohsen-67613b1f5b
       - 4Sarina-eef62536b1
       - 4Jadi-c0afcfcbfa
   - name: Auto
@@ -168,14 +192,17 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-3cde87b33c
+      - 4FreeIran-849aa40065
+      - 4Mohsen-ee3b0c5f54
+      - 4Jadi-687bd267c5
       - TEL:Father_vpn
       - 4Sarina-412618fac7
-      - 4Nika-a3dc820d05
-      - 4Nika-77ee8a13a6
-      - 4Kian-439a551053
       - 4FreeIran-110d04a4e0
       - 4FreeIran-c84649ce72
+      - 4FreeIran-ba3370feeb
       - 4Nika-fc5f25bb56
+      - 4Mohsen-67613b1f5b
       - 4Sarina-eef62536b1
       - 4Jadi-c0afcfcbfa
 rules:

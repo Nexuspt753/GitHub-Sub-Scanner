@@ -1,13 +1,30 @@
 proxies:
   - type: vless
-    name: 4Nika-9870968b2a
-    server: 177.202.118.69
-    port: 3356
-    uuid: f4068b0c-ce37-4de2-9652-9e6dd86a5d49
+    name: 4Sarina-3dd7b2fa4b
+    server: 177.202.118.32
+    port: 3019
+    uuid: c10d882e-f5e0-4015-9987-c566e43ef8ad
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: fr1-v6k.wcloud.su
+    alpn:
+      - h2
+    servername: nl3-g6k.wcloud.su
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Sarina-d43ab456fe
+    server: nl3-g6k.wcloud.su
+    port: 3019
+    uuid: c10d882e-f5e0-4015-9987-c566e43ef8ad
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+    servername: nl3-g6k.wcloud.su
     xudp: true
     network: grpc
     grpc-opts:
@@ -17,13 +34,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Nika-9870968b2a
+      - 4Sarina-3dd7b2fa4b
+      - 4Sarina-d43ab456fe
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-9870968b2a
+      - 4Sarina-3dd7b2fa4b
+      - 4Sarina-d43ab456fe
 rules:
   - MATCH,Proxy

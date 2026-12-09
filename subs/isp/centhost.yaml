@@ -1,28 +1,44 @@
 proxies:
-  - type: trojan
-    name: 4FreeIran-fe5e656ad7
-    server: 138.124.245.62
-    port: 2084
-    password: 8fVr86nm9w_ckC3pD6c0oBvjmp8nZnwZ
+  - type: vless
+    name: 4Jadi-ecc08185fd
+    server: 31.59.152.10
+    port: 443
+    uuid: 07c8370f-1070-4142-825a-8ebeb90e2af7
     udp: true
     tls: true
-    sni: login.vk.com
-    client-fingerprint: chrome
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+    client-fingerprint: firefox
+    servername: sports.tvoevremya.sbs
+    reality-opts:
+      public-key: JNoGe6SIrG2tXDZ-Tpck4QRTT-di_sEfHpWuYbjU6Dk
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-02a304e796
+    server: sports.tvoevremya.sbs
+    port: 443
+    uuid: 07c8370f-1070-4142-825a-8ebeb90e2af7
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: sports.tvoevremya.sbs
+    reality-opts:
+      public-key: JNoGe6SIrG2tXDZ-Tpck4QRTT-di_sEfHpWuYbjU6Dk
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-fe5e656ad7
+      - 4Jadi-ecc08185fd
+      - 4Nika-02a304e796
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-fe5e656ad7
+      - 4Jadi-ecc08185fd
+      - 4Nika-02a304e796
 rules:
   - MATCH,Proxy

@@ -1,13 +1,36 @@
 proxies:
+  - type: hysteria2
+    name: 4Kian-a54a990255
+    server: 78.159.250.204
+    port: 8444
+    password: 0d428835-f81a-4915-91bb-e450a4fafdf0
+    sni: o1.origincache.net
+    alpn:
+      - h3
   - type: vless
-    name: v2ray313
-    server: 78.159.250.83
-    port: 443
-    uuid: f656c4b9-54dc-44cc-a142-e242ce687e56
+    name: 4Nika-98c8260d2c
+    server: rf2205.stardevs.top
+    port: 3443
+    uuid: ac8f538c-7b86-4046-aa0f-cd33e66628ee
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: dualarrow.net
+    client-fingerprint: firefox
+    reality-opts:
+      public-key: NulSTA9X-aAmK6Y1RPpc78WbJWEVqpqn4inGqJ0jNyA
+      short-id: 5c22ee29ab027e43
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-5303962a8e
+    server: rf2205.stardevs.top
+    port: 4443
+    uuid: ac8f538c-7b86-4046-aa0f-cd33e66628ee
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    reality-opts:
+      public-key: MnrdZg9kBfVOP88tboDG4ReepxHt5ELqsRmgxjnqew4
+      short-id: 7dc81fa6b68da8d2
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -15,13 +38,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - v2ray313
+      - 4Kian-a54a990255
+      - 4Nika-98c8260d2c
+      - 4Sarina-5303962a8e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - v2ray313
+      - 4Kian-a54a990255
+      - 4Nika-98c8260d2c
+      - 4Sarina-5303962a8e
 rules:
   - MATCH,Proxy

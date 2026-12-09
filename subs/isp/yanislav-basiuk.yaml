@@ -1,23 +1,38 @@
 proxies:
   - type: hysteria2
-    name: 4Mohsen-538fae4fe4
+    name: 4Mohsen-41bc45c7c1
     server: nl.angelinavpn.com
     port: 14443
     password: 7ce0ea0c-34d8-4e4b-b4ed-cac22487e158
     sni: top8hs.online
-    skip-cert-verify: true
+  - type: hysteria2
+    name: 4Kian-fb1222b885
+    server: 5.175.236.103
+    port: 14443
+    password: 7ce0ea0c-34d8-4e4b-b4ed-cac22487e158
+    sni: top8hs.online
+  - type: hysteria2
+    name: 4Sarina-2ee7f74838
+    server: 5.175.236.198
+    port: 14443
+    password: 7ce0ea0c-34d8-4e4b-b4ed-cac22487e158
+    sni: top8hs.online
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-538fae4fe4
+      - 4Mohsen-41bc45c7c1
+      - 4Kian-fb1222b885
+      - 4Sarina-2ee7f74838
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-538fae4fe4
+      - 4Mohsen-41bc45c7c1
+      - 4Kian-fb1222b885
+      - 4Sarina-2ee7f74838
 rules:
   - MATCH,Proxy

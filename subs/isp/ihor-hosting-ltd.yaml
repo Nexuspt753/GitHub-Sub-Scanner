@@ -1,31 +1,5 @@
 proxies:
   - type: vless
-    name: 4Kian-907548a0a4
-    server: 95.81.123.150
-    port: 8443
-    uuid: 3f053e97-3329-459c-bf20-d8c74ca7d03a
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: make-academy.ru
-    reality-opts:
-      public-key: oRgfT_i7AzI-jnMtdxD1rUTQPTYZYQT2azgGN4xyMWs
-      short-id: 11fabcaec9235f38
-    xudp: true
-  - type: vless
-    name: 4FreeIran-6553e50488
-    server: 95.81.123.150
-    port: 8443
-    uuid: 3f053e97-3329-459c-bf20-d8c74ca7d03a
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: make-academy.ru
-    reality-opts:
-      public-key: oRgfT_i7AzI-jnMtdxD1rUTQPTYZYQT2azgGN4xyMWs
-      short-id: 11fabcaec9235f38
-    xudp: true
-  - type: vless
     name: 4Nika-3a2aa05368
     server: 185.125.231.161
     port: 8443
@@ -41,6 +15,24 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: nova-river-wave-30ee.nova-c86c24.workers.dev
+  - type: vmess
+    name: 4Mohsen-c934b0efe7
+    server: 193.124.181.123
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: renderer-stream-2-62.mirra.now
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
   - type: vmess
     name: 4Jadi-33f60f81e2
     server: 193.124.181.123
@@ -58,24 +50,42 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: renderer-stream-2-62.mirra.now
+  - type: vmess
+    name: 4Mohsen-c69f225524
+    server: 95.81.126.119
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: renderer-stream-2-62.mirra.now
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-907548a0a4
-      - 4FreeIran-6553e50488
       - 4Nika-3a2aa05368
+      - 4Mohsen-c934b0efe7
       - 4Jadi-33f60f81e2
+      - 4Mohsen-c69f225524
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-907548a0a4
-      - 4FreeIran-6553e50488
       - 4Nika-3a2aa05368
+      - 4Mohsen-c934b0efe7
       - 4Jadi-33f60f81e2
+      - 4Mohsen-c69f225524
 rules:
   - MATCH,Proxy

@@ -1,31 +1,53 @@
 proxies:
-  - type: trojan
-    name: 4Mohsen-bf67ff055d
-    server: 5.101.180.125
-    port: 8443
-    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  - type: vmess
+    name: 4Kian-4c0f075c81
+    server: 5.101.122.59
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
     udp: true
+    xudp: true
+    skip-cert-verify: false
     tls: true
-    sni: uuu-2-8uuu.ccc3cosmo.top
-    client-fingerprint: chrome
+    servername: renderer-stream-2-62.mirra.now
     network: ws
     ws-opts:
-      path: /images
+      path: /api/v1/gpu-stream/socket
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: uuu-2-8uuu.ccc3cosmo.top
+        Host: renderer-stream-2-62.mirra.now
+  - type: vmess
+    name: 4Sarina-e3645d74cd
+    server: 5.101.122.59
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-bf67ff055d
+      - 4Kian-4c0f075c81
+      - 4Sarina-e3645d74cd
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-bf67ff055d
+      - 4Kian-4c0f075c81
+      - 4Sarina-e3645d74cd
 rules:
   - MATCH,Proxy

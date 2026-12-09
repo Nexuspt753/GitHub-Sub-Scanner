@@ -1,22 +1,48 @@
 proxies:
-  - type: vmess
-    name: 4FreeIran-41da9fc8de
-    server: 89.150.35.155
-    port: 443
-    uuid: 5f72f180-b21b-4b7a-8484-240759012604
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4FreeIran-07ac84702c
+    server: 80.173.69.130
+    port: 8443
+    uuid: a23ac1b5-6644-4140-901f-bb5b2d509578
     udp: true
-    xudp: true
-    skip-cert-verify: false
     tls: true
-    servername: apjhdggyx.com
-    network: ws
-    ws-opts:
-      path: /5f72f180-b21b-4b7a-8484-240759096785
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: apjhdggyx.com
+    client-fingerprint: qq
+    servername: www.google.com
+    reality-opts:
+      public-key: 1SCVqx_7s9OAUBQwBXNpLkHsUuCz88hbdYdXdVIp5GE
+      short-id: 53886d8050e93988
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-cc9d976f1f
+    server: 80.74.24.31
+    port: 443
+    uuid: ea3aea03-9b34-4e4f-b65a-c6845db78b46
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: stats.vk-portal.net
+    reality-opts:
+      public-key: 6eN2NciEaZis5J4muRRqpfLQ1OglI3A8lNSTmAGo6Do
+      short-id: 3c6fc84d
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-25c76785c7
+    server: 89.150.34.120
+    port: 8452
+    uuid: efefb1eb-baff-40dc-a412-1584f8c13048
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: arma2ra.ru
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
   - type: vmess
     name: 4Mohsen-2b5bdc6b2e
     server: 89.150.35.155
@@ -39,7 +65,9 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4FreeIran-41da9fc8de
+      - 4FreeIran-07ac84702c
+      - 4Mohsen-cc9d976f1f
+      - 4Nika-25c76785c7
       - 4Mohsen-2b5bdc6b2e
   - name: Auto
     type: url-test
@@ -47,7 +75,9 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-41da9fc8de
+      - 4FreeIran-07ac84702c
+      - 4Mohsen-cc9d976f1f
+      - 4Nika-25c76785c7
       - 4Mohsen-2b5bdc6b2e
 rules:
   - MATCH,Proxy

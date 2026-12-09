@@ -1,29 +1,44 @@
 proxies:
   - type: vless
-    name: 4Sarina-76b7e482ed
-    server: lizard.forum
-    port: 9562
-    uuid: b90ba714-48b4-42f4-bcc0-7637bd75a87d
+    name: 4Mohsen-fde6773371
+    server: ir.lnternet.top
+    port: 8880
+    uuid: 3143c0f2-4474-44a5-b4d4-b7c85f1e91d0
     udp: true
     tls: true
     client-fingerprint: chrome
-    alpn:
-      - h2
-      - http/1.1
-    servername: app.lizard.forum
+    servername: cdn.jsdelivr.net
+    reality-opts:
+      public-key: lerODwIFM0FeqzdJFm4vkdk53URnpufR0FkvXC5lk2Q
+      short-id: 3fc755bdf870ee1f
+    xudp: true
+  - type: vless
+    name: 4Jadi-de0c0bcd10
+    server: ir.djkala.icu
+    port: 8880
+    uuid: 7ded06e1-1343-4bca-9936-51f9ddea9a44
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: cdn.jsdelivr.net
+    reality-opts:
+      public-key: lerODwIFM0FeqzdJFm4vkdk53URnpufR0FkvXC5lk2Q
+      short-id: 3fc755bdf870ee1f
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-76b7e482ed
+      - 4Mohsen-fde6773371
+      - 4Jadi-de0c0bcd10
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-76b7e482ed
+      - 4Mohsen-fde6773371
+      - 4Jadi-de0c0bcd10
 rules:
   - MATCH,Proxy
