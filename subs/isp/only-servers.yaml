@@ -15,6 +15,33 @@ proxies:
     sni: edge1.oneokser.com
     alpn:
       - h3
+  - type: vless
+    name: 4Mohsen-a560f91175
+    server: 46.33.9.244
+    port: 443
+    uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - " http/1.1"
+    servername: net.happ-soft.com
+    xudp: true
+  - type: vless
+    name: 4Kian-91cdd3b251
+    server: 95.133.240.116
+    port: 443
+    uuid: d54a7bcb-8ef0-4048-8098-e1864293880c
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: k1r1k1.gorec.lol
+    reality-opts:
+      public-key: W-zf_ncm9sYALF5EqvUsxqTkYGdAw-tQczT2SqwVMGE
+      short-id: ff776ff77be48b88
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
@@ -22,6 +49,8 @@ proxy-groups:
       - Auto
       - 4Kian-8172ff2286
       - 4Jadi-552632437f
+      - 4Mohsen-a560f91175
+      - 4Kian-91cdd3b251
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -30,5 +59,7 @@ proxy-groups:
     proxies:
       - 4Kian-8172ff2286
       - 4Jadi-552632437f
+      - 4Mohsen-a560f91175
+      - 4Kian-91cdd3b251
 rules:
   - MATCH,Proxy

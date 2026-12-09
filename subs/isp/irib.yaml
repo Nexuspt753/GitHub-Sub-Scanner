@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Nika-4db45cbd41
+    server: y2wh6v.salamatradio.net
+    port: 443
+    uuid: 45f26f1a-bd2e-4f13-af06-7b5577a7191a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.mozilla.org
+    reality-opts:
+      public-key: Um2DEwDkZRQboYGov-IChhlWbKRmQ1P8B2FVEcTrzUE
+      short-id: e8d7e3da0692598d
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-4db45cbd41
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-4db45cbd41
+rules:
+  - MATCH,Proxy

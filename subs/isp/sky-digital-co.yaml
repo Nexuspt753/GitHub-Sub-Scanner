@@ -7,11 +7,12 @@ proxies:
     sni: xw600.tw.fastinterbf.com
     skip-cert-verify: true
   - type: hysteria2
-    name: 4FreeIran-62113d9a62
+    name: 4FreeIran-7747125c08
     server: 103.246.219.152
     port: 443
     password: YlijfGmWucFyK7CWFSvhzNw9
     sni: sky1.tw.fastline0927.com
+    skip-cert-verify: true
   - type: hysteria2
     name: 4FreeIran-6035212e2b
     server: sky2.tw.fastline0927.com
@@ -19,14 +20,29 @@ proxies:
     password: kmFFq58o-3S3CApfRMdeNjnA
     sni: sky2.tw.fastline0927.com
     skip-cert-verify: true
+  - type: vless
+    name: 4Kian-3da67a0cda
+    server: 103.246.219.153
+    port: 443
+    uuid: fcfa5730-09b4-4d98-bb4b-86cbe9d73d48
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.apple.com
+    reality-opts:
+      public-key: WbqaGptiDyTNTNIcYaezOCmmSJfli9mWY6hs30t-yz8
+      short-id: dd15c2dcc096ae67
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Jadi-66eecbedbe
-      - 4FreeIran-62113d9a62
+      - 4FreeIran-7747125c08
       - 4FreeIran-6035212e2b
+      - 4Kian-3da67a0cda
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -34,7 +50,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Jadi-66eecbedbe
-      - 4FreeIran-62113d9a62
+      - 4FreeIran-7747125c08
       - 4FreeIran-6035212e2b
+      - 4Kian-3da67a0cda
 rules:
   - MATCH,Proxy

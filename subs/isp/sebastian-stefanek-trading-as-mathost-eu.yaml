@@ -1,23 +1,62 @@
 proxies:
-  - type: hysteria2
-    name: 4Mohsen-9498cb51d8
-    server: 145.79.141.163
-    port: 3006
-    password: f4068b0c-ce37-4de2-9652-9e6dd86a5d49
-    sni: pl3-g75.wcloud.su
-    skip-cert-verify: true
+  - type: vless
+    name: ConfigV2RayNG
+    server: pl1-gkvut.vpvr4ib84nuv6hdkt.ru
+    port: 3299
+    uuid: 28b2693d-5028-4e0a-96fc-e4b7a85da7a3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: pl1-gkvut.vpvr4ib84nuv6hdkt.ru
+    reality-opts:
+      public-key: pEpkw28cuSWPSJdoOO51OhwYoTpX7pSE_DeURMAUNS8
+      short-id: 749278bdbdd70ed6
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: V2rayNGVPN
+    server: pl1-gkvut.vpvr4ib84nuv6hdkt.ru
+    port: 3299
+    uuid: 28b2693d-5028-4e0a-96fc-e4b7a85da7a3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: pl1-gkvut.vpvr4ib84nuv6hdkt.ru
+    reality-opts:
+      public-key: pEpkw28cuSWPSJdoOO51OhwYoTpX7pSE_DeURMAUNS8
+      short-id: 749278bdbdd70ed6
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-74c93b3a53
+    server: pl1-gkvut.vpvr4ib84nuv6hdkt.ru
+    port: 3299
+    uuid: 28b2693d-5028-4e0a-96fc-e4b7a85da7a3
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: pl1-gkvut.vpvr4ib84nuv6hdkt.ru
+    reality-opts:
+      public-key: pEpkw28cuSWPSJdoOO51OhwYoTpX7pSE_DeURMAUNS8
+      short-id: 749278bdbdd70ed6
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-9498cb51d8
+      - ConfigV2RayNG
+      - V2rayNGVPN
+      - 4Sarina-74c93b3a53
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-9498cb51d8
+      - ConfigV2RayNG
+      - V2rayNGVPN
+      - 4Sarina-74c93b3a53
 rules:
   - MATCH,Proxy

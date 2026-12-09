@@ -31,6 +31,26 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: rfiwnhkq.easyiran.org
+  - type: vless
+    name: ᴛᴇʟᴇɢʀᴀᴍ
+    server: pux16bjm.easyiran.org
+    port: 8443
+    uuid: a403a7fb-116e-4f87-8662-3095933d54af
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+      - h3
+    servername: pux16bjm.easyiran.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: pux16bjm.easyiran.org
 proxy-groups:
   - name: Proxy
     type: select
@@ -38,6 +58,7 @@ proxy-groups:
       - Auto
       - 4FreeIran-91c714d44b
       - 4Mohsen-98e250e733
+      - ᴛᴇʟᴇɢʀᴀᴍ
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -46,5 +67,6 @@ proxy-groups:
     proxies:
       - 4FreeIran-91c714d44b
       - 4Mohsen-98e250e733
+      - ᴛᴇʟᴇɢʀᴀᴍ
 rules:
   - MATCH,Proxy

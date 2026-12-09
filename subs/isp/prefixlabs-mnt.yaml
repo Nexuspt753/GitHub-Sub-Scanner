@@ -1,5 +1,43 @@
 proxies:
   - type: vless
+    name: 4Sarina-66aa6fb424
+    server: 138.124.121.153
+    port: 443
+    uuid: 36c7a91d-d589-4c26-ac59-a4999d700eb2
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: img.photostockhub.online
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-098f9c82ac
+    server: news.cityguide.site
+    port: 443
+    uuid: 36c7a91d-d589-4c26-ac59-a4999d700eb2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: news.cityguide.site
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-dd93f2f2a5
+    server: de.videotools.media
+    port: 443
+    uuid: 3df6735d-f548-45c1-a1f7-96c33de36f92
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: de.videotools.media
+    reality-opts:
+      public-key: Cn44G7bEPYotNuu6vI4dhT2yriv-CY5gFTnqs2EI8wg
+      short-id: 5cb36291fc5fcdaf
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Nika-0f945fb5d7
     server: node24.tomalgopas.fun
     port: 443
@@ -27,36 +65,26 @@ proxies:
       public-key: QR78TdJ3l9Ks3IV3tUNL4hx64EZLm__cz1GmT6j_ITs
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Mohsen-89a56b3df4
-    server: nl2-3volk.bogadavka.com
-    port: 443
-    uuid: cd18cd93-3106-441e-94cc-b9b0397ed8bc
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: nl2-3volk.bogadavka.com
-    reality-opts:
-      public-key: 78OhSLHCPxvrBIB5Ole06TU1ifjtAUuwNH_rjjHf71c
-      short-id: c5f8e2
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Sarina-66aa6fb424
+      - 4FreeIran-098f9c82ac
+      - 4FreeIran-dd93f2f2a5
       - 4Nika-0f945fb5d7
       - 4Mohsen-2236f3eb3a
-      - 4Mohsen-89a56b3df4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Sarina-66aa6fb424
+      - 4FreeIran-098f9c82ac
+      - 4FreeIran-dd93f2f2a5
       - 4Nika-0f945fb5d7
       - 4Mohsen-2236f3eb3a
-      - 4Mohsen-89a56b3df4
 rules:
   - MATCH,Proxy

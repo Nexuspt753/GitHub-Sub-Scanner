@@ -1,13 +1,34 @@
 proxies:
   - type: vless
-    name: vless
+    name: 4Mohsen-5381f9c36f
     server: 195.96.132.231
-    port: 443
+    port: 2053
     uuid: 40af2e3c-2db0-45fe-9612-f05a76b1cafd
     udp: true
     tls: true
     client-fingerprint: chrome
+    servername: www.hornbach.de
+    reality-opts:
+      public-key: fB9Et0wHPMI61I3Y4UiS_0WmXoNYF7slrm9tLxKIRWs
+      short-id: 916f4eab
+    flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-e1b1946b24
+    server: 185.228.72.135
+    port: 8443
+    uuid: 5e90a83d-4082-42c1-abcf-bd5f06dee084
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 8t.de5.net
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /5e90a83d-4082-42c1-abcf-bd5f06dee084?ed=2048fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 8t.de5.net
   - type: vmess
     name: 4Sarina-93665ccc41
     server: 147.45.125.231
@@ -48,7 +69,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - vless
+      - 4Mohsen-5381f9c36f
+      - 4Jadi-e1b1946b24
       - 4Sarina-93665ccc41
       - 4Nika-23a4b79f1d
   - name: Auto
@@ -57,7 +79,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - vless
+      - 4Mohsen-5381f9c36f
+      - 4Jadi-e1b1946b24
       - 4Sarina-93665ccc41
       - 4Nika-23a4b79f1d
 rules:

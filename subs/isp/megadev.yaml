@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-a742365ef3
+    server: 185.102.74.101
+    port: 443
+    uuid: 9cfe54ea-a31d-452c-94a6-63805938e6f2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 721a6718.nosok-top.com
+    reality-opts:
+      public-key: kh2TWmA1TNgVJcfLD8Ychy_M2xnrk8TNZl46h5Mvs0Y
+      short-id: 9c2378562188c3cb
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-a742365ef3
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-a742365ef3
+rules:
+  - MATCH,Proxy

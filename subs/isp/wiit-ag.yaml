@@ -1,14 +1,5 @@
 proxies:
   - type: hysteria2
-    name: 4Jadi-94680c7b76
-    server: 89.163.239.238
-    port: 8444
-    password: capadm541bb988:9jJe6TXbuhsCIr5HoIRDrqK0
-    sni: vpn.local
-    skip-cert-verify: true
-    obfs: salamander
-    obfs-password: lBMApke34h6s7Lsb
-  - type: hysteria2
     name: 4Nika-0d2567d967
     server: 89.163.239.238
     port: 443
@@ -54,26 +45,43 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: www.76555781.xyz
+  - type: vmess
+    name: 4Sarina-a8f18a3a67
+    server: 213.202.233.24
+    port: 443
+    uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+    alterId: 64
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /path/243535322906
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: www.76555781.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-94680c7b76
       - 4Nika-0d2567d967
       - 4Nika-de0e7a514e
       - 4Sarina-924cc1fa0c
       - 4Jadi-3f34d7a56b
+      - 4Sarina-a8f18a3a67
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-94680c7b76
       - 4Nika-0d2567d967
       - 4Nika-de0e7a514e
       - 4Sarina-924cc1fa0c
       - 4Jadi-3f34d7a56b
+      - 4Sarina-a8f18a3a67
 rules:
   - MATCH,Proxy

@@ -1,5 +1,23 @@
 proxies:
   - type: vless
+    name: 4Nika-b91a8bf51f
+    server: 194.55.239.73
+    port: 443
+    uuid: 3db78846-c0c2-421a-a820-840ae06363dc
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: node72.overcdn.ru
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /Jdo34RLds
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: node72.overcdn.ru
+  - type: vless
     name: 4Nika-b296fbc120
     server: 194.55.239.57
     port: 5443
@@ -20,6 +38,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-b91a8bf51f
       - 4Nika-b296fbc120
   - name: Auto
     type: url-test
@@ -27,6 +46,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-b91a8bf51f
       - 4Nika-b296fbc120
 rules:
   - MATCH,Proxy

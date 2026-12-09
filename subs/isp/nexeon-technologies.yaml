@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Kian-2e156f3cee
+    server: 172.93.167.175
+    port: 443
+    uuid: 2ff4039e-7c80-4cbf-97ac-2a1da573199a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: proxytunnel-3uq.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: proxytunnel-3uq.pages.dev
+  - type: vless
     name: 4Jadi-e6179b7b76
     server: 172.93.167.175
     port: 443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Kian-2e156f3cee
       - 4Jadi-e6179b7b76
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-2e156f3cee
       - 4Jadi-e6179b7b76
 rules:
   - MATCH,Proxy

@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: hex_proxy
+    server: 153.79.171.40
+    port: 443
+    uuid: 9f0831c9-913f-42b4-aa6b-fe0cd728a152
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: de2.hys.braidx.tech
+    reality-opts:
+      public-key: gMkxxxFo7F0gLBe93tRyfDKFSH0YlfTFPd7X-fHfJ1s
+      short-id: abcded1950c35dcc
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-c963c34054
     server: 153.79.171.40
     port: 443
@@ -18,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - hex_proxy
       - 4Kian-c963c34054
   - name: Auto
     type: url-test
@@ -25,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - hex_proxy
       - 4Kian-c963c34054
 rules:
   - MATCH,Proxy

@@ -1,10 +1,17 @@
 proxies:
   - type: hysteria2
-    name: 4Jadi-e60c8e3900
+    name: 4Sarina-7bd4d25a77
     server: 153.52.144.31
     port: 443
     password: 00e78e31-8898-4bb9-a772-98338e9721c5
     sni: netherlands.b240i4.apruxdomain.site
+  - type: hysteria2
+    name: 4Mohsen-ab0a26c5f9
+    server: 153.52.144.32
+    port: 443
+    password: 00e78e31-8898-4bb9-a772-98338e9721c5
+    sni: netherlands.b240i4.apruxdomain.site
+    skip-cert-verify: false
   - type: vless
     name: 4Nika-b29b6f4388
     server: 145.79.177.134
@@ -21,20 +28,38 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Sarina-1400372c62
+    server: fr.song69.fun
+    port: 28150
+    uuid: 408c51e8-9246-483d-ba73-34ab4e202eb9
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: metrika.yandex.ru
+    reality-opts:
+      public-key: HRmmr0Ii4Tr9jPLwratvLhee3_VWFNK47T8AAo7kzww
+      short-id: dcb858da
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-e60c8e3900
+      - 4Sarina-7bd4d25a77
+      - 4Mohsen-ab0a26c5f9
       - 4Nika-b29b6f4388
+      - 4Sarina-1400372c62
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-e60c8e3900
+      - 4Sarina-7bd4d25a77
+      - 4Mohsen-ab0a26c5f9
       - 4Nika-b29b6f4388
+      - 4Sarina-1400372c62
 rules:
   - MATCH,Proxy
