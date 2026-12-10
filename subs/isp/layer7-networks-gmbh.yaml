@@ -6,20 +6,12 @@ proxies:
     cipher: chacha20-ietf-poly1305
     password: ywVh2Bzd3OLZPt1VhhzopV
     udp: true
-  - type: ss
-    name: Telegram
-    server: 91.238.180.133
-    port: 19926
-    cipher: chacha20-ietf-poly1305
-    password: ywVh2Bzd3OLZPt1VhhzopV
-    udp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - ss
-      - Telegram
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -27,6 +19,5 @@ proxy-groups:
     tolerance: 100
     proxies:
       - ss
-      - Telegram
 rules:
   - MATCH,Proxy

@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Kian-8c555bde23
+    server: blenda.grayhole.online
+    port: 443
+    uuid: e64dc2be-2400-4c84-a416-4791c37d0a39
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: blenda.grayhole.online
+    reality-opts:
+      public-key: GKTN_J10hkwOJujmWSzvg3bMnz_IJi7sF_i5jtBKIEM
+      short-id: 8723f6281de824e7
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-ffaae204f3
     server: rakurs.grayhole.online
     port: 443
@@ -27,20 +41,38 @@ proxies:
       short-id: 8723f6281de824e7
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-f1c7b3948b
+    server: vidoiskatel.grayhole.online
+    port: 443
+    uuid: e64dc2be-2400-4c84-a416-4791c37d0a39
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: vidoiskatel.grayhole.online
+    reality-opts:
+      public-key: GKTN_J10hkwOJujmWSzvg3bMnz_IJi7sF_i5jtBKIEM
+      short-id: 8723f6281de824e7
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Kian-8c555bde23
       - 4Kian-ffaae204f3
       - 4FreeIran-97f0a85605
+      - 4Sarina-f1c7b3948b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-8c555bde23
       - 4Kian-ffaae204f3
       - 4FreeIran-97f0a85605
+      - 4Sarina-f1c7b3948b
 rules:
   - MATCH,Proxy

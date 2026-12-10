@@ -1,5 +1,11 @@
 proxies:
   - type: hysteria2
+    name: 4Jadi-273f3eaf4c
+    server: 66.154.102.29
+    port: 8444
+    password: Hy2@66.154.102.29#Secure
+    skip-cert-verify: true
+  - type: hysteria2
     name: 4Sarina-c13758925e
     server: 66.154.102.29
     port: 8444
@@ -14,10 +20,10 @@ proxies:
     sni: www.microsoft.com,us
     skip-cert-verify: true
   - type: vmess
-    name: 4Sarina-583dabcc24
+    name: 4Jadi-8501900dec
     server: 66.154.113.180
     port: 443
-    uuid: 235e318a-8bcb-4480-b256-7b65cc5d0b0a
+    uuid: 1c3fb1c0-1204-49db-b842-f72d50f014c1
     alterId: 0
     cipher: auto
     udp: true
@@ -35,17 +41,19 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Jadi-273f3eaf4c
       - 4Sarina-c13758925e
       - 4Sarina-dee235b65e
-      - 4Sarina-583dabcc24
+      - 4Jadi-8501900dec
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-273f3eaf4c
       - 4Sarina-c13758925e
       - 4Sarina-dee235b65e
-      - 4Sarina-583dabcc24
+      - 4Jadi-8501900dec
 rules:
   - MATCH,Proxy

@@ -1,23 +1,32 @@
 proxies:
   - type: vless
-    name: 4Mohsen-90c4242b6c
-    server: b3d2.velqixa.ir
-    port: 80
-    uuid: 8956bcf7-b62a-4e9f-99a8-23c8fb6a8cba
+    name: 4Jadi-81f0ff751d
+    server: ch4.timingsupport.ir
+    port: 30004
+    uuid: 9eb74f46-a4d2-4776-8298-35b6dbb218e4
     udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: chtls.timingsupport.ir
     xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: chtls.timingsupport.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-90c4242b6c
+      - 4Jadi-81f0ff751d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-90c4242b6c
+      - 4Jadi-81f0ff751d
 rules:
   - MATCH,Proxy

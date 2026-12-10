@@ -1,25 +1,23 @@
 proxies:
-  - type: trojan
-    name: 4Mohsen-3dc3484f85
-    server: starlink-de1.251313.xyz
+  - type: hysteria2
+    name: 4Mohsen-c51e51a5bc
+    server: starlink-fit2.251313.xyz
     port: 443
-    password: fozIZtH5Plx3_baKO2REFvHq
-    udp: true
-    tls: true
+    password: MxVP5vREzh_ugO-cdR8F7udW
     sni: www.cloudflare.com
-    client-fingerprint: chrome
+    skip-cert-verify: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-3dc3484f85
+      - 4Mohsen-c51e51a5bc
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-3dc3484f85
+      - 4Mohsen-c51e51a5bc
 rules:
   - MATCH,Proxy

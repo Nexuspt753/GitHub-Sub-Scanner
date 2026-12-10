@@ -1,6 +1,6 @@
 proxies:
   - type: vless
-    name: 4Jadi-37a24b592d
+    name: 4Nika-e86d9ef986
     server: 109.224.231.4
     port: 443
     uuid: 69e67b28-2e41-4ded-b66e-5a1bba9d4cfd
@@ -15,18 +15,35 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: wallweb-dd2e-69e6-ilg7rc.cranl.net
+  - type: vless
+    name: 4Nika-1e056ad933
+    server: 109.224.231.4
+    port: 443
+    uuid: 69e67b28-2e41-4ded-b66e-5a1bba9d4cfd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: wallweb-dd2e-69e6-ilg7rc.cranl.net
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-37a24b592d
+      - 4Nika-e86d9ef986
+      - 4Nika-1e056ad933
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-37a24b592d
+      - 4Nika-e86d9ef986
+      - 4Nika-1e056ad933
 rules:
   - MATCH,Proxy

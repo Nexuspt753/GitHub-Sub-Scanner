@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Nika-b1cab9c736
+    server: 193.233.252.113
+    port: 443
+    uuid: 35b980c0-5661-4600-9dea-6cffa4d5745c
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: se01.oasisv.su
+    reality-opts:
+      public-key: mv_C6anmb0xLo3au9iO2ScAXg6VUM2e-44mRk76yhhs
+      short-id: e632bdae512b4ccc
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-da12507e77
     server: 193.233.252.113
     port: 443
@@ -18,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-b1cab9c736
       - 4Kian-da12507e77
   - name: Auto
     type: url-test
@@ -25,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-b1cab9c736
       - 4Kian-da12507e77
 rules:
   - MATCH,Proxy

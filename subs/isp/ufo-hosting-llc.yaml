@@ -1,30 +1,31 @@
 proxies:
   - type: vless
-    name: 4Jadi-69e8a5893c
-    server: 45.84.1.215
-    port: 443
-    uuid: 106a7dd1-8701-4016-82fb-eb75226390ff
+    name: 4Jadi-a1e4b1d922
+    server: atelier.marmeliones.ru
+    port: 30123
+    uuid: b214c5ce-6da1-492d-a166-da051607878b
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: img.iknoweverything.wiki
-    reality-opts:
-      public-key: 2BAmwEAoASfrR1wKvUudCJk3HCIXzjb0Qpq__zWieAM
-      short-id: f565c09921428117
-    flow: xtls-rprx-vision
+    alpn:
+      - h2
+    servername: atelier.marmeliones.ru
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-69e8a5893c
+      - 4Jadi-a1e4b1d922
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-69e8a5893c
+      - 4Jadi-a1e4b1d922
 rules:
   - MATCH,Proxy

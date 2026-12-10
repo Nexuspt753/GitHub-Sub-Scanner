@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: "Schieren · Join:"
+    server: subgift3.gcorecdn.com
+    port: 443
+    uuid: 06874d4d-8eaa-4b85-9206-2bd972621b0c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: subgift3.gcorecdn.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /t.me-SubGift
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: subgift3.gcorecdn.com
+  - type: vless
     name: Schieren · 4FreeIran-d467f9fc24
     server: subgift3.gcorecdn.com
     port: 443
@@ -48,22 +64,43 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: subgift3.gcorecdn.com
+  - type: vmess
+    name: Schieren · 4Kian-a611986852
+    server: 23.109.136.74
+    port: 443
+    uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+    alterId: 64
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /path/191019072927
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: www.82710897.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - "Schieren · Join:"
       - Schieren · 4FreeIran-d467f9fc24
       - Schieren · 4Nika-39bfa37950
       - Schieren · 4Kian-95cc5678b7
+      - Schieren · 4Kian-a611986852
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - "Schieren · Join:"
       - Schieren · 4FreeIran-d467f9fc24
       - Schieren · 4Nika-39bfa37950
       - Schieren · 4Kian-95cc5678b7
+      - Schieren · 4Kian-a611986852
 rules:
   - MATCH,Proxy

@@ -1,23 +1,26 @@
 proxies:
-  - type: ss
-    name: 4FreeIran-cf35f83e43
-    server: 145.225.92.204
-    port: 1080
-    cipher: chacha20-ietf-poly1305
-    password: sXo8CVil7wzviT_WB82UeAB-6DKLLu-q
+  - type: vmess
+    name: 4FreeIran-79b17dfc15
+    server: Fast.jexmuk.ir
+    port: 16176
+    uuid: b28bfd04-0b91-4bfb-ab88-4d5c33fd1131
+    alterId: 0
+    cipher: auto
     udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-cf35f83e43
+      - 4FreeIran-79b17dfc15
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-cf35f83e43
+      - 4FreeIran-79b17dfc15
 rules:
   - MATCH,Proxy

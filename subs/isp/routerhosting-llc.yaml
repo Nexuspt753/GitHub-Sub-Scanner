@@ -1,5 +1,20 @@
 proxies:
   - type: trojan
+    name: 4Nika-5d8bbe65b0
+    server: 172.86.126.128
+    port: 443
+    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+    udp: true
+    tls: true
+    sni: uuu-2-8uuu.ccc3cosmo.top
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /images
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: uuu-2-8uuu.ccc3cosmo.top
+  - type: trojan
     name: 4Jadi-59490453b4
     server: 172.86.126.128
     port: 443
@@ -13,6 +28,15 @@ proxies:
       path: /images
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: trojan
+    name: 4Kian-e93a5b12f8
+    server: 172.86.126.128
+    port: 443
+    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+    udp: true
+    tls: true
+    sni: uuu-2-8uuu.ccc3cosmo.top
+    client-fingerprint: chrome
   - type: vless
     name: 4Sarina-fa5e707a3f
     server: 107.189.17.141
@@ -29,38 +53,24 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: app-base-njw3ky.pages.dev
-  - type: vless
-    name: 4Nika-77fc09b93d
-    server: 107.189.27.138
-    port: 8443
-    uuid: b69cf773-da16-486e-afce-a45b94f998b3
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: senflarelink-node-il65vh.pages.dev
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /flow=
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: senflarelink-node-il65vh.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Nika-5d8bbe65b0
       - 4Jadi-59490453b4
+      - 4Kian-e93a5b12f8
       - 4Sarina-fa5e707a3f
-      - 4Nika-77fc09b93d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-5d8bbe65b0
       - 4Jadi-59490453b4
+      - 4Kian-e93a5b12f8
       - 4Sarina-fa5e707a3f
-      - 4Nika-77fc09b93d
 rules:
   - MATCH,Proxy
