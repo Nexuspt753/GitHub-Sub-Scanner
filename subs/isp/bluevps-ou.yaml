@@ -1,5 +1,10 @@
 proxies:
   - type: hysteria2
+    name: 4Nika-9bea65c322
+    server: 171.22.183.158
+    port: 42848
+    password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  - type: hysteria2
     name: 4Nika-abe0a04f80
     server: 171.22.183.158
     port: 42848
@@ -25,24 +30,44 @@ proxies:
     password: 04920673-035c-410d-94e4-5b1469d3fb6f
     sni: 91.211.27.231
     skip-cert-verify: true
+  - type: vless
+    name: 4Nika-84a7ad0363
+    server: 171.22.183.136
+    port: 443
+    uuid: a957a750-6b74-4805-80b5-0e9b4888de3a
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: wechat.com
+    reality-opts:
+      public-key: SJ1ii_tkV2NwfZr3H9DKX6jetCZlZwwtSzGUIpBHEgg
+      short-id: dc5380f5e6e0624b
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Nika-9bea65c322
       - 4Nika-abe0a04f80
       - 4Mohsen-f74f6af53b
       - 4Jadi-f6ec620b2d
       - 4Kian-d5a2583ce3
+      - 4Nika-84a7ad0363
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-9bea65c322
       - 4Nika-abe0a04f80
       - 4Mohsen-f74f6af53b
       - 4Jadi-f6ec620b2d
       - 4Kian-d5a2583ce3
+      - 4Nika-84a7ad0363
 rules:
   - MATCH,Proxy

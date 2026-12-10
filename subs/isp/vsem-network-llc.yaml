@@ -1,20 +1,12 @@
 proxies:
   - type: vless
-    name: B2Hub
-    server: 213.182.201.52
+    name: 4Mohsen-a2d97d2f6e
+    server: 213.182.201.91
     port: 3090
-    uuid: 5386cd46-5736-4451-b9ab-81cecf23c85c
+    uuid: a0f9fb3c-4210-4f0f-93e1-e18d1af5c9c7
     udp: true
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
-    name: 4Mohsen-e034c8390f
-    server: 213.182.201.52
-    port: 3090
-    uuid: 5386cd46-5736-4451-b9ab-81cecf23c85c
-    udp: true
+    tls: true
+    client-fingerprint: chrome
     xudp: true
     network: grpc
     grpc-opts:
@@ -24,15 +16,13 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - B2Hub
-      - 4Mohsen-e034c8390f
+      - 4Mohsen-a2d97d2f6e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - B2Hub
-      - 4Mohsen-e034c8390f
+      - 4Mohsen-a2d97d2f6e
 rules:
   - MATCH,Proxy

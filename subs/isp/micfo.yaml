@@ -1,26 +1,24 @@
 proxies:
-  - type: vless
-    name: 4Jadi-7ff2a7f1ef
-    server: 104.143.219.97
-    port: 3090
-    uuid: 2bbae163-25a5-46fb-9c98-9c97a5b9904b
-    udp: true
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+  - type: hysteria2
+    name: 4Sarina-b74698b68a
+    server: nl.keyformlab.com
+    port: 443
+    password: d10b8fa3-18be-425b-830d-6776cea122f5
+    sni: nl.keyformlab.com
+    alpn:
+      - h3
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-7ff2a7f1ef
+      - 4Sarina-b74698b68a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-7ff2a7f1ef
+      - 4Sarina-b74698b68a
 rules:
   - MATCH,Proxy

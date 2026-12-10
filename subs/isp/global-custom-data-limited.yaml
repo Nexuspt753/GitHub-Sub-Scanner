@@ -1,28 +1,12 @@
 proxies:
   - type: vless
-    name: 4Kian-bc991bc81b
+    name: 4Kian-9734557cfa
     server: 5.157.30.3
     port: 8443
     uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: v6-95o.pages.dev
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: v6-95o.pages.dev
-  - type: vless
-    name: 4Kian-c42934c66c
-    server: 5.157.30.3
-    port: 8443
-    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-    udp: true
-    tls: true
-    client-fingerprint: chrome
+    client-fingerprint: firefox
     servername: v6-95o.pages.dev
     xudp: true
     network: ws
@@ -36,15 +20,13 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Kian-bc991bc81b
-      - 4Kian-c42934c66c
+      - 4Kian-9734557cfa
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-bc991bc81b
-      - 4Kian-c42934c66c
+      - 4Kian-9734557cfa
 rules:
   - MATCH,Proxy

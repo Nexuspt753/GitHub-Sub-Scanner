@@ -1,17 +1,4 @@
 proxies:
-  - type: vless
-    name: vless
-    server: render.com
-    port: 2083
-    uuid: 189979b6-32b9-491a-8e5d-901d5d6650ed
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - h3
-      - h2
-      - http/1.1
-    xudp: true
   - type: trojan
     name: 4Mohsen-7a20a2a900
     server: render.com
@@ -42,42 +29,20 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: www.ignitelimit.com
-  - type: vless
-    name: 4Nika-6044551fe6
-    server: cdn.uploadboy.info
-    port: 443
-    uuid: 84ec512f-36c1-4fd3-93ee-f04f1307e7fd
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: www.comoiran.ir
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /api/v1/flights/dest-de/price-stream
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: www.comoiran.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - vless
       - 4Mohsen-7a20a2a900
       - 4FreeIran-e1bfba76e9
-      - 4Nika-6044551fe6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - vless
       - 4Mohsen-7a20a2a900
       - 4FreeIran-e1bfba76e9
-      - 4Nika-6044551fe6
 rules:
   - MATCH,Proxy

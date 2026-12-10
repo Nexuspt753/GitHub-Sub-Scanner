@@ -1,18 +1,4 @@
 proxies:
-  - type: trojan
-    name: 4FreeIran-bf3d3df2bc
-    server: 5.181.158.96
-    port: 443
-    password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-    udp: true
-    tls: true
-    sni: uuu-2-8uuu.ccc3cosmo.top
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /images
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
     name: 4Nika-39971d3d2c
     server: 194.180.191.200
@@ -29,20 +15,34 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: v2n5.11676767.xyz
+  - type: vless
+    name: 4Mohsen-e36e97a564
+    server: 94.158.245.25
+    port: 8443
+    uuid: ff0e3201-aee0-4bde-8f9a-ec948e289ebe
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: it.nvidia.com
+    reality-opts:
+      public-key: G_fY9pA9N6QmXPUMVPjnxzAqvpyvVRqbPZwOaC7iin0
+      short-id: aace430d
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-bf3d3df2bc
       - 4Nika-39971d3d2c
+      - 4Mohsen-e36e97a564
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-bf3d3df2bc
       - 4Nika-39971d3d2c
+      - 4Mohsen-e36e97a564
 rules:
   - MATCH,Proxy

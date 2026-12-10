@@ -1,5 +1,37 @@
 proxies:
   - type: vless
+    name: 4Nika-dcb96a8135
+    server: 31.58.182.10
+    port: 443
+    uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 31-58-182-10.sslip.io
+    reality-opts:
+      public-key: m0IFq-dqKgxqezj9LVq_lgr3rhL_2BIZHM4C7Jybmwc
+      short-id: 011cbb7196964a86
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Nika-21d09e3798
+    server: 31.58.182.10
+    port: 443
+    uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 31-58-182-10.sslip.io
+    reality-opts:
+      public-key: m0IFq-dqKgxqezj9LVq_lgr3rhL_2BIZHM4C7Jybmwc
+      short-id: 011cbb7196964a86
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4FreeIran-752b25a010
     server: 31.58.182.10
     port: 443
@@ -20,6 +52,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-dcb96a8135
+      - 4Nika-21d09e3798
       - 4FreeIran-752b25a010
   - name: Auto
     type: url-test
@@ -27,6 +61,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-dcb96a8135
+      - 4Nika-21d09e3798
       - 4FreeIran-752b25a010
 rules:
   - MATCH,Proxy

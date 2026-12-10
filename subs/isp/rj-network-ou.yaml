@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 🔰
+    server: 185.155.55.2
+    port: 8443
+    uuid: 5c09e56b-f97f-4360-8f01-eb4d39202095
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: ee-nf.reddotcorp.org
+    reality-opts:
+      public-key: ApMfbcEyBOve6DxXoBNVu3bCCzQ7XCEYB4ummsDtTBE
+      short-id: 661766b2bcef440a
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: V2ray_confiig
     server: es.vilarisvpn.com
     port: 443
@@ -45,36 +59,24 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
-  - type: vless
-    name: 4Jadi-ed4d9fe52f
-    server: ee.northvale.cloud
-    port: 443
-    uuid: d10b8fa3-18be-425b-830d-6776cea122f5
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: ee.northvale.cloud
-    reality-opts:
-      public-key: cbYXTGB1cWP29JuV8chwF7O0ZqbyUqjmu7CUHCaHRzY
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 🔰
       - V2ray_confiig
       - 4Jadi-ee37200534
       - 4Jadi-a91d65c71b
-      - 4Jadi-ed4d9fe52f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 🔰
       - V2ray_confiig
       - 4Jadi-ee37200534
       - 4Jadi-a91d65c71b
-      - 4Jadi-ed4d9fe52f
 rules:
   - MATCH,Proxy

@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Nika-9a080c5b30
+    server: 85.190.118.216
+    port: 443
+    uuid: 3a137915-9512-4325-8980-3eba0167af35
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: egr2.diolong.org
+    reality-opts:
+      public-key: EgMtDfkldli9gOociEeiUEEGd1-jSfd7spotqrvaGlg
+      short-id: 1d2f743d
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-9a080c5b30
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-9a080c5b30
+rules:
+  - MATCH,Proxy

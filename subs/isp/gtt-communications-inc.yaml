@@ -1,31 +1,38 @@
 proxies:
   - type: vmess
-    name: 4Kian-8555e5b8e6
+    name: 4Sarina-409b4fcad5
     server: 64.81.35.177
-    port: 52080
-    uuid: 68236782-0edc-4c07-aeaf-15ae325cd7a6
+    port: 10470
+    uuid: 59593319-fa95-426a-de90-ecede7896332
     alterId: 0
     cipher: auto
     udp: true
     xudp: true
     skip-cert-verify: false
-    network: http
-    http-opts:
-      path:
-        - /
-      headers: "{}"
+  - type: vmess
+    name: 4Jadi-9a1d94e9b7
+    server: 64.81.35.177
+    port: 27957
+    uuid: 8a8fe3ed-a934-4599-959f-fafd20d1cb59
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-8555e5b8e6
+      - 4Sarina-409b4fcad5
+      - 4Jadi-9a1d94e9b7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-8555e5b8e6
+      - 4Sarina-409b4fcad5
+      - 4Jadi-9a1d94e9b7
 rules:
   - MATCH,Proxy

@@ -1,5 +1,34 @@
 proxies:
   - type: vless
+    name: 4Jadi-b51c8c2f05
+    server: ir5.pptel.ir
+    port: 3023
+    uuid: 0da1b9a2-d482-4fa5-a1d7-7418351c0066
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: turkie2.irankatooni.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: filimo.com
+  - type: vless
+    name: filembad-335
+    server: ir5.pptel.ir
+    port: 2010
+    uuid: 95f6b172-789f-4ea5-be94-7e7d13f0b037
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: digikala.com
+    reality-opts:
+      public-key: roxp5Ym-jgPbTovcwoGr7O8-5xUtAospDIkHfUVe7i8
+      short-id: 21c8f6b05be4f1ca
+    xudp: true
+  - type: vless
     name: 4Nika-36b7a6f9e1
     server: ir5.pptel.ir
     port: 2010
@@ -12,18 +41,40 @@ proxies:
       public-key: roxp5Ym-jgPbTovcwoGr7O8-5xUtAospDIkHfUVe7i8
       short-id: 21c8f6b05be4f1ca
     xudp: true
+  - type: vless
+    name: 4Nika-42c636b5b4
+    server: ir5.pptel.ir
+    port: 3023
+    uuid: 95f6b172-789f-4ea5-be94-7e7d13f0b037
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: turkie2.irankatooni.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: filimo.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Jadi-b51c8c2f05
+      - filembad-335
       - 4Nika-36b7a6f9e1
+      - 4Nika-42c636b5b4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-b51c8c2f05
+      - filembad-335
       - 4Nika-36b7a6f9e1
+      - 4Nika-42c636b5b4
 rules:
   - MATCH,Proxy

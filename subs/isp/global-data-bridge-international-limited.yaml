@@ -1,0 +1,24 @@
+proxies:
+  - type: hysteria2
+    name: 4Sarina-40713506c5
+    server: de.minon.pro
+    port: 443
+    password: c88aef5e-f53f-49e8-967e-dae4f4647eb2:c88aef5e-f53f-49e8-967e-dae4f4647eb2
+    sni: de.minon.pro
+    alpn:
+      - h3
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-40713506c5
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-40713506c5
+rules:
+  - MATCH,Proxy

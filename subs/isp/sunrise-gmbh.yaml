@@ -15,12 +15,45 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: uk1.connectsuite.org
+  - type: vless
+    name: 4Sarina-b939e190ab
+    server: 194.147.173.117
+    port: 443
+    uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: uk1.connectsuite.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /cdn-cgi/ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Mohsen-6851b33750
+    server: 194.147.173.117
+    port: 443
+    uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: uk1.connectsuite.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /cdn-cgi/ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: uk1.connectsuite.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-9578c2c6ca
+      - 4Sarina-b939e190ab
+      - 4Mohsen-6851b33750
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -28,5 +61,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-9578c2c6ca
+      - 4Sarina-b939e190ab
+      - 4Mohsen-6851b33750
 rules:
   - MATCH,Proxy

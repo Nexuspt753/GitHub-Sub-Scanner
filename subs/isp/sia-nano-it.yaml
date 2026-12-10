@@ -1,4 +1,12 @@
 proxies:
+  - type: hysteria2
+    name: 4FreeIran-59cdfac254
+    server: lv3.keyformlab.com
+    port: 443
+    password: d10b8fa3-18be-425b-830d-6776cea122f5
+    sni: lv3.keyformlab.com
+    alpn:
+      - h3
   - type: vless
     name: 4Nika-0cc219bbb2
     server: 185.81.129.98
@@ -26,50 +34,22 @@ proxies:
       public-key: cbYXTGB1cWP29JuV8chwF7O0ZqbyUqjmu7CUHCaHRzY
       short-id: fff8
     xudp: true
-  - type: vless
-    name: 4Jadi-1b37ecab4c
-    server: 185.72.86.130
-    port: 443
-    uuid: d10b8fa3-18be-425b-830d-6776cea122f5
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: lv.northvale.cloud
-    reality-opts:
-      public-key: cbYXTGB1cWP29JuV8chwF7O0ZqbyUqjmu7CUHCaHRzY
-      short-id: fff8
-    xudp: true
-  - type: vless
-    name: 4FreeIran-e4a14df86a
-    server: lv.tapegrain.com
-    port: 443
-    uuid: d10b8fa3-18be-425b-830d-6776cea122f5
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: lv.tapegrain.com
-    reality-opts:
-      public-key: cbYXTGB1cWP29JuV8chwF7O0ZqbyUqjmu7CUHCaHRzY
-      short-id: fff8
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4FreeIran-59cdfac254
       - 4Nika-0cc219bbb2
       - 4Mohsen-b4c0926f8a
-      - 4Jadi-1b37ecab4c
-      - 4FreeIran-e4a14df86a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-59cdfac254
       - 4Nika-0cc219bbb2
       - 4Mohsen-b4c0926f8a
-      - 4Jadi-1b37ecab4c
-      - 4FreeIran-e4a14df86a
 rules:
   - MATCH,Proxy

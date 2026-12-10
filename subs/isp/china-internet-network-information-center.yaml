@@ -1,4 +1,18 @@
 proxies:
+  - type: vless
+    name: 4Kian-a5302cc2d5
+    server: 103.118.211.224
+    port: 8443
+    uuid: 2da4d8ab-7070-40d2-b8e4-a3e967537b8c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: j0aOXsDbBatQhT5rXmlRj0UeW3V1a7ryVn9QivZSwXg
+      short-id: c01c651e840afe9e
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vmess
     name: 4Nika-b8630bc7fb
     server: 124.222.189.225
@@ -19,6 +33,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Kian-a5302cc2d5
       - 4Nika-b8630bc7fb
   - name: Auto
     type: url-test
@@ -26,6 +41,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-a5302cc2d5
       - 4Nika-b8630bc7fb
 rules:
   - MATCH,Proxy

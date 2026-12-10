@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: Valletta · 4Jadi-9c930c57cd
+    server: 46.202.30.193
+    port: 443
+    uuid: 536b3bb6-5c30-4db6-9036-eda873c01767
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: worker3.tacemor185.workers.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /PRqCczzbfWhvkKK6
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: worker3.tacemor185.workers.dev
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - Valletta · 4Jadi-9c930c57cd
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - Valletta · 4Jadi-9c930c57cd
+rules:
+  - MATCH,Proxy

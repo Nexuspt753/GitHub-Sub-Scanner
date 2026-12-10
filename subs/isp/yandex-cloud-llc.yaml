@@ -1,13 +1,6 @@
 proxies:
   - type: vless
     name: vless
-    server: gallery.tihiyomutick.online
-    port: 443
-    uuid: 4277d04e-fc6a-4bbb-82a6-f0982f266bf8
-    udp: true
-    xudp: true
-  - type: vless
-    name: vless-01
     server: 188.72.112.1
     port: 443
     uuid: 8af1ac56-283b-4fc5-bb33-6892498a0592
@@ -15,13 +8,25 @@ proxies:
     tls: true
     client-fingerprint: chrome
     xudp: true
+  - type: vless
+    name: 4Jadi-d60e62f19c
+    server: 188.72.112.2
+    port: 443
+    uuid: c7b83bdf-74e0-4830-bb84-798d7f98c8c5
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: cdn-nl6.file-racing.online
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - vless
-      - vless-01
+      - 4Jadi-d60e62f19c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -29,6 +34,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - vless
-      - vless-01
+      - 4Jadi-d60e62f19c
 rules:
   - MATCH,Proxy

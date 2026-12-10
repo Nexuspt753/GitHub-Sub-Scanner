@@ -1,0 +1,26 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-b827f80539
+    server: 106127-6.poofila.com
+    port: 443
+    uuid: ab1219a0-5c97-4a0c-83bf-ba0584d6deb2
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: afr-data-14.myket.ir
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-b827f80539
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-b827f80539
+rules:
+  - MATCH,Proxy

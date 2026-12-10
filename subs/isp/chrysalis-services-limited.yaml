@@ -1,4 +1,19 @@
 proxies:
+  - type: trojan
+    name: 4Mohsen-f5290a9f01
+    server: 45.95.241.101
+    port: 2083
+    password: Go5e2nKM8P
+    udp: true
+    tls: true
+    sni: aa.v2jey.fun
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: aa.v2jey.fun
   - type: vmess
     name: 4Sarina-f315e9a254
     server: 45.95.241.251
@@ -20,6 +35,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-f5290a9f01
       - 4Sarina-f315e9a254
   - name: Auto
     type: url-test
@@ -27,6 +43,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-f5290a9f01
       - 4Sarina-f315e9a254
 rules:
   - MATCH,Proxy

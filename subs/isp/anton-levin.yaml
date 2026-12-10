@@ -1,18 +1,36 @@
 proxies:
   - type: vless
-    name: 4Nika-7ccf8a5d7d
-    server: img-lv2-q7h30fjw9k2.datahubfiles.com
+    name: 4Sarina-d4d68daab1
+    server: 2.26.133.250
     port: 443
-    uuid: c0e61190-d8be-49e5-ac13-d8b321110774
+    uuid: ceb0ae99-d8ac-4d93-9fb3-8aeb7770515e
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: img-lv2-q7h30fjw9k2.datahubfiles.com
-    reality-opts:
-      public-key: hKYBMr5d-oX3VnME1g0dD5CtvpcK9Vo6QCu9alkMu3U
-      short-id: 1397d5afd27d0321
-    flow: xtls-rprx-vision
+    servername: ws-fi.myspctr.ru
     xudp: true
+    network: ws
+    ws-opts:
+      path: /api/v2/stream
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: ws-fi.myspctr.ru
+  - type: vless
+    name: 4Kian-15291b444c
+    server: ws-fi.myspctr.ru
+    port: 443
+    uuid: ceb0ae99-d8ac-4d93-9fb3-8aeb7770515e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: ws-fi.myspctr.ru
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /api/v2/stream
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: ws-fi.myspctr.ru
   - type: vmess
     name: 4Sarina-d47b2676b6
     server: 94.177.51.198
@@ -36,7 +54,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Nika-7ccf8a5d7d
+      - 4Sarina-d4d68daab1
+      - 4Kian-15291b444c
       - 4Sarina-d47b2676b6
   - name: Auto
     type: url-test
@@ -44,7 +63,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-7ccf8a5d7d
+      - 4Sarina-d4d68daab1
+      - 4Kian-15291b444c
       - 4Sarina-d47b2676b6
 rules:
   - MATCH,Proxy

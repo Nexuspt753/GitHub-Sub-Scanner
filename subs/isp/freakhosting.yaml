@@ -1,46 +1,104 @@
 proxies:
   - type: trojan
-    name: DeltaKroneckerGithub
-    server: 191.96.94.226
-    port: 443
-    password: humanity
+    name: 4Jadi-2c49625583
+    server: 46.203.233.127
+    port: 8446
+    password: 1DL8uAkZpEB01DbVWN-J-cHgJR8Ju3Gc
     udp: true
     tls: true
-    sni: www.calmlunch.com
+    sni: dl26f4.static.tv-av.fun
+    alpn:
+      - http/1.1
     client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /assignment
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: trojan
-    name: 4Mohsen-7dd66b5ddf
-    server: 191.96.94.226
-    port: 443
-    password: humanity
+    name: 4Jadi-9f35d1cb4c
+    server: 46.203.233.127
+    port: 8447
+    password: 1DL8uAkZpEB01DbVWN-J-cHgJR8Ju3Gc
     udp: true
     tls: true
-    sni: www.calmlunch.com
+    sni: pics66de.static.tv-av.fun
+    alpn:
+      - h2
     client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /assignment
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: trojan
+    name: mehrosaboran
+    server: 46.203.233.127
+    port: 8446
+    password: 1DL8uAkZpEB01DbVWN-J-cHgJR8Ju3Gc
+    udp: true
+    tls: true
+    sni: dl26f4.static.tv-av.fun
+    alpn:
+      - http/1.1
+    client-fingerprint: chrome
+  - type: trojan
+    name: mehrosaboran-01
+    server: 46.203.233.127
+    port: 8447
+    password: 1DL8uAkZpEB01DbVWN-J-cHgJR8Ju3Gc
+    udp: true
+    tls: true
+    sni: pics66de.static.tv-av.fun
+    alpn:
+      - h2
+    client-fingerprint: chrome
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: mehrosaboran-02
+    server: 46.203.233.127
+    port: 8443
+    uuid: 3b41ca3b-c15e-4006-b5d2-6c582b3b7c03
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: decathlon.ch
+    reality-opts:
+      public-key: uWoKxXeFb0l5-mZnpGpoW9lCY4KmOeayGklp2WUNgxA
+      short-id: 72977fa4
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-a8deb648a4
+    server: 46.203.233.127
+    port: 8443
+    uuid: 3b41ca3b-c15e-4006-b5d2-6c582b3b7c03
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: decathlon.ch
+    reality-opts:
+      public-key: uWoKxXeFb0l5-mZnpGpoW9lCY4KmOeayGklp2WUNgxA
+      short-id: 72977fa4
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - DeltaKroneckerGithub
-      - 4Mohsen-7dd66b5ddf
+      - 4Jadi-2c49625583
+      - 4Jadi-9f35d1cb4c
+      - mehrosaboran
+      - mehrosaboran-01
+      - mehrosaboran-02
+      - 4Sarina-a8deb648a4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - DeltaKroneckerGithub
-      - 4Mohsen-7dd66b5ddf
+      - 4Jadi-2c49625583
+      - 4Jadi-9f35d1cb4c
+      - mehrosaboran
+      - mehrosaboran-01
+      - mehrosaboran-02
+      - 4Sarina-a8deb648a4
 rules:
   - MATCH,Proxy

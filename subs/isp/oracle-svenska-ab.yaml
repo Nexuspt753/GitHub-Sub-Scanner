@@ -1,23 +1,32 @@
 proxies:
-  - type: hysteria2
-    name: 4FreeIran-b531cbfe02
-    server: 138.3.208.26
-    port: 50160
-    password: 184cdec28da5a09450803c8debcd2cc9
-    sni: 138.3.208.26
-    skip-cert-verify: true
+  - type: vless
+    name: 4FreeIran-ce00bd2e30
+    server: 89.168.68.57
+    port: 8443
+    uuid: b69cf773-da16-486e-afce-a45b94f998b3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-2ott2x.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /flow=
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-2ott2x.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-b531cbfe02
+      - 4FreeIran-ce00bd2e30
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-b531cbfe02
+      - 4FreeIran-ce00bd2e30
 rules:
   - MATCH,Proxy

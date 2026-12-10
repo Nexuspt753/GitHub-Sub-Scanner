@@ -1,25 +1,32 @@
 proxies:
-  - type: trojan
-    name: 4Kian-4451a3b24d
-    server: 103.252.116.138
-    port: 443
-    password: 2ee85121-31de-4581-a492-eb00f606e392
+  - type: vless
+    name: 4Nika-7f8eeab9b1
+    server: 103.252.119.122
+    port: 8443
+    uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
     udp: true
     tls: true
-    sni: hk.freeguard.org
     client-fingerprint: chrome
+    servername: senflarelink-node-nwz76h.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-nwz76h.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-4451a3b24d
+      - 4Nika-7f8eeab9b1
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-4451a3b24d
+      - 4Nika-7f8eeab9b1
 rules:
   - MATCH,Proxy

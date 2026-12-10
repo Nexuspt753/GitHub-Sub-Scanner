@@ -8,50 +8,6 @@ proxies:
     tls: true
     sni: sj6.freeguard.org
     client-fingerprint: chrome
-  - type: vless
-    name: 4Nika-2ec0ed2d5e
-    server: us.pixrate.net
-    port: 443
-    uuid: 8611ab33-20c1-4ffc-a1fa-eafdb0ae5f9b
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: us.pixrate.net
-    reality-opts:
-      public-key: TPrVYD7hd5o-ECTNbYPXur4BwmEYJlIwDPc2hOmLt10
-      short-id: 25808bbac83eb65f
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4FreeIran-c73db4b832
-    server: ws.us.pixrate.net
-    port: 443
-    uuid: 8611ab33-20c1-4ffc-a1fa-eafdb0ae5f9b
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: ws.us.pixrate.net
-    reality-opts:
-      public-key: gwIhhzyNaxKPez4l1MTExqFPn9MKhkBwiRiBWvACBnk
-      short-id: 25808bbac83eb65f
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
-    name: 4Jadi-04c0a59589
-    server: 23.19.231.244
-    port: 61019
-    uuid: fa9efcb1-8ed0-40c5-ad0b-2734a86094b1
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: www.sony.lu
-    reality-opts:
-      public-key: dC9UK2QEeHOIsY7dyWvmBpniHHb7X4HPRGT_g0Cd-Sg
-      short-id: 5122cc86
-    flow: xtls-rprx-vision
-    xudp: true
   - type: vmess
     name: 4Sarina-eb907d44e0
     server: 192.96.204.250
@@ -68,16 +24,32 @@ proxies:
       path: /ws
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Nika-e5809b7141
+    server: 192.96.204.250
+    port: 443
+    uuid: aba50dd4-5484-3b05-b14a-4661caf862d5
+    alterId: 4
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: usa-washington.lvuft.com
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: usa-washington.lvuft.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-5c103e69ac
-      - 4Nika-2ec0ed2d5e
-      - 4FreeIran-c73db4b832
-      - 4Jadi-04c0a59589
       - 4Sarina-eb907d44e0
+      - 4Nika-e5809b7141
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -85,9 +57,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-5c103e69ac
-      - 4Nika-2ec0ed2d5e
-      - 4FreeIran-c73db4b832
-      - 4Jadi-04c0a59589
       - 4Sarina-eb907d44e0
+      - 4Nika-e5809b7141
 rules:
   - MATCH,Proxy

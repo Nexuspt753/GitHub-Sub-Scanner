@@ -1,19 +1,5 @@
 proxies:
   - type: vless
-    name: mehrosaboran
-    server: de.trackless.sbs
-    port: 19444
-    uuid: 35cc6f82-09f0-4890-841b-7e44355705a4
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.cloudflare.com
-    reality-opts:
-      public-key: gU7zZLaPvCNsgvu4DFSo7K6wD47Al2IWDqtHCjkKyXs
-      short-id: 44ae4d30a085848f
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: VPsave
     server: faka23.zamansanj789.com
     port: 443
@@ -44,21 +30,6 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
-    name: 4Sarina-50b5f0d4cf
-    server: faka23.zamansanj789.com
-    port: 443
-    uuid: 81016983-d9cd-41b7-a7df-fb7718f661b7
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: faka23.zamansanj789.com
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /vr1123?ed=2560
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
     name: 4Jadi-f58b0ed992
     server: gostar23.kooshaha.com
     port: 443
@@ -73,26 +44,34 @@ proxies:
       path: /vr1023?ed=2560
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Jadi-b082450f5d
+    server: de1.trb2v.blog
+    port: 8880
+    uuid: 2559f36a-9e7a-41d4-84f2-0f60e0e7ae27
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - mehrosaboran
       - VPsave
       - VPsave-01
-      - 4Sarina-50b5f0d4cf
       - 4Jadi-f58b0ed992
+      - 4Jadi-b082450f5d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - mehrosaboran
       - VPsave
       - VPsave-01
-      - 4Sarina-50b5f0d4cf
       - 4Jadi-f58b0ed992
+      - 4Jadi-b082450f5d
 rules:
   - MATCH,Proxy

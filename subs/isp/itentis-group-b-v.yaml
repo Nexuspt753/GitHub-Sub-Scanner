@@ -11,12 +11,51 @@ proxies:
       - h2
     servername: 4c922a45.ferrin.uk
     xudp: true
+  - type: vless
+    name: 4FreeIran-4c5c3ea61b
+    server: 196.240.4.23
+    port: 443
+    uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: 96c7d0b7.ferrin.uk
+    xudp: true
+  - type: vless
+    name: 4Sarina-ce5bebb829
+    server: 196.240.7.2
+    port: 443
+    uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: 96c7d0b7.ferrin.uk
+    xudp: true
+  - type: vless
+    name: 4FreeIran-78d5f16240
+    server: api.ferrin.uk
+    port: 443
+    uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+    servername: 96c7d0b7.ferrin.uk
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-7210378465
+      - 4FreeIran-4c5c3ea61b
+      - 4Sarina-ce5bebb829
+      - 4FreeIran-78d5f16240
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -24,5 +63,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-7210378465
+      - 4FreeIran-4c5c3ea61b
+      - 4Sarina-ce5bebb829
+      - 4FreeIran-78d5f16240
 rules:
   - MATCH,Proxy

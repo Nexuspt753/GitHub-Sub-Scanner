@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Kian-18b3542640
+    server: 45.155.70.50
+    port: 443
+    uuid: 3d49c5e0-4d0f-4e11-be67-48f77b708f5e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: one.dzen-de-1.com
+    reality-opts:
+      public-key: 9F7JxyyP-TNLt0dY2xOB0_34I8W0xXIpFY7rZ7-L0Gg
+      short-id: 0a6ba2716a409da6
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: hex_proxy
     server: 153.79.171.40
     port: 443
@@ -14,16 +28,17 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Sarina-1ec295ac69
-    server: 45.131.213.245
+    name: 4Kian-c963c34054
+    server: 153.79.171.40
     port: 443
-    uuid: 89899cb6-3d86-4b6c-a1ff-5813473b347f
+    uuid: 9f0831c9-913f-42b4-aa6b-fe0cd728a152
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: d1.vantoro.pro
+    servername: de2.hys.braidx.tech
     reality-opts:
-      public-key: 21Ua20v19jMQ0xm8oxK5Xm4s7FwgjtdztLh_LYG3xRM
+      public-key: gMkxxxFo7F0gLBe93tRyfDKFSH0YlfTFPd7X-fHfJ1s
+      short-id: abcded1950c35dcc
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -31,15 +46,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Kian-18b3542640
       - hex_proxy
-      - 4Sarina-1ec295ac69
+      - 4Kian-c963c34054
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-18b3542640
       - hex_proxy
-      - 4Sarina-1ec295ac69
+      - 4Kian-c963c34054
 rules:
   - MATCH,Proxy

@@ -1,23 +1,50 @@
 proxies:
-  - type: hysteria2
-    name: 4Jadi-8101c65fb8
-    server: 212.34.137.105
-    port: 443
-    password: 549766c3-fa5f-471e-8031-ffc1f8d5064f
-    sni: shorts.blog-forme.ru
-    skip-cert-verify: true
+  - type: vless
+    name: 4Mohsen-6f892d9903
+    server: 46.149.77.214
+    port: 8443
+    uuid: b69cf773-da16-486e-afce-a45b94f998b3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-wj1gsa.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /flow=fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-wj1gsa.pages.dev
+  - type: vless
+    name: 4Kian-307778c8ad
+    server: 89.110.122.18
+    port: 8443
+    uuid: b69cf773-da16-486e-afce-a45b94f998b3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-2ott2x.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /flow=
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-2ott2x.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-8101c65fb8
+      - 4Mohsen-6f892d9903
+      - 4Kian-307778c8ad
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-8101c65fb8
+      - 4Mohsen-6f892d9903
+      - 4Kian-307778c8ad
 rules:
   - MATCH,Proxy

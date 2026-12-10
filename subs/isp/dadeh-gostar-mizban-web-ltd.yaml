@@ -1,26 +1,34 @@
 proxies:
-  - type: vmess
-    name: 4Jadi-c6f4611fbb
-    server: spain.smartpump.ir
-    port: 5049
-    uuid: 8786ddc4-af32-4484-881d-42201e73613b
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4Mohsen-a80d89477c
+    server: palangsorati.buxtep.ir
+    port: 28443
+    uuid: ab671d2b-1969-a168-c2fa-2cf714b44828
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: palangsorati.buxtep.ir
     xudp: true
-    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /ws28443
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: palangsorati.buxtep.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-c6f4611fbb
+      - 4Mohsen-a80d89477c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-c6f4611fbb
+      - 4Mohsen-a80d89477c
 rules:
   - MATCH,Proxy

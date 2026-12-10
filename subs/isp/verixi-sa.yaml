@@ -1,6 +1,19 @@
 proxies:
   - type: vless
-    name: 4FreeIran-f3c70176b1
+    name: 4Kian-17b9268286
+    server: 109.69.218.197
+    port: 8443
+    uuid: 645710cd-317d-420b-bb07-db6620cc65d0
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: fern-quarry.cdn.cachefleet.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Kian-ebe1c0d8bd
     server: 109.69.218.197
     port: 8443
     uuid: 645710cd-317d-420b-bb07-db6620cc65d0
@@ -17,13 +30,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4FreeIran-f3c70176b1
+      - 4Kian-17b9268286
+      - 4Kian-ebe1c0d8bd
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-f3c70176b1
+      - 4Kian-17b9268286
+      - 4Kian-ebe1c0d8bd
 rules:
   - MATCH,Proxy

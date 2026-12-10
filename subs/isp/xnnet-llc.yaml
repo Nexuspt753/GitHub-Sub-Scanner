@@ -1,6 +1,6 @@
 proxies:
   - type: vless
-    name: 4Mohsen-d89cb5a3af
+    name: 4Kian-3f86f0e6f2
     server: 45.135.119.123
     port: 443
     uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
@@ -15,18 +15,35 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: v1n3.11676767.xyz
+  - type: vmess
+    name: 4Jadi-0d5a2cc369
+    server: 38.55.96.246
+    port: 2082
+    uuid: e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /vmess
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-d89cb5a3af
+      - 4Kian-3f86f0e6f2
+      - 4Jadi-0d5a2cc369
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-d89cb5a3af
+      - 4Kian-3f86f0e6f2
+      - 4Jadi-0d5a2cc369
 rules:
   - MATCH,Proxy

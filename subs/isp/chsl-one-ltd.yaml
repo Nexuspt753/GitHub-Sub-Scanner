@@ -15,12 +15,28 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: vp58.cc.cd
+  - type: vless
+    name: 4Nika-2db09e694c
+    server: 195.133.65.232
+    port: 443
+    uuid: 7b102311-43fd-4e8f-877e-8090623c101d
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: vp58.cc.cd
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4FreeIran-82b4b870a2
+      - 4Nika-2db09e694c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -28,5 +44,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4FreeIran-82b4b870a2
+      - 4Nika-2db09e694c
 rules:
   - MATCH,Proxy

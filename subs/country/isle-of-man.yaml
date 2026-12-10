@@ -1,14 +1,33 @@
 proxies:
-  - type: vless
-    name: Douglas · 4Kian-c11ba53004
-    server: 5.160.131.102
-    port: 51097
-    uuid: 9364697f-cee4-4b14-95fa-ac3eed5ade54
+  - type: trojan
+    name: Middle · 4Mohsen-f5290a9f01
+    server: 45.95.241.101
+    port: 2083
+    password: Go5e2nKM8P
     udp: true
-    xudp: true
+    tls: true
+    sni: aa.v2jey.fun
+    client-fingerprint: chrome
     network: ws
     ws-opts:
       path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: aa.v2jey.fun
+  - type: vmess
+    name: Middle · 4Sarina-f315e9a254
+    server: 45.95.241.251
+    port: 443
+    uuid: d1ace408-1102-4919-9ee8-88f85c8a91e3
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /vmess
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
@@ -16,13 +35,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - Douglas · 4Kian-c11ba53004
+      - Middle · 4Mohsen-f5290a9f01
+      - Middle · 4Sarina-f315e9a254
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Douglas · 4Kian-c11ba53004
+      - Middle · 4Mohsen-f5290a9f01
+      - Middle · 4Sarina-f315e9a254
 rules:
   - MATCH,Proxy
