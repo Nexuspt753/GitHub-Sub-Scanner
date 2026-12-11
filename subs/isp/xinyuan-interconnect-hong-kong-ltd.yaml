@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Sarina-33d24dcc55
+    server: 122.10.119.252
+    port: 443
+    uuid: a21b9103-1693-49c1-8dc9-e8e8098ee969
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: helloapps.cc.cd
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: helloapps.cc.cd
+  - type: vless
     name: 4FreeIran-08294f6a65
     server: 122.10.119.252
     port: 443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Sarina-33d24dcc55
       - 4FreeIran-08294f6a65
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Sarina-33d24dcc55
       - 4FreeIran-08294f6a65
 rules:
   - MATCH,Proxy

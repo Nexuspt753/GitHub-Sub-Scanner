@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Sarina-af81e43a68
+    server: 91.92.155.128
+    port: 443
+    uuid: 04bceda2-98aa-4de4-bdf5-868773e552bb
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: cdn.external.exit69.eclipsecore.is
+    reality-opts:
+      public-key: yTEiEJGOb-Bq3rrT22utICzGBGM1DTe9uxjGqJYrAF8
+      short-id: dbbdce4571ac9856
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-af81e43a68
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-af81e43a68
+rules:
+  - MATCH,Proxy

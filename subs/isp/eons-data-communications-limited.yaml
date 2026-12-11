@@ -13,37 +13,23 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4Nika-a316c85199
-    server: hk01.nube.mirrorspeed.com
-    port: 443
-    uuid: bc4f0c67-f53b-579f-b555-43fdcc192f00
+  - type: vmess
+    name: 4Mohsen-ad120bf12e
+    server: 64.118.129.151
+    port: 22222
+    uuid: a5206a55-d5bd-41b9-92a5-bd27a90355ff
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: hk01.nube.mirrorspeed.com
     xudp: true
-  - type: vless
-    name: 4Jadi-5eddeaedc5
-    server: hk01.nube.mirrorspeed.com
-    port: 443
-    uuid: bc4f0c67-f53b-579f-b555-43fdcc192f00
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: hk01.nube.mirrorspeed.com
-    reality-opts:
-      public-key: Oq1HPX278bBu6j5AQIcWnz8HH5K1Nb4xievD9pauGzI
-      short-id: 644b6810b537edec
-    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-1870a0569b
-      - 4Nika-a316c85199
-      - 4Jadi-5eddeaedc5
+      - 4Mohsen-ad120bf12e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -51,7 +37,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-1870a0569b
-      - 4Nika-a316c85199
-      - 4Jadi-5eddeaedc5
+      - 4Mohsen-ad120bf12e
 rules:
   - MATCH,Proxy

@@ -6,6 +6,13 @@ proxies:
     password: Hy2@66.154.102.29#Secure
     skip-cert-verify: true
   - type: hysteria2
+    name: 4Jadi-2c5bfa1185
+    server: 66.154.102.29
+    port: 8444
+    password: Hy2@66.154.102.29#Secure
+    sni: 66.154.102.29
+    skip-cert-verify: true
+  - type: hysteria2
     name: 4Sarina-c13758925e
     server: 66.154.102.29
     port: 8444
@@ -36,15 +43,34 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: my.lovehk.xyz
+  - type: vmess
+    name: 4Sarina-583dabcc24
+    server: 66.154.113.180
+    port: 443
+    uuid: 235e318a-8bcb-4480-b256-7b65cc5d0b0a
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /KualaLumpur1
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: my.lovehk.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Jadi-273f3eaf4c
+      - 4Jadi-2c5bfa1185
       - 4Sarina-c13758925e
       - 4Sarina-dee235b65e
       - 4Jadi-8501900dec
+      - 4Sarina-583dabcc24
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -52,8 +78,10 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Jadi-273f3eaf4c
+      - 4Jadi-2c5bfa1185
       - 4Sarina-c13758925e
       - 4Sarina-dee235b65e
       - 4Jadi-8501900dec
+      - 4Sarina-583dabcc24
 rules:
   - MATCH,Proxy

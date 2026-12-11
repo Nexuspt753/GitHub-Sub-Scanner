@@ -14,7 +14,7 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Kian-e77772988f
+    name: 4Mohsen-9a3acd05e6
     server: 37.49.225.71
     port: 443
     uuid: 06285b43-b428-4512-9e49-715154406d4a
@@ -28,27 +28,43 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Jadi-8ba534a316
+    name: 4Sarina-403dd5fce8
     server: nl-globalcdn.msemse.ru
     port: 443
     uuid: 06285b43-b428-4512-9e49-715154406d4a
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: chrome
     servername: nl-globalcdn.msemse.ru
     reality-opts:
       public-key: uFBRHtAheJie6q5FT2yUwIPslSOBwoZb9uZzsolSKTE
       short-id: c68cb2aa8432aeb8
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4FreeIran-151d03a6d0
+    server: 37.49.229.220
+    port: 443
+    uuid: 42e7accd-8b78-4265-8ad9-79e6f60e9916
+    udp: true
+    tls: true
+    client-fingerprint: safari
+    alpn:
+      - h2
+    servername: nl.cdncon-a.app
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - hex_proxy
-      - 4Kian-e77772988f
-      - 4Jadi-8ba534a316
+      - 4Mohsen-9a3acd05e6
+      - 4Sarina-403dd5fce8
+      - 4FreeIran-151d03a6d0
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -56,7 +72,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - hex_proxy
-      - 4Kian-e77772988f
-      - 4Jadi-8ba534a316
+      - 4Mohsen-9a3acd05e6
+      - 4Sarina-403dd5fce8
+      - 4FreeIran-151d03a6d0
 rules:
   - MATCH,Proxy

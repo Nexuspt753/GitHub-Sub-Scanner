@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Nika-614df7b75a
+    server: 213.7.187.34
+    port: 443
+    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: v1n3.11676767.xyz
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /picture/lessons
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: v1n3.11676767.xyz
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-614df7b75a
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-614df7b75a
+rules:
+  - MATCH,Proxy

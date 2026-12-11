@@ -1,28 +1,23 @@
 proxies:
-  - type: vless
-    name: 4Sarina-16480e20c3
-    server: mtun.headerip.com
-    port: 443
-    uuid: 4c264911-ecc1-4f47-a0b6-ce10cd2b8d7f
+  - type: ss
+    name: 4Mohsen-3fbf121522
+    server: 77.104.95.189
+    port: 25706
+    cipher: chacha20-ietf-poly1305
+    password: 014c9835327a57e7ef28da10a20e5dee
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: de1.mv11.ir
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-16480e20c3
+      - 4Mohsen-3fbf121522
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-16480e20c3
+      - 4Mohsen-3fbf121522
 rules:
   - MATCH,Proxy

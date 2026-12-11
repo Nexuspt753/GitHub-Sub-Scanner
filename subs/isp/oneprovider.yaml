@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Nika-d7138ec9bd
+    server: 147.78.1.180
+    port: 443
+    uuid: 73615ac1-d383-4a53-a362-7de354de74ec
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: mex.sys-api-gateway.net
+    reality-opts:
+      public-key: 3MBv_-y6WDiDFz-uHwWc-2tgMAdA8-MzUo3HE8m10GY
+      short-id: "1121"
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Mohsen-e8db9c313b
     server: bg1.fox-lisa.ru
     port: 443
@@ -18,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-d7138ec9bd
       - 4Mohsen-e8db9c313b
   - name: Auto
     type: url-test
@@ -25,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-d7138ec9bd
       - 4Mohsen-e8db9c313b
 rules:
   - MATCH,Proxy

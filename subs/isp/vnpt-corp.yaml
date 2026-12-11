@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Mohsen-1cf8cc05e9
+    server: 163.61.74.121
+    port: 443
+    uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: tvvtvtv.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: tvvtvtv.pages.dev
+  - type: vless
     name: 4Kian-ce336c2065
     server: 160.25.75.40
     port: 443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-1cf8cc05e9
       - 4Kian-ce336c2065
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-1cf8cc05e9
       - 4Kian-ce336c2065
 rules:
   - MATCH,Proxy

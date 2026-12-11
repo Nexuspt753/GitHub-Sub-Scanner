@@ -1,48 +1,46 @@
 proxies:
   - type: vless
-    name: 4Sarina-3dd7b2fa4b
-    server: 177.202.118.32
-    port: 3019
-    uuid: c10d882e-f5e0-4015-9987-c566e43ef8ad
+    name: 4Mohsen-811445fff7
+    server: ch2-dlw31.wcloud.su
+    port: 3112
+    uuid: 51413ff2-53af-4354-9423-e6e375168439
     udp: true
     tls: true
     client-fingerprint: firefox
-    alpn:
-      - h2
-    servername: nl3-g6k.wcloud.su
+    servername: ch2-dlw31.wcloud.su
+    reality-opts:
+      public-key: Q5QorlrMQDHnxu1fFA0jA6067LwZWzNwUm45A3Qj0jA
+      short-id: 172c2a7273d8d230
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
   - type: vless
-    name: 4Sarina-d43ab456fe
-    server: nl3-g6k.wcloud.su
-    port: 3019
-    uuid: c10d882e-f5e0-4015-9987-c566e43ef8ad
+    name: 4Jadi-cfc1f7bb32
+    server: ch2-dlw31.wcloud.su
+    port: 3112
+    uuid: 5c8664fe-b9e4-41a1-b2f5-7e90f07b3bf6
     udp: true
     tls: true
     client-fingerprint: firefox
-    alpn:
-      - h2
-    servername: nl3-g6k.wcloud.su
+    servername: ch2-dlw31.wcloud.su
+    reality-opts:
+      public-key: Q5QorlrMQDHnxu1fFA0jA6067LwZWzNwUm45A3Qj0jA
+      short-id: 172c2a7273d8d230
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-3dd7b2fa4b
-      - 4Sarina-d43ab456fe
+      - 4Mohsen-811445fff7
+      - 4Jadi-cfc1f7bb32
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-3dd7b2fa4b
-      - 4Sarina-d43ab456fe
+      - 4Mohsen-811445fff7
+      - 4Jadi-cfc1f7bb32
 rules:
   - MATCH,Proxy

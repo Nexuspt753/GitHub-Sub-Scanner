@@ -1,4 +1,12 @@
 proxies:
+  - type: hysteria2
+    name: 4Nika-6f19f057c9
+    server: de.masikvpn.lol
+    port: 443
+    password: 9ee33b58-056f-403a-bca7-4949d8fd0e36
+    sni: buketmoi.online
+    alpn:
+      - h3
   - type: trojan
     name: 4Nika-be749a1bcf
     server: 96.126.130.217
@@ -13,36 +21,20 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4Mohsen-f0941ef7c6
-    server: 23.27.169.220
-    port: 443
-    uuid: 5e90a83d-4082-42c1-abcf-bd5f06dee084
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: 8t.de5.net
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /5e90a83d-4082-42c1-abcf-bd5f06dee084?ed=2048fp=chrome
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: 8t.de5.net
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Nika-6f19f057c9
       - 4Nika-be749a1bcf
-      - 4Mohsen-f0941ef7c6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-6f19f057c9
       - 4Nika-be749a1bcf
-      - 4Mohsen-f0941ef7c6
 rules:
   - MATCH,Proxy

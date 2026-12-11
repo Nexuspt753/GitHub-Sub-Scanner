@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Mohsen-a7f75c2706
+    server: 48.103.141.23
+    port: 443
+    uuid: 122153a9-76e6-459e-a41c-415406cd9505
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 48.103.141.23
+    reality-opts:
+      public-key: _jUsh1nhmRzSt51GOSIdkDpS9vgH-pKVfLC_--V0k3c
+      short-id: efdd4e2f7510d814
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Jadi-a282a66707
     server: 48.103.141.97
     port: 443
@@ -19,6 +33,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-a7f75c2706
       - 4Jadi-a282a66707
   - name: Auto
     type: url-test
@@ -26,6 +41,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-a7f75c2706
       - 4Jadi-a282a66707
 rules:
   - MATCH,Proxy

@@ -1,29 +1,50 @@
 proxies:
   - type: vless
-    name: 4Nika-3be2f5fbfc
-    server: 194.58.95.65
-    port: 443
-    uuid: 955d8dc7-5e3b-40ac-b2bb-bd8aa20fc7e6
+    name: 4Kian-0c9084942a
+    server: 151.248.116.172
+    port: 4053
+    uuid: 96544c2f-2199-4cf2-bffc-df7e0105051e
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: hohol.nodexphere.net
+    servername: dzen.ru
     reality-opts:
-      public-key: SnoafrsbeHFuYj-qQsTDjBhy1eBQB7J7Q9HAZQSMgHY
-    flow: xtls-rprx-vision
+      public-key: n6_DOqb7eFbKW-fCiy4slU072LLdyF710Xgm2c0ioT8
+      short-id: c9feee60
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Sarina-6798f8e4c7
+    server: 151.248.116.172
+    port: 9448
+    uuid: e619af60-043e-4636-878e-0add35e36791
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: dzen.ru
+    reality-opts:
+      public-key: FQHucknbcDZArmJcsWHS8FEeVxooGL2jCRgf1yYK-ik
+      short-id: 7062de7476118c96
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-3be2f5fbfc
+      - 4Kian-0c9084942a
+      - 4Sarina-6798f8e4c7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-3be2f5fbfc
+      - 4Kian-0c9084942a
+      - 4Sarina-6798f8e4c7
 rules:
   - MATCH,Proxy

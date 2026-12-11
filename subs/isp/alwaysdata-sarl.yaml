@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Kian-77958e5c99
+    server: 185.31.40.28
+    port: 443
+    uuid: 5efabea4-f6d4-91fd-b8f0-17e004c89c60
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: proxy999.alwaysdata.net
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /node/5efabea4
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: proxy999.alwaysdata.net
+  - type: vless
     name: 4Jadi-5a029697a1
     server: proxy999.alwaysdata.net
     port: 443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Kian-77958e5c99
       - 4Jadi-5a029697a1
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-77958e5c99
       - 4Jadi-5a029697a1
 rules:
   - MATCH,Proxy

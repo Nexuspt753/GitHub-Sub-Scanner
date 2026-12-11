@@ -1,12 +1,5 @@
 proxies:
   - type: hysteria2
-    name: 4Sarina-65e9fefe7d
-    server: 2.26.6.2
-    port: 443
-    password: 96c05d38-f509-4968-8970-4a11918983ec
-    sni: pl.alderfield.apruxdomain.xyz
-    skip-cert-verify: true
-  - type: hysteria2
     name: 4Kian-6519616004
     server: pl.alderfield.apruxdomain.xyz
     port: 443
@@ -14,69 +7,13 @@ proxies:
     sni: pl.alderfield.apruxdomain.xyz
     skip-cert-verify: true
   - type: vless
-    name: 4Sarina-83bd6bee89
-    server: 177.3.211.13
-    port: 7443
-    uuid: 5900dd04-09b0-418f-ac45-1908ea4b7a49
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: twitch.tv
-    reality-opts:
-      public-key: kzhPwgKmXTIwn9kd3tMnqYnfUAVGmybuXgkRFktcrjE
-      short-id: 2eed55aa231b90bd
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Jadi-8c1acb0959
-    server: 177.3.211.15
-    port: 7443
-    uuid: 5900dd04-09b0-418f-ac45-1908ea4b7a49
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: twitch.tv
-    reality-opts:
-      public-key: kzhPwgKmXTIwn9kd3tMnqYnfUAVGmybuXgkRFktcrjE
-      short-id: 2eed55aa231b90bd
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Nika-fd42d1a9fc
-    server: 177.3.211.16
-    port: 7443
-    uuid: 5900dd04-09b0-418f-ac45-1908ea4b7a49
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: twitch.tv
-    reality-opts:
-      public-key: kzhPwgKmXTIwn9kd3tMnqYnfUAVGmybuXgkRFktcrjE
-      short-id: 2eed55aa231b90bd
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Nika-9f1e6121db
-    server: 177.3.211.18
-    port: 7443
-    uuid: 5900dd04-09b0-418f-ac45-1908ea4b7a49
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: twitch.tv
-    reality-opts:
-      public-key: kzhPwgKmXTIwn9kd3tMnqYnfUAVGmybuXgkRFktcrjE
-      short-id: 2eed55aa231b90bd
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Nika-0d75104199
+    name: 4Sarina-fcf67664d1
     server: pl.alderfield.apruxdomain.xyz
     port: 8443
     uuid: 697becba-665a-4d3b-9bc3-984599dd2d5c
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: chrome
     servername: chatgpt.com
     reality-opts:
       public-key: Umqbg3f1qFqMxff2QtGUdZ5EyV_uEJ79hVmgR5v_wzE
@@ -84,30 +21,52 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Nika-01fd6011eb
+    server: 177.3.211.13
+    port: 7443
+    uuid: de02bfef-0033-45f7-88a9-80528bc3d826
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: twitch.tv
+    reality-opts:
+      public-key: kzhPwgKmXTIwn9kd3tMnqYnfUAVGmybuXgkRFktcrjE
+      short-id: 2eed55aa231b90bd
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-43677c5bc7
+    server: 177.3.211.15
+    port: 7443
+    uuid: de02bfef-0033-45f7-88a9-80528bc3d826
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: twitch.tv
+    reality-opts:
+      public-key: kzhPwgKmXTIwn9kd3tMnqYnfUAVGmybuXgkRFktcrjE
+      short-id: 2eed55aa231b90bd
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-65e9fefe7d
       - 4Kian-6519616004
-      - 4Sarina-83bd6bee89
-      - 4Jadi-8c1acb0959
-      - 4Nika-fd42d1a9fc
-      - 4Nika-9f1e6121db
-      - 4Nika-0d75104199
+      - 4Sarina-fcf67664d1
+      - 4Nika-01fd6011eb
+      - 4Nika-43677c5bc7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-65e9fefe7d
       - 4Kian-6519616004
-      - 4Sarina-83bd6bee89
-      - 4Jadi-8c1acb0959
-      - 4Nika-fd42d1a9fc
-      - 4Nika-9f1e6121db
-      - 4Nika-0d75104199
+      - 4Sarina-fcf67664d1
+      - 4Nika-01fd6011eb
+      - 4Nika-43677c5bc7
 rules:
   - MATCH,Proxy

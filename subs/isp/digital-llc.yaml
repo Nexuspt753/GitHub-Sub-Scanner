@@ -1,4 +1,11 @@
 proxies:
+  - type: ss
+    name: 4Kian-5a8b528ce7
+    server: 216.172.144.199
+    port: 40643
+    cipher: chacha20-ietf-poly1305
+    password: Xd4G9xn7AgT88msCYC9MZfavMUqd3dWFNAvswi6KfaD9YcexptMbPn4cSECEMzDgvAMomAWJHyweqJer99ssMVYGH6TK8k4c
+    udp: true
   - type: trojan
     name: 4FreeIran-a1cffca0ef
     server: 104.253.175.99
@@ -13,34 +20,20 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4Nika-7545457916
-    server: 104.253.74.205
-    port: 65446
-    uuid: e189e9eb-4c3d-4847-b8c4-58110b641441
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: franceinfinland.stopurban.ru
-    reality-opts:
-      public-key: DsfspCk01QFdhI8uhnDzkZcJAird7QVtEM4pIXIEACY
-      short-id: 0d1a9c105fc36a60
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Kian-5a8b528ce7
       - 4FreeIran-a1cffca0ef
-      - 4Nika-7545457916
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-5a8b528ce7
       - 4FreeIran-a1cffca0ef
-      - 4Nika-7545457916
 rules:
   - MATCH,Proxy

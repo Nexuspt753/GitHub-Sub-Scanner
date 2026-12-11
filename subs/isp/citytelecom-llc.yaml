@@ -1,5 +1,23 @@
 proxies:
   - type: vless
+    name: 4Mohsen-b1f6209370
+    server: 185.229.9.157
+    port: 444
+    uuid: 0de87d0c-02f9-5f14-a9ea-7867035e09dc
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: willowjournal.gazette.help
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /white25-fresh-ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: willowjournal.gazette.help
+  - type: vless
     name: 4FreeIran-7a33ae5298
     server: 179.253.173.85
     port: 443
@@ -17,6 +35,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-b1f6209370
       - 4FreeIran-7a33ae5298
   - name: Auto
     type: url-test
@@ -24,6 +43,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-b1f6209370
       - 4FreeIran-7a33ae5298
 rules:
   - MATCH,Proxy

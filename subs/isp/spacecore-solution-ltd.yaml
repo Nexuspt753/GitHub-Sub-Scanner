@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Kian-f67a189ec9
+    server: 94.156.117.115
+    port: 8443
+    uuid: a23ac1b5-6644-4140-901f-bb5b2d509578
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: www.google.com
+    reality-opts:
+      public-key: UgBNdBS7YfeljIxXEoYkvEysQ-_s0yxDWwmiCIQAeVY
+      short-id: 47a57c
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Jadi-ed3f818dc3
     server: 94.156.117.24
     port: 8443
@@ -18,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Kian-f67a189ec9
       - 4Jadi-ed3f818dc3
   - name: Auto
     type: url-test
@@ -25,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-f67a189ec9
       - 4Jadi-ed3f818dc3
 rules:
   - MATCH,Proxy

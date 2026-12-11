@@ -1,32 +1,26 @@
 proxies:
-  - type: vless
-    name: 4Sarina-e478b15641
-    server: 45.142.44.199
-    port: 443
-    uuid: 58e22afd-bf74-4736-984d-63a8ca03d7f0
-    udp: true
-    tls: true
-    client-fingerprint: edge
-    servername: accessfooter.cleanfoodshop.org
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /media/ws/
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: accessfooter.cleanfoodshop.org
+  - type: hysteria2
+    name: 4Jadi-66f720cfd2
+    server: 185.72.147.157
+    port: 59243
+    password: 811cac849f6f876012d1e67049a16e7c3e24c4cd3d8ec4ca3372b2af7cf61236
+    sni: www.apple.com
+    skip-cert-verify: true
+    obfs: salamander
+    obfs-password: 2e913812db3a29fb1a44f27ea466c3ec
+    fingerprint: 27c48ed37e08e0db38f89bf6d7319c18fbe20c5aaeef1f42355cb2b2bbd07286
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-e478b15641
+      - 4Jadi-66f720cfd2
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-e478b15641
+      - 4Jadi-66f720cfd2
 rules:
   - MATCH,Proxy

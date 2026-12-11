@@ -1,12 +1,30 @@
 proxies:
   - type: vless
-    name: hex_proxy
-    server: fr1.hys.braidx.tech
+    name: 4Kian-c71d5d7054
+    server: 194.76.146.25
+    port: 443
+    uuid: 92e8d9dc-8e3b-4f81-a278-d18c6bf1b962
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: app-base-njw3ky.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /ws?ip=194.76.146.25:443fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: app-base-njw3ky.pages.dev
+  - type: vless
+    name: 4Jadi-ce8ea0f5af
+    server: 5.180.145.32
     port: 2443
     uuid: 9f0831c9-913f-42b4-aa6b-fe0cd728a152
     udp: true
     tls: true
-    client-fingerprint: chrome
+    client-fingerprint: firefox
     servername: fr1.hys.braidx.tech
     reality-opts:
       public-key: GIdUDm_mdepVu66icsn97L4ZTe5DAIMY7LMDHFLDi28
@@ -28,20 +46,6 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Nika-eb275079c0
-    server: 194.76.147.247
-    port: 443
-    uuid: bae774e3-6813-41d2-8946-6e708bfa0a47
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: fr-ufo.maxleshax.icu
-    reality-opts:
-      public-key: bpfkkYZz8a9UYFJbn_YXgBoJL9egwyxHiqznMpXyPT8
-      short-id: 71c5a02053cc07ed
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4Nika-4a73c54791
     server: 194.76.147.247
     port: 443
@@ -60,9 +64,9 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - hex_proxy
+      - 4Kian-c71d5d7054
+      - 4Jadi-ce8ea0f5af
       - 4Nika-971bf16598
-      - 4Nika-eb275079c0
       - 4Nika-4a73c54791
   - name: Auto
     type: url-test
@@ -70,9 +74,9 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - hex_proxy
+      - 4Kian-c71d5d7054
+      - 4Jadi-ce8ea0f5af
       - 4Nika-971bf16598
-      - 4Nika-eb275079c0
       - 4Nika-4a73c54791
 rules:
   - MATCH,Proxy

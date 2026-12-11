@@ -1,30 +1,32 @@
 proxies:
-  - type: vless
-    name: 4FreeIran-30369ccc86
-    server: 2.56.207.123
+  - type: hysteria2
+    name: 4Mohsen-ab44425da0
+    server: 91.198.109.130
     port: 443
-    uuid: ba373a70-295f-482d-a471-8bc17b54e23b
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: ironlark.xyz
-    reality-opts:
-      public-key: pR39Vv5qhk8r6akOicoy6mMs4-ppSWUez8MyAXG7wwQ
-      short-id: 27350908de933e09
-    flow: xtls-rprx-vision
-    xudp: true
+    password: 75bbb4e6-5dae-4c97-afd2-a2d8681b380a
+    sni: evn1.xnodestream.com
+  - type: hysteria2
+    name: 4Mohsen-be3e252b67
+    server: evn1.xnodestream.com
+    port: 443
+    password: 75bbb4e6-5dae-4c97-afd2-a2d8681b380a
+    sni: evn1.xnodestream.com
+    alpn:
+      - h3
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-30369ccc86
+      - 4Mohsen-ab44425da0
+      - 4Mohsen-be3e252b67
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-30369ccc86
+      - 4Mohsen-ab44425da0
+      - 4Mohsen-be3e252b67
 rules:
   - MATCH,Proxy
