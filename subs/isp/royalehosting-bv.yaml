@@ -1,67 +1,16 @@
 proxies:
   - type: vless
-    name: Telegram
-    server: mail.stargazing.wiki
+    name: 4Kian-08a082ea01
+    server: 45.137.198.132
     port: 443
-    uuid: 106a7dd1-8701-4016-82fb-eb75226390ff
+    uuid: 0adc96f2-2976-4555-bf89-3b537faa37a5
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: mail.stargazing.wiki
+    client-fingerprint: qq
+    servername: basket.routelane.site
     reality-opts:
-      public-key: 22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: Capoit
-    server: mail.stargazing.wiki
-    port: 443
-    uuid: 106a7dd1-8701-4016-82fb-eb75226390ff
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: mail.stargazing.wiki
-    reality-opts:
-      public-key: 22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: proxy_online_net
-    server: mail.stargazing.wiki
-    port: 443
-    uuid: 106a7dd1-8701-4016-82fb-eb75226390ff
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: mail.stargazing.wiki
-    reality-opts:
-      public-key: 22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: Telegram-01
-    server: mail.stargazing.wiki
-    port: 443
-    uuid: 106a7dd1-8701-4016-82fb-eb75226390ff
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: mail.stargazing.wiki
-    reality-opts:
-      public-key: 22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4FreeIran-b0780f0448
-    server: 45.141.202.52
-    port: 443
-    uuid: 106a7dd1-8701-4016-82fb-eb75226390ff
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: mail.stargazing.wiki
-    reality-opts:
-      public-key: 22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo
+      public-key: 7Qp7VY-swtuId9eQPFDBD_xCu5msseMRpQv-3KDYa2U
+      short-id: d651ede87442b6a8
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
@@ -76,6 +25,22 @@ proxies:
     reality-opts:
       public-key: uRBP2B2RXktk9e40umPGSLWqvKwDhnPOq28mKX4ifks
       short-id: 7ac6d433de806822
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Nika-aa0f09b378
+    server: 89.248.65.113
+    port: 443
+    uuid: 566516f6-c548-437e-a536-99f8adde83b1
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: user1.appstop.link
+    reality-opts:
+      public-key: qwWVzpasDBoJmPK53Rw02cAdbY9ayCwkxA63oeMShQg
+      short-id: 2d1d83bf4df4964b
     xudp: true
     network: grpc
     grpc-opts:
@@ -95,30 +60,41 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Mohsen-a1948a3bfa
+    server: 185.227.252.204
+    port: 8080
+    uuid: b3c6fb30-1416-47fc-87a1-784aeb75b526
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - Telegram
-      - Capoit
-      - proxy_online_net
-      - Telegram-01
-      - 4FreeIran-b0780f0448
+      - 4Kian-08a082ea01
       - 4FreeIran-fa84942e27
+      - 4Nika-aa0f09b378
       - 4FreeIran-f6fbe9a42d
+      - 4Mohsen-a1948a3bfa
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Telegram
-      - Capoit
-      - proxy_online_net
-      - Telegram-01
-      - 4FreeIran-b0780f0448
+      - 4Kian-08a082ea01
       - 4FreeIran-fa84942e27
+      - 4Nika-aa0f09b378
       - 4FreeIran-f6fbe9a42d
+      - 4Mohsen-a1948a3bfa
 rules:
   - MATCH,Proxy

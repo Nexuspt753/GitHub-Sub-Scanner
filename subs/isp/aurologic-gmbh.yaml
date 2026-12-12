@@ -1,31 +1,65 @@
 proxies:
   - type: vless
-    name: 4FreeIran-d0592fb8e5
-    server: 152.89.244.77
+    name: 4Jadi-cde6e3af57
+    server: aurofihel.subv.ru
     port: 443
-    uuid: 1bd54a5b-75ae-461a-af2f-bef37e78fb83
+    uuid: 2441160e-3e57-0001-b893-7ae3eb175388
     udp: true
     tls: true
-    client-fingerprint: edge
-    servername: encoderviolet.bezl-self.co.uk
+    client-fingerprint: firefox
+    servername: sevastopol.su
+    reality-opts:
+      public-key: 1vSZjvhZO01oAEH3b7eebR1qF5dLU1Dq2E7xu8pwGSs
+      short-id: 428ef87fd47a3a32
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-70d1bf5846
+    server: latticegraph.stratos-fn.com
+    port: 443
+    uuid: a5158582-5a0a-4a42-abca-723b0e76f9a2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: latticegraph.stratos-fn.com
     xudp: true
     network: ws
     ws-opts:
       path: /media/ws/
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Nika-c2701d47a1
+    server: latticegraph.stratos-fn.com
+    port: 443
+    uuid: a5158582-5a0a-4a42-abca-723b0e76f9a2
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: latticegraph.stratos-fn.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /media/ws/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: latticegraph.stratos-fn.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-d0592fb8e5
+      - 4Jadi-cde6e3af57
+      - 4FreeIran-70d1bf5846
+      - 4Nika-c2701d47a1
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-d0592fb8e5
+      - 4Jadi-cde6e3af57
+      - 4FreeIran-70d1bf5846
+      - 4Nika-c2701d47a1
 rules:
   - MATCH,Proxy

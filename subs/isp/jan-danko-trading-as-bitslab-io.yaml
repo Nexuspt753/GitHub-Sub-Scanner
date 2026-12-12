@@ -1,0 +1,78 @@
+proxies:
+  - type: vless
+    name: 4Nika-0e8c2d2745
+    server: 192.144.78.193
+    port: 443
+    uuid: 0cc4d09c-1059-4699-bcae-093a355965ba
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: dipper-and-mabel.mult-fandom.ru
+    reality-opts:
+      public-key: Z-v1tBIQpFBfedRUOeHovEVL6Y22KmrBrDWY23cgtAI
+      short-id: 4bd5aa582ceabfdd
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-9d36353902
+    server: 192.144.78.193
+    port: 443
+    uuid: 489ba1e0-086a-4b3c-8e00-e4c84587205d
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: dipper-and-mabel.mult-fandom.ru
+    reality-opts:
+      public-key: Z-v1tBIQpFBfedRUOeHovEVL6Y22KmrBrDWY23cgtAI
+      short-id: 4bd5aa582ceabfdd
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-fb114dfe5d
+    server: 192.144.78.193
+    port: 443
+    uuid: 8b249611-ff4e-4fbd-95e4-26d850c33e3e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: dipper-and-mabel.mult-fandom.ru
+    reality-opts:
+      public-key: Z-v1tBIQpFBfedRUOeHovEVL6Y22KmrBrDWY23cgtAI
+      short-id: 40e6329a4170cdc0
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-e71dad5548
+    server: 192.144.78.193
+    port: 443
+    uuid: adeabc6d-c0ec-4e10-850f-385866d01091
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: dipper-and-mabel.mult-fandom.ru
+    reality-opts:
+      public-key: Z-v1tBIQpFBfedRUOeHovEVL6Y22KmrBrDWY23cgtAI
+      short-id: 4bd5aa582ceabfdd
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-0e8c2d2745
+      - 4Jadi-9d36353902
+      - 4Sarina-fb114dfe5d
+      - 4Mohsen-e71dad5548
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-0e8c2d2745
+      - 4Jadi-9d36353902
+      - 4Sarina-fb114dfe5d
+      - 4Mohsen-e71dad5548
+rules:
+  - MATCH,Proxy

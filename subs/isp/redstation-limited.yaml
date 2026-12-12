@@ -1,26 +1,29 @@
 proxies:
-  - type: vmess
-    name: 4Nika-c3ec06dd64
-    server: vpn.rezapanel.ir
-    port: 42970
-    uuid: 571d56be-1229-4280-b041-9c549dad03bd
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4Kian-c0d028aa68
+    server: 82.102.10.131
+    port: 8445
+    uuid: c4d352a6-5430-4257-ab43-45444f210b78
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.microsoft.com
+    reality-opts:
+      public-key: y2AdR-AYETSqAS-tSKEBfKvOPBe_ZOXSvij9ui6TDgg
+      short-id: 3885dbc5bed9faae
     xudp: true
-    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-c3ec06dd64
+      - 4Kian-c0d028aa68
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-c3ec06dd64
+      - 4Kian-c0d028aa68
 rules:
   - MATCH,Proxy

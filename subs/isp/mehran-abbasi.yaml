@@ -1,5 +1,12 @@
 proxies:
   - type: vless
+    name: vless
+    server: trk.apziin.ir
+    port: 8012
+    uuid: 8566d40b-bb83-44d1-a626-5fcc4b1c734f
+    udp: true
+    xudp: true
+  - type: vless
     name: 4Nika-5e4814d3b3
     server: de-pro.mobistora.ir
     port: 443
@@ -11,20 +18,6 @@ proxies:
     reality-opts:
       public-key: F3q_CP4Tw7d-v7-nrSk5kxPZSBeFLCM90GAxsB4nNmQ
       short-id: ebb7edbe3d80ca6a
-    xudp: true
-  - type: vless
-    name: 4Jadi-f51560c71c
-    server: fr.apziin.ir
-    port: 8015
-    uuid: 8566d40b-bb83-44d1-a626-5fcc4b1c734f
-    udp: true
-    xudp: true
-  - type: vless
-    name: 4Nika-a8c4835520
-    server: trk.apziin.ir
-    port: 8012
-    uuid: 8566d40b-bb83-44d1-a626-5fcc4b1c734f
-    udp: true
     xudp: true
   - type: vless
     name: 4Sarina-652b5ea63d
@@ -44,9 +37,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - vless
       - 4Nika-5e4814d3b3
-      - 4Jadi-f51560c71c
-      - 4Nika-a8c4835520
       - 4Sarina-652b5ea63d
   - name: Auto
     type: url-test
@@ -54,9 +46,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - vless
       - 4Nika-5e4814d3b3
-      - 4Jadi-f51560c71c
-      - 4Nika-a8c4835520
       - 4Sarina-652b5ea63d
 rules:
   - MATCH,Proxy

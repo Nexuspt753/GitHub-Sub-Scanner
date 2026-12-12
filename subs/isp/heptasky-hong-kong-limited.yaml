@@ -1,0 +1,23 @@
+proxies:
+  - type: ss
+    name: 4Mohsen-6a65416faa
+    server: zf-bgp.tunnel.dlidli.de
+    port: 23451
+    cipher: aes-128-gcm
+    password: 3f857999-dd70-4629-8dcd-34a56258f643
+    udp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-6a65416faa
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-6a65416faa
+rules:
+  - MATCH,Proxy

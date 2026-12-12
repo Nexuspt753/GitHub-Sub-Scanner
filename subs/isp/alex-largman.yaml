@@ -1,5 +1,20 @@
 proxies:
   - type: vless
+    name: FarazV2ray
+    server: 130.49.10.2
+    port: 8443
+    uuid: 09dd0c6e-2b84-3210-0efb-95942beee6bd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: res.cdn.office.net
+    reality-opts:
+      public-key: 4g8R0-Acc1LjppgvUopldH0Wg3JA2tPXvYB96aJnigo
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 4Kian-48c44f8cc8
     server: 130.49.10.2
     port: 8443
@@ -19,6 +34,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - FarazV2ray
       - 4Kian-48c44f8cc8
   - name: Auto
     type: url-test
@@ -26,6 +42,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - FarazV2ray
       - 4Kian-48c44f8cc8
 rules:
   - MATCH,Proxy

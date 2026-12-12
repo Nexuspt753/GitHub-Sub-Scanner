@@ -15,12 +15,29 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: tvvtvtv.pages.dev
+  - type: vless
+    name: 4FreeIran-ce604054b0
+    server: 76.13.218.192
+    port: 8443
+    uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: tvvtvtv.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: "%2F"
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: tvvtvtv.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4FreeIran-32d8969436
+      - 4FreeIran-ce604054b0
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -28,5 +45,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4FreeIran-32d8969436
+      - 4FreeIran-ce604054b0
 rules:
   - MATCH,Proxy

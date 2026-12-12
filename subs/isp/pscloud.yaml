@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Nika-0d6cf6272d
+    server: 80.247.206.204
+    port: 443
+    uuid: 0eba4fc1-c022-490c-996c-26cf394bc476
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: taiwinlanizter.rullerofthework.tattoo
+    reality-opts:
+      public-key: AQvd3i3V4g-Im7Oaq4xKGxWszTSXZLgsPPtiIlN_kRk
+      short-id: 01a71fb3926ba422
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-0d6cf6272d
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-0d6cf6272d
+rules:
+  - MATCH,Proxy

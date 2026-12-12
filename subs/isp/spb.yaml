@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Kian-48a30666cd
+    server: 185.228.74.217
+    port: 9096
+    uuid: 604d61ee-b3a2-4f87-ac55-92d088e1b33e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.starterapp.ru
+    reality-opts:
+      public-key: uWoKxXeFb0l5-mZnpGpoW9lCY4KmOeayGklp2WUNgxA
+      short-id: e535a583
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-48a30666cd
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-48a30666cd
+rules:
+  - MATCH,Proxy

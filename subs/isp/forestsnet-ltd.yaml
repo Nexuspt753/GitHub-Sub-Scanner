@@ -1,16 +1,30 @@
 proxies:
   - type: vless
-    name: 4Mohsen-0343b6fbcf
-    server: 88.210.62.185
+    name: VPsave
+    server: 45.155.70.50
     port: 443
-    uuid: 11ed6bf0-38aa-472d-8210-c040a958fa58
+    uuid: 3d49c5e0-4d0f-4e11-be67-48f77b708f5e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: one.dzen-de-1.com
+    reality-opts:
+      public-key: 9F7JxyyP-TNLt0dY2xOB0_34I8W0xXIpFY7rZ7-L0Gg
+      short-id: 0a6ba2716a409da6
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-98e995b96c
+    server: 45.155.70.50
+    port: 443
+    uuid: 2b422539-d2d0-4b19-88f5-2c0f89eab43c
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: cdn.nl2.video-hub.cloud
+    servername: one.dzen-de-1.com
     reality-opts:
-      public-key: xgjh4INLejIsR8DCnlOOKV9nK6fKIg1TtB5hhYfahhs
-      short-id: 81ea
+      public-key: 9F7JxyyP-TNLt0dY2xOB0_34I8W0xXIpFY7rZ7-L0Gg
+      short-id: 19aa22f681923dc8
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
@@ -27,68 +41,22 @@ proxies:
       short-id: 0a6ba2716a409da6
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: hex_proxy
-    server: 153.79.171.40
-    port: 443
-    uuid: 9f0831c9-913f-42b4-aa6b-fe0cd728a152
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: de2.hys.braidx.tech
-    reality-opts:
-      public-key: gMkxxxFo7F0gLBe93tRyfDKFSH0YlfTFPd7X-fHfJ1s
-      short-id: abcded1950c35dcc
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Sarina-1a4e7d7c09
-    server: 88.210.62.185
-    port: 443
-    uuid: 56af25b8-d3df-41ac-8f2c-e7c5caf771c2
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: cdn.nl2.video-hub.cloud
-    reality-opts:
-      public-key: xgjh4INLejIsR8DCnlOOKV9nK6fKIg1TtB5hhYfahhs
-      short-id: 81ea
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Nika-2470ee3b76
-    server: 153.79.171.40
-    port: 443
-    uuid: 9f0831c9-913f-42b4-aa6b-fe0cd728a152
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: de2.hys.braidx.tech
-    reality-opts:
-      public-key: gMkxxxFo7F0gLBe93tRyfDKFSH0YlfTFPd7X-fHfJ1s
-      short-id: abcded1950c35dcc
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-0343b6fbcf
+      - VPsave
+      - 4Mohsen-98e995b96c
       - 4FreeIran-d737ee20fd
-      - hex_proxy
-      - 4Sarina-1a4e7d7c09
-      - 4Nika-2470ee3b76
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-0343b6fbcf
+      - VPsave
+      - 4Mohsen-98e995b96c
       - 4FreeIran-d737ee20fd
-      - hex_proxy
-      - 4Sarina-1a4e7d7c09
-      - 4Nika-2470ee3b76
 rules:
   - MATCH,Proxy

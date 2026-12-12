@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Nika-94439dc17d
+    server: 80.79.122.164
+    port: 443
+    uuid: 04bceda2-98aa-4de4-bdf5-868773e552bb
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: cdn.external.exit50.eclipsecore.is
+    reality-opts:
+      public-key: 0kvrURiB4LuIXe2dK-fmFEoq8Eh26ShDBW93tBCWGVI
+      short-id: 9f53cfd553a727c7
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Sarina-ceaf992ce9
     server: 46.22.216.31
     port: 443
@@ -17,6 +31,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-94439dc17d
       - 4Sarina-ceaf992ce9
   - name: Auto
     type: url-test
@@ -24,6 +39,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-94439dc17d
       - 4Sarina-ceaf992ce9
 rules:
   - MATCH,Proxy

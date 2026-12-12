@@ -7,12 +7,22 @@ proxies:
     udp: true
     tls: true
     client-fingerprint: chrome
+  - type: trojan
+    name: 4Mohsen-912c286dc7
+    server: ja304.magiclampcloud.cn
+    port: 59443
+    password: 1c8c770339adb746416981873a96c423
+    udp: true
+    tls: true
+    sni: ja304.magiclampcloud.cn
+    client-fingerprint: chrome
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-6dcb787060
+      - 4Mohsen-912c286dc7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -20,5 +30,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-6dcb787060
+      - 4Mohsen-912c286dc7
 rules:
   - MATCH,Proxy

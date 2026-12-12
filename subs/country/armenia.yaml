@@ -1,36 +1,6 @@
 proxies:
-  - type: hysteria2
-    name: Yerevan · 4FreeIran-07d12124d4
-    server: 91.198.109.130
-    port: 443
-    password: 75bbb4e6-5dae-4c97-afd2-a2d8681b380a
-    sni: evn1.xnodestream.com
-    alpn:
-      - h3
-  - type: hysteria2
-    name: Yerevan · 4Mohsen-be3e252b67
-    server: evn1.xnodestream.com
-    port: 443
-    password: 75bbb4e6-5dae-4c97-afd2-a2d8681b380a
-    sni: evn1.xnodestream.com
-    alpn:
-      - h3
   - type: vless
-    name: Yerevan · 4Kian-3c3e672e80
-    server: adw.dovmav.ir
-    port: 8080
-    uuid: 5af36049-9035-e0ff-2068-fe92987e5b17
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: graphs.4cdn.de
-    reality-opts:
-      public-key: VWvCT973Kwpyvyv1Lt0OvobOQOl6I3QAPRHx4xheSis
-      short-id: 9aedd2b94769
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: Yerevan · 4Nika-2e31176fd9
+    name: Yerevan · 4Nika-75d7d6d949
     server: 88.218.92.157
     port: 8443
     uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
@@ -45,24 +15,36 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: v2n4.11676767.xyz
+  - type: vless
+    name: Yerevan · 4Jadi-47756adb04
+    server: 77.91.68.117
+    port: 443
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: cf-1rm.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: cf-1rm.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - Yerevan · 4FreeIran-07d12124d4
-      - Yerevan · 4Mohsen-be3e252b67
-      - Yerevan · 4Kian-3c3e672e80
-      - Yerevan · 4Nika-2e31176fd9
+      - Yerevan · 4Nika-75d7d6d949
+      - Yerevan · 4Jadi-47756adb04
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Yerevan · 4FreeIran-07d12124d4
-      - Yerevan · 4Mohsen-be3e252b67
-      - Yerevan · 4Kian-3c3e672e80
-      - Yerevan · 4Nika-2e31176fd9
+      - Yerevan · 4Nika-75d7d6d949
+      - Yerevan · 4Jadi-47756adb04
 rules:
   - MATCH,Proxy

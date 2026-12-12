@@ -14,13 +14,6 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Nika-0475e043e5
-    server: 178.172.227.124
-    port: 10443
-    uuid: 1af36694-b548-4b18-89a0-bc076eab4ed7
-    udp: true
-    xudp: true
-  - type: vless
     name: 4Nika-32a38b93be
     server: 178.172.227.124
     port: 10444
@@ -34,19 +27,6 @@ proxies:
       short-id: 8debcf36f1cc69ff
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Jadi-d1efe1a12e
-    server: 178.172.227.124
-    port: 14430
-    uuid: 1af36694-b548-4b18-89a0-bc076eab4ed7
-    udp: true
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: 178.172.227.124
   - type: vless
     name: 4Mohsen-2f37279511
     server: 95.128.71.79
@@ -88,18 +68,30 @@ proxies:
       short-id: 8debcf36f1cc69ff
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-0db0b7dbb2
+    server: 178.172.227.228
+    port: 14430
+    uuid: b6e5dc56-836f-48c1-9163-b0b0b43b647d
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 178.172.227.228
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - i10VPN³
-      - 4Nika-0475e043e5
       - 4Nika-32a38b93be
-      - 4Jadi-d1efe1a12e
       - 4Mohsen-2f37279511
       - 4Jadi-9ed9ce67c6
       - 4Mohsen-38dc1553b0
+      - 4Jadi-0db0b7dbb2
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -107,11 +99,10 @@ proxy-groups:
     tolerance: 100
     proxies:
       - i10VPN³
-      - 4Nika-0475e043e5
       - 4Nika-32a38b93be
-      - 4Jadi-d1efe1a12e
       - 4Mohsen-2f37279511
       - 4Jadi-9ed9ce67c6
       - 4Mohsen-38dc1553b0
+      - 4Jadi-0db0b7dbb2
 rules:
   - MATCH,Proxy

@@ -1,10 +1,29 @@
 proxies:
   - type: vless
-    name: 4Kian-04a1c2c2b0
+    name: vless
     server: rsvnor.jz0ntuaiib.h1cloud.lol
     port: 443
     uuid: 687393f3-e3fb-4f25-a4d8-325697bf3d5f
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    xudp: true
+  - type: vless
+    name: VPsave
+    server: 89.223.7.251
+    port: 2053
+    uuid: ef2dddef-631b-4c3d-94db-71f69465e674
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: strm.yandex.net
+    reality-opts:
+      public-key: zainb9IJdm06lF0R_iXm7jJS-d93UI3NSO8xHbhrCiE
+      short-id: 2cba5882b6a81b07
+    flow: xtls-rprx-vision
     xudp: true
   - type: vless
     name: 4Sarina-2a701d50c8
@@ -25,7 +44,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Kian-04a1c2c2b0
+      - vless
+      - VPsave
       - 4Sarina-2a701d50c8
   - name: Auto
     type: url-test
@@ -33,7 +53,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-04a1c2c2b0
+      - vless
+      - VPsave
       - 4Sarina-2a701d50c8
 rules:
   - MATCH,Proxy

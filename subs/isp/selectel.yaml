@@ -1,32 +1,46 @@
 proxies:
   - type: vless
-    name: 4FreeIran-eebfd47042
-    server: 020684g.us3.nodegate.club
+    name: ConfigV2RayNG
+    server: 37.228.117.66
     port: 443
-    uuid: 2da4ad05-f029-43a1-927c-fa50b817f2b5
+    uuid: 188f83ee-2c07-410e-b4fa-186cd4e85c19
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: 020684g.us3.nodegate.club
+    client-fingerprint: chrome
+    servername: city-notes.ru
     reality-opts:
-      public-key: CgkhG28lA0ZMQcAXyPZKihXGGdQHCWnze0JBNnI193o
-      short-id: 49fc8f7b5d9f71ad
+      public-key: ElHk6nPKYHoqOKpCjhat3QemQQj-0M1fkPkqlvhd8yE
+      short-id: 0ce2fa2646efd228
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+  - type: vless
+    name: 4Mohsen-88e20dc5ca
+    server: 37.228.117.66
+    port: 443
+    uuid: 188f83ee-2c07-410e-b4fa-186cd4e85c19
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: city-notes.ru
+    reality-opts:
+      public-key: ElHk6nPKYHoqOKpCjhat3QemQQj-0M1fkPkqlvhd8yE
+      short-id: 0ce2fa2646efd228
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-eebfd47042
+      - ConfigV2RayNG
+      - 4Mohsen-88e20dc5ca
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-eebfd47042
+      - ConfigV2RayNG
+      - 4Mohsen-88e20dc5ca
 rules:
   - MATCH,Proxy

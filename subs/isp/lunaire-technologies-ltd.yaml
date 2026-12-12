@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Kian-5c33c9a410
+    server: 179.236.129.29
+    port: 2083
+    uuid: 33bcb03d-43fb-4c43-bf7a-de7a04abe5a3
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: tisbgmm6.qrtagger.com
+    reality-opts:
+      public-key: Qf6ZltSLCPLz8MzvkRro24-M7i_Vpd7GmBnamWivBnc
+      short-id: fbc5b3539bdc5469
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-5c33c9a410
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-5c33c9a410
+rules:
+  - MATCH,Proxy

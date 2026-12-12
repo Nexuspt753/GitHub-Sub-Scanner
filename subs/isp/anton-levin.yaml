@@ -1,5 +1,30 @@
 proxies:
   - type: vless
+    name: vless
+    server: 194.146.223.27
+    port: 443
+    uuid: 40af2e3c-2db0-45fe-9612-f05a76b1cafd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
+  - type: vless
+    name: VPsave
+    server: 2.26.133.250
+    port: 443
+    uuid: ceb0ae99-d8ac-4d93-9fb3-8aeb7770515e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: ws-fi.myspctr.ru
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /api/v2/stream
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: ws-fi.myspctr.ru
+  - type: vless
     name: 4Mohsen-68951b1398
     server: 217.177.45.31
     port: 443
@@ -66,6 +91,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - vless
+      - VPsave
       - 4Mohsen-68951b1398
       - 4Nika-7ccf8a5d7d
       - 4Mohsen-8f3f9a710f
@@ -76,6 +103,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - vless
+      - VPsave
       - 4Mohsen-68951b1398
       - 4Nika-7ccf8a5d7d
       - 4Mohsen-8f3f9a710f

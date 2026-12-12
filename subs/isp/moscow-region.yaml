@@ -1,10 +1,41 @@
 proxies:
   - type: hysteria2
-    name: 4Kian-ec2547921f
+    name: 4Mohsen-cd3892999a
     server: 168.113.142.28
     port: 443
     password: fe46a700-2331-4940-9b05-21c9d5ae87b1
     sni: nl.chick-chirik.com
+    skip-cert-verify: true
+  - type: hysteria2
+    name: 4FreeIran-a432c02641
+    server: 168.113.142.28
+    port: 443
+    password: fe46a700-2331-4940-9b05-21c9d5ae87b1
+    sni: nl.chick-chirik.com
+  - type: hysteria2
+    name: 4Sarina-4dce7e0a70
+    server: ee.chick-chirik.com
+    port: 443
+    password: fe46a700-2331-4940-9b05-21c9d5ae87b1
+    sni: nl.chick-chirik.com
+    skip-cert-verify: true
+  - type: vless
+    name: VPsave
+    server: 168.113.137.79
+    port: 443
+    uuid: 3e58f3a5-aac5-44a9-8187-ef13de47d5e7
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: ledger79.illustrates.help
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /api/ledger/v79-nl
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
     name: 4Sarina-816d4dc8ad
     server: 168.113.137.79
@@ -23,33 +54,22 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
-    name: 4Kian-f55daeeccc
-    server: 168.113.142.150
+    name: 4FreeIran-63add7dab5
+    server: ledger79.illustrates.help
     port: 443
-    uuid: 5bcd3150-2656-4e80-8c30-a993465a0281
+    uuid: 3e58f3a5-aac5-44a9-8187-ef13de47d5e7
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: rsk1.betust.net
-    reality-opts:
-      public-key: bJo9TFjJf_hexjP9SQnNpgeNz3mpxyqpwWy4Sif_v2I
-      short-id: ef5d4ad5
-    flow: xtls-rprx-vision
+    alpn:
+      - http/1.1
+    servername: ledger79.illustrates.help
     xudp: true
-  - type: vless
-    name: 4Sarina-8b0e16be11
-    server: rsk1.betust.net
-    port: 443
-    uuid: 5bcd3150-2656-4e80-8c30-a993465a0281
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: rsk1.betust.net
-    reality-opts:
-      public-key: bJo9TFjJf_hexjP9SQnNpgeNz3mpxyqpwWy4Sif_v2I
-      short-id: ef5d4ad5
-    flow: xtls-rprx-vision
-    xudp: true
+    network: ws
+    ws-opts:
+      path: /api/ledger/v79-de
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
     name: 4Mohsen-ba8e9f4303
     server: 168.113.142.110
@@ -65,41 +85,46 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Sarina-1f0a791a1f
-    server: 168.113.142.137
+    name: 4Jadi-ae16850793
+    server: 168.113.140.19
     port: 443
-    uuid: d6f86ea2-e932-1b5d-aa54-e5203d42c173
+    uuid: c12e8e70-410d-4fb5-9409-b0068b8999f4
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: charts.larchstatic.com
-    reality-opts:
-      public-key: pI3tt1STrFmME-DWvLyRNkv1cOMvhjvZivgUUVb0uHw
-      short-id: 165001f96060b6bd
-    flow: xtls-rprx-vision
+    client-fingerprint: firefox
+    alpn:
+      - h2
+    servername: cdn.juk.su
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-ec2547921f
+      - 4Mohsen-cd3892999a
+      - 4FreeIran-a432c02641
+      - 4Sarina-4dce7e0a70
+      - VPsave
       - 4Sarina-816d4dc8ad
-      - 4Kian-f55daeeccc
-      - 4Sarina-8b0e16be11
+      - 4FreeIran-63add7dab5
       - 4Mohsen-ba8e9f4303
-      - 4Sarina-1f0a791a1f
+      - 4Jadi-ae16850793
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-ec2547921f
+      - 4Mohsen-cd3892999a
+      - 4FreeIran-a432c02641
+      - 4Sarina-4dce7e0a70
+      - VPsave
       - 4Sarina-816d4dc8ad
-      - 4Kian-f55daeeccc
-      - 4Sarina-8b0e16be11
+      - 4FreeIran-63add7dab5
       - 4Mohsen-ba8e9f4303
-      - 4Sarina-1f0a791a1f
+      - 4Jadi-ae16850793
 rules:
   - MATCH,Proxy

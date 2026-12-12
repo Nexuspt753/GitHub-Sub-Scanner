@@ -1,21 +1,5 @@
 proxies:
   - type: vless
-    name: 4Nika-bec5becf06
-    server: 212.192.14.70
-    port: 7443
-    uuid: c45deb3c-18a7-4fbd-849c-525503c0e2a0
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: ibm.com
-    reality-opts:
-      public-key: yah9c4-NRe5ZS6Zc_orshFNggIWeErGE0ZwYsJae5GI
-      short-id: 9c0cb03c
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
     name: 4Nika-07e2ddedbb
     server: ru1.japancase.site
     port: 443
@@ -43,50 +27,20 @@ proxies:
       short-id: 5b555442d5975d6b
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Jadi-1cddb2ddac
-    server: ru1.japancase.site
-    port: 443
-    uuid: db80088c-32a1-4cb8-a907-0f3cb7844152
-    udp: true
-    tls: true
-    client-fingerprint: edge
-    servername: ru1.japancase.site
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Kian-7261a6149d
-    server: 147.45.48.4
-    port: 8457
-    uuid: db8494dd-389e-4bda-985a-14f79ccabe79
-    udp: true
-    tls: true
-    client-fingerprint: qq
-    servername: browser.yandex.com
-    reality-opts:
-      public-key: U_YTB9NDjCJgw3-JCxDh69zVDs0yHwogQ7Fj746NxFw
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-bec5becf06
       - 4Nika-07e2ddedbb
       - 4Jadi-6e84cb7166
-      - 4Jadi-1cddb2ddac
-      - 4Kian-7261a6149d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-bec5becf06
       - 4Nika-07e2ddedbb
       - 4Jadi-6e84cb7166
-      - 4Jadi-1cddb2ddac
-      - 4Kian-7261a6149d
 rules:
   - MATCH,Proxy

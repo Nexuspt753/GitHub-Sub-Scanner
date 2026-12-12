@@ -1,6 +1,6 @@
 proxies:
   - type: vless
-    name: 4Kian-ff2a1f18d9
+    name: 4Nika-b1cab9c736
     server: 193.233.252.113
     port: 443
     uuid: 35b980c0-5661-4600-9dea-6cffa4d5745c
@@ -13,6 +13,21 @@ proxies:
       short-id: e632bdae512b4ccc
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: VPsave
+    server: 185.99.96.22
+    port: 443
+    uuid: cc82e6b1-0ac0-0002-9a3a-4e3627bd4340
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: plugintile.videostockmarket.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /media/ws/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
     name: 4Jadi-8067bbef55
     server: 185.99.96.22
@@ -43,40 +58,24 @@ proxies:
       path: /media/ws/
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4FreeIran-ba6b097cfe
-    server: ProxyIP.SE.CMLiussss.net
-    port: 443
-    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: aiyawoqushangtoule.dpdns.org
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /pyip=ProxyIP.SE.CMLiussss.net
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: aiyawoqushangtoule.dpdns.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-ff2a1f18d9
+      - 4Nika-b1cab9c736
+      - VPsave
       - 4Jadi-8067bbef55
       - 4Mohsen-36cea3dd63
-      - 4FreeIran-ba6b097cfe
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-ff2a1f18d9
+      - 4Nika-b1cab9c736
+      - VPsave
       - 4Jadi-8067bbef55
       - 4Mohsen-36cea3dd63
-      - 4FreeIran-ba6b097cfe
 rules:
   - MATCH,Proxy

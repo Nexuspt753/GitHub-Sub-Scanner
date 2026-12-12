@@ -1,21 +1,5 @@
 proxies:
   - type: vless
-    name: 4Sarina-708530deb1
-    server: 195.3.223.111
-    port: 8443
-    uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: tvvtvtv.pages.dev
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: tvvtvtv.pages.dev
-  - type: vless
     name: 4Jadi-503e5a7703
     server: 80.47.11.117
     port: 443
@@ -26,20 +10,6 @@ proxies:
     servername: mev.pixel-static.com
     reality-opts:
       public-key: tZ4hTkNH78ptRt0lZQURE6Fxf4zT8Bln89Nu1c3gQRM
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Kian-2535c6bec2
-    server: 31.77.75.78
-    port: 49184
-    uuid: 55eb34d8-5d1a-4417-9ef8-93d7afdbf721
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: 31.77.75.78.sslip.io
-    reality-opts:
-      public-key: UjcoHYqMPTvSH_fqVilcb9_dOfTRBJxlPMRmyVyq6kM
-      short-id: b4
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
@@ -59,17 +29,46 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: 4Mohsen-8cf86f913a
-    server: 80.47.18.60
+    name: 4Kian-3ab5fe364d
+    server: 80.47.19.89
     port: 443
-    uuid: e0643422-1e6e-4182-993e-de9b4c78e736
+    uuid: 8124b4d7-2bab-4588-adae-3542c76bef36
     udp: true
     tls: true
     client-fingerprint: edge
-    servername: fedtuna.ai
+    servername: auth.chipodedik.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Kian-ca3def4e57
+    server: auth.chipodedik.com
+    port: 443
+    uuid: 8124b4d7-2bab-4588-adae-3542c76bef36
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - h2
+      - http/1.1
+    servername: auth.chipodedik.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Jadi-9efcd8496e
+    server: pol.whitelistbot.online
+    port: 443
+    uuid: 990af5de-cd65-4014-b21a-9b232e652518
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: pol.whitelistbot.online
     reality-opts:
-      public-key: 0KDql59THS-DXg30wMR0QGgFB6rXARDhr8WoWyfVA2M
-      short-id: 6f0091ebe3029ebb
+      public-key: 49cgUA2sNGz1QBjZgcxqHdcyaMVtcBCGg7fYpPd9rjU
+      short-id: e874d3e2783235c8
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -77,21 +76,21 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Sarina-708530deb1
       - 4Jadi-503e5a7703
-      - 4Kian-2535c6bec2
       - 4FreeIran-702fcfc079
-      - 4Mohsen-8cf86f913a
+      - 4Kian-3ab5fe364d
+      - 4Kian-ca3def4e57
+      - 4Jadi-9efcd8496e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-708530deb1
       - 4Jadi-503e5a7703
-      - 4Kian-2535c6bec2
       - 4FreeIran-702fcfc079
-      - 4Mohsen-8cf86f913a
+      - 4Kian-3ab5fe364d
+      - 4Kian-ca3def4e57
+      - 4Jadi-9efcd8496e
 rules:
   - MATCH,Proxy
