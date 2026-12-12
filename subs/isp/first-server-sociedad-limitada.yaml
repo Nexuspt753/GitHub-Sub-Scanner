@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Jadi-4cbcebd14a
+    server: 83.147.242.230
+    port: 443
+    uuid: c0e61190-d8be-49e5-ac13-d8b321110774
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: h8wfq9h89fqwhq8wf9.datahubfiles.com
+    reality-opts:
+      public-key: mg2URd06-rc-sNNFMNjJDtihZS8mKWMkEjvBsIw_1hA
+      short-id: 496ec87bcb686a66
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Jadi-32441a0fc9
     server: h8wfq9h89fqwhq8wf9.datahubfiles.com
     port: 443
@@ -48,61 +62,24 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: renderer-stream-2-62.mirra.now
-  - type: vmess
-    name: 4FreeIran-ce6e3f0e30
-    server: 91.217.76.237
-    port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    network: ws
-    ws-opts:
-      path: /api/v1/gpu-stream/socket
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
-  - type: vmess
-    name: 4Nika-332fbc81e3
-    server: 91.217.76.237
-    port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: renderer-stream-2-62.mirra.now
-    network: ws
-    ws-opts:
-      path: /api/v1/gpu-stream/socket
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Jadi-4cbcebd14a
       - 4Jadi-32441a0fc9
       - 4Kian-54c7b6521f
       - 4Nika-5dab8a138b
-      - 4FreeIran-ce6e3f0e30
-      - 4Nika-332fbc81e3
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-4cbcebd14a
       - 4Jadi-32441a0fc9
       - 4Kian-54c7b6521f
       - 4Nika-5dab8a138b
-      - 4FreeIran-ce6e3f0e30
-      - 4Nika-332fbc81e3
 rules:
   - MATCH,Proxy

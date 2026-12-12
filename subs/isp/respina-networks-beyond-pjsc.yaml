@@ -1,5 +1,18 @@
 proxies:
   - type: vless
+    name: 4Nika-5676f53b8c
+    server: multi-tun1.xelino.ir
+    port: 2015
+    uuid: 6dbce387-6fd5-4ab6-aba7-ce888a04621f
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: play.google.com
+    reality-opts:
+      public-key: 2ZDcHYGfa4K8_EcUWbAJHAPp7KjMUKjAMkCKSuJaxGE
+      short-id: 2d530eb0927d527d
+    xudp: true
+  - type: vless
     name: 4Nika-3f21911b8b
     server: multi-tun2.velnorasrerae.ir
     port: 2015
@@ -25,32 +38,22 @@ proxies:
       public-key: 2ZDcHYGfa4K8_EcUWbAJHAPp7KjMUKjAMkCKSuJaxGE
       short-id: 2d530eb0927d527d
     xudp: true
-  - type: vmess
-    name: 4Nika-ae83e61b37
-    server: aeli.orevix.ir
-    port: 4200
-    uuid: 8b1388ca-7c87-42ca-a0d1-77e5112357d6
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Nika-5676f53b8c
       - 4Nika-3f21911b8b
       - 4FreeIran-6a401bac7d
-      - 4Nika-ae83e61b37
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-5676f53b8c
       - 4Nika-3f21911b8b
       - 4FreeIran-6a401bac7d
-      - 4Nika-ae83e61b37
 rules:
   - MATCH,Proxy

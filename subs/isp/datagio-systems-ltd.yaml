@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: YFZ
+    server: 191.44.118.152
+    port: 443
+    uuid: 8c0676ea-ac9f-4de5-9c6f-b0de31e38704
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: node-de.webstealing.cc
+    reality-opts:
+      public-key: 9-1h5QIACA5yQlzJDGh5ag_n4cvNhH4n6Ca2y3HDBjc
+      short-id: b07db271aacb7c23
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Nika-de372a5db7
     server: 191.44.118.152
     port: 443
@@ -13,18 +27,36 @@ proxies:
       short-id: b07db271aacb7c23
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-1f87c8ecad
+    server: ultranl14.scalenot.com
+    port: 443
+    uuid: a9326747-fcd9-466d-b451-9495457edfae
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: ultranl14.scalenot.com
+    reality-opts:
+      public-key: KG_bLNMYG1O7yES8_6mAhZjjv8f5u759ZP86i5hIETo
+      short-id: 48900d5e744ad448
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - YFZ
       - 4Nika-de372a5db7
+      - 4Sarina-1f87c8ecad
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - YFZ
       - 4Nika-de372a5db7
+      - 4Sarina-1f87c8ecad
 rules:
   - MATCH,Proxy

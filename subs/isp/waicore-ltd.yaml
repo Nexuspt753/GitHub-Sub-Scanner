@@ -1,15 +1,15 @@
 proxies:
   - type: hysteria2
-    name: 4Mohsen-ad60746102
-    server: 138.124.8.54
-    port: 443
-    password: e91a08fa-f796-45e9-a55d-a9c814ccb556
-    sni: fenko.roytg.com
-  - type: hysteria2
     name: 4Sarina-d0cc36fa9c
     server: guide.blog-forme.ru
     port: 443
     password: 549766c3-fa5f-471e-8031-ffc1f8d5064f
+  - type: hysteria2
+    name: 4Mohsen-a617a67f18
+    server: 138.124.8.54
+    port: 443
+    password: e91a08fa-f796-45e9-a55d-a9c814ccb556
+    sni: fenko.roytg.com
   - type: hysteria2
     name: 4Kian-2cb8ba0a08
     server: fenko.roytg.com
@@ -62,13 +62,6 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: 4FreeIran-c5b6951844
-    server: silverfox.corvenna.cc
-    port: 4443
-    uuid: 54b42635-ba6d-4b3b-8f93-019b87666bbd
-    udp: true
-    xudp: true
-  - type: vless
     name: 4Jadi-638e9a7901
     server: silverfox.corvenna.cc
     port: 8443
@@ -84,50 +77,88 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
-  - type: vless
-    name: 4FreeIran-08c8cbf055
-    server: silverfox.corvenna.cc
-    port: 8443
-    uuid: 54b42635-ba6d-4b3b-8f93-019b87666bbd
+  - type: vmess
+    name: 4Jadi-a7e099b980
+    server: 95.85.233.138
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: silverfox.corvenna.cc
-    reality-opts:
-      public-key: rWEMyAHs2Tn2tyX3AcgTEXS5OvqG4rPRpnpAWgrq02U
-      short-id: 9a1a7c74fb9b204a
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+    skip-cert-verify: false
+    tls: true
+    servername: renderer-stream-2-62.mirra.now
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Sarina-a8d87d78e8
+    server: 95.85.233.138
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: renderer-stream-2-62.mirra.now
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
+  - type: vmess
+    name: 4Jadi-f99d8f21af
+    server: 95.85.233.138
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-ad60746102
       - 4Sarina-d0cc36fa9c
+      - 4Mohsen-a617a67f18
       - 4Kian-2cb8ba0a08
       - 4FreeIran-13b12b1604
       - 4Sarina-9447f63e58
       - 4Jadi-de558b07a9
-      - 4FreeIran-c5b6951844
       - 4Jadi-638e9a7901
-      - 4FreeIran-08c8cbf055
+      - 4Jadi-a7e099b980
+      - 4Sarina-a8d87d78e8
+      - 4Jadi-f99d8f21af
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-ad60746102
       - 4Sarina-d0cc36fa9c
+      - 4Mohsen-a617a67f18
       - 4Kian-2cb8ba0a08
       - 4FreeIran-13b12b1604
       - 4Sarina-9447f63e58
       - 4Jadi-de558b07a9
-      - 4FreeIran-c5b6951844
       - 4Jadi-638e9a7901
-      - 4FreeIran-08c8cbf055
+      - 4Jadi-a7e099b980
+      - 4Sarina-a8d87d78e8
+      - 4Jadi-f99d8f21af
 rules:
   - MATCH,Proxy

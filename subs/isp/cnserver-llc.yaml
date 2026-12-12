@@ -1,5 +1,18 @@
 proxies:
   - type: vless
+    name: ⚡05
+    server: 142.111.17.243
+    port: 443
+    uuid: a0cbcae7-53b0-5972-a140-c896694207c2
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.microsoft.com
+    reality-opts:
+      public-key: QaUDS7LuBlI9nqp38If1qiSgCJDJfnLiaSOGgs3HyWw
+      short-id: 85338d3f6157600a
+    xudp: true
+  - type: vless
     name: ⚡07
     server: 142.111.17.243
     port: 443
@@ -52,19 +65,6 @@ proxies:
       short-id: 85338d3f6157600a
     xudp: true
   - type: vless
-    name: 4Sarina-71057fb4cb
-    server: 142.111.17.243
-    port: 443
-    uuid: a0cbcae7-53b0-5972-a140-c896694207c2
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.microsoft.com
-    reality-opts:
-      public-key: QaUDS7LuBlI9nqp38If1qiSgCJDJfnLiaSOGgs3HyWw
-      short-id: 85338d3f6157600a
-    xudp: true
-  - type: vless
     name: 4Sarina-78967e6e9c
     server: us02.dedione.mirrorspeed.com
     port: 443
@@ -94,50 +94,30 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: renderer-stream-2-62.mirra.now
-  - type: vmess
-    name: 4Sarina-52aadaa28a
-    server: 144.225.130.23
-    port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: renderer-stream-2-62.mirra.now
-    network: ws
-    ws-opts:
-      path: /api/v1/gpu-stream/socket
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - ⚡05
       - ⚡07
       - ⚡08
       - ⚡09
       - ⚡10
-      - 4Sarina-71057fb4cb
       - 4Sarina-78967e6e9c
       - 4Kian-883b045a13
-      - 4Sarina-52aadaa28a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - ⚡05
       - ⚡07
       - ⚡08
       - ⚡09
       - ⚡10
-      - 4Sarina-71057fb4cb
       - 4Sarina-78967e6e9c
       - 4Kian-883b045a13
-      - 4Sarina-52aadaa28a
 rules:
   - MATCH,Proxy

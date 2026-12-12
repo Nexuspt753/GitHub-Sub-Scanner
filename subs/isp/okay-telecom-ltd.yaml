@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-3c8604fb30
+    server: 91.109.202.29
+    port: 9443
+    uuid: 94481e14-6246-4bb5-8acf-ea897202ab77
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    servername: w2ru.voltworkshop.top
+    reality-opts:
+      public-key: vHvaVRzEQvCpFg588i4Gmoz0YkVcSOePpN5rE-okeBI
+      short-id: 8b4ea58b071dc36a
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-3c8604fb30
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-3c8604fb30
+rules:
+  - MATCH,Proxy

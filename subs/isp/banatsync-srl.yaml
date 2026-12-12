@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Kian-eb68b3e0e1
+    server: de-new.datanode-internal.net
+    port: 443
+    uuid: 5209dc4c-3e94-4f86-9275-96e0dc89ab3e
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: openwrt.lan
+    reality-opts:
+      public-key: r6lN34m1nN-xQZ458j5NPD5xJ3_QBF2bGzY4KJEo4ic
+      short-id: abbcd128
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Nika-e7186283cf
     server: de.tlsov.pro
     port: 443
@@ -13,31 +27,20 @@ proxies:
       short-id: "1000"
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4FreeIran-5c3bddfc10
-    server: 31.77.227.6
-    port: 52006
-    uuid: bc659d88-a1e0-076c-a49a-7b51b26a7a7f
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: bigdick.gamegrow.ru
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Kian-eb68b3e0e1
       - 4Nika-e7186283cf
-      - 4FreeIran-5c3bddfc10
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-eb68b3e0e1
       - 4Nika-e7186283cf
-      - 4FreeIran-5c3bddfc10
 rules:
   - MATCH,Proxy

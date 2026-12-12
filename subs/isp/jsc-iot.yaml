@@ -1,5 +1,47 @@
 proxies:
   - type: vless
+    name: 4Mohsen-66bf439b7c
+    server: 91.132.190.161
+    port: 443
+    uuid: 04920673-035c-410d-94e4-5b1469d3fb6f
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: 171.22.183.166
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: Tarkshodeh
+    server: ru.datanode-internal.net
+    port: 443
+    uuid: 212fe317-771e-458e-af13-7dd2ef11c1d8
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: openwrt.lan
+    reality-opts:
+      public-key: r6lN34m1nN-xQZ458j5NPD5xJ3_QBF2bGzY4KJEo4ic
+      short-id: abbcd128
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-e2ea3f16b4
+    server: ru.datanode-internal.net
+    port: 443
+    uuid: 212fe317-771e-458e-af13-7dd2ef11c1d8
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: openwrt.lan
+    reality-opts:
+      public-key: r6lN34m1nN-xQZ458j5NPD5xJ3_QBF2bGzY4KJEo4ic
+      short-id: abbcd128
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: Nap_v2ray
     server: 109.172.114.57
     port: 2058
@@ -142,6 +184,20 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
+    name: 4FreeIran-5163401420
+    server: ru11.oshost.network
+    port: 443
+    uuid: afbd410e-1663-4f40-9d3b-df5117aa23ca
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: ru11.oshost.network
+    reality-opts:
+      public-key: 52fsWySqEpUvCt-jbEy2rYjVIZBYwoqsGfmSef8_UgI
+      short-id: 97a15f5af85c4a30
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Mohsen-42b012ed78
     server: msk-bridge.vz-or.com
     port: 443
@@ -157,24 +213,14 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
-  - type: vless
-    name: 4Jadi-2497401fdd
-    server: 168.113.187.116
-    port: 443
-    uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
-    udp: true
-    tls: true
-    client-fingerprint: edge
-    alpn:
-      - http/1.1
-    servername: files.vpvi.store
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Mohsen-66bf439b7c
+      - Tarkshodeh
+      - 4Sarina-e2ea3f16b4
       - Nap_v2ray
       - ⚡️
       - 🇨🇳@Azaranv2ray
@@ -185,14 +231,17 @@ proxy-groups:
       - 4Kian-b52e66f83c
       - 4Sarina-5ac6328ab7
       - VPsave
+      - 4FreeIran-5163401420
       - 4Mohsen-42b012ed78
-      - 4Jadi-2497401fdd
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-66bf439b7c
+      - Tarkshodeh
+      - 4Sarina-e2ea3f16b4
       - Nap_v2ray
       - ⚡️
       - 🇨🇳@Azaranv2ray
@@ -203,7 +252,7 @@ proxy-groups:
       - 4Kian-b52e66f83c
       - 4Sarina-5ac6328ab7
       - VPsave
+      - 4FreeIran-5163401420
       - 4Mohsen-42b012ed78
-      - 4Jadi-2497401fdd
 rules:
   - MATCH,Proxy

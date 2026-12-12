@@ -1,34 +1,20 @@
 proxies:
   - type: vless
-    name: 4Sarina-c37e82ac95
-    server: 64.188.126.8
+    name: 4FreeIran-a8552564f9
+    server: 150.241.105.17
     port: 443
-    uuid: cc2ab5b7-aca2-42a8-a537-f74ee7cb85e0
+    uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: lesnaya-masterskaya.duckdns.org
-    reality-opts:
-      public-key: "-qjay03hWiIIofsVHZ_PCpFh_GK-ee99Jtzk9ivsUn0"
-      short-id: a03db3a9c86719e4
-    flow: xtls-rprx-vision
+    client-fingerprint: chrome
+    servername: senflarelink-node-tzwzqq.pages.dev
     xudp: true
-  - type: vless
-    name: 4FreeIran-ddb8ac80f1
-    server: 64.188.126.8
-    port: 8443
-    uuid: cc2ab5b7-aca2-42a8-a537-f74ee7cb85e0
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: lesnaya-masterskaya.duckdns.org
-    reality-opts:
-      public-key: mREIeJQBnYrmiUCE686SaOBcELEMhuL0zlXATWVZj2s
-      short-id: 9f3a7c1d5e8b2a64
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-tzwzqq.pages.dev
   - type: vmess
     name: 4Kian-a2e7b6e00a
     server: 64.188.117.165
@@ -64,24 +50,41 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: renderer-stream-2-62.mirra.now
+  - type: vmess
+    name: 4Kian-f63f2c0e03
+    server: 64.188.97.153
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-c37e82ac95
-      - 4FreeIran-ddb8ac80f1
+      - 4FreeIran-a8552564f9
       - 4Kian-a2e7b6e00a
       - 4Nika-bafb8171e4
+      - 4Kian-f63f2c0e03
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-c37e82ac95
-      - 4FreeIran-ddb8ac80f1
+      - 4FreeIran-a8552564f9
       - 4Kian-a2e7b6e00a
       - 4Nika-bafb8171e4
+      - 4Kian-f63f2c0e03
 rules:
   - MATCH,Proxy

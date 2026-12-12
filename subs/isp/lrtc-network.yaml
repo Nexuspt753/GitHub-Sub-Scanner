@@ -1,21 +1,5 @@
 proxies:
   - type: vless
-    name: 4Sarina-4983fdcaad
-    server: dilan.rojtan.org
-    port: 2083
-    uuid: deb702c8-f697-4795-941e-88de2beb01a1
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: jin2.rojtan.org
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /ava=jin2&2083
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: jin2.rojtan.org
-  - type: vless
     name: 4Nika-def6fd2185
     server: dilan.rojtan.org
     port: 2087
@@ -31,20 +15,36 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: jin3.rojtan.org
+  - type: vless
+    name: 4Sarina-95abe22c8c
+    server: dilan.rojtan.org
+    port: 8443
+    uuid: deb702c8-f697-4795-941e-88de2beb01a1
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: jin1.rojtan.org
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /ava=jin1&8443
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: jin1.rojtan.org
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-4983fdcaad
       - 4Nika-def6fd2185
+      - 4Sarina-95abe22c8c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-4983fdcaad
       - 4Nika-def6fd2185
+      - 4Sarina-95abe22c8c
 rules:
   - MATCH,Proxy

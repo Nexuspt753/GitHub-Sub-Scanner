@@ -9,12 +9,45 @@ proxies:
     udp: true
     xudp: true
     skip-cert-verify: false
+  - type: vmess
+    name: 4Kian-f5e18eeea5
+    server: u.p.e.k.3.t.m.3.b.hk10-vm5.entry.v51124-1.qpon
+    port: 13483
+    uuid: 1b8cfa28-ff20-330a-8ed9-4da72d4c72ac
+    alterId: 1
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: speedtest-bgp-01-10.entry-0.chinasnow.net
+  - type: vmess
+    name: 4Nika-905e011d24
+    server: u.p.e.k.3.t.m.3.b.hk10-vm5.entry.v51124-1.qpon
+    port: 13483
+    uuid: 1b8cfa28-ff20-330a-8ed9-4da72d4c72ac
+    alterId: 1
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-77b0b7d0af
+      - 4Kian-f5e18eeea5
+      - 4Nika-905e011d24
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -22,5 +55,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-77b0b7d0af
+      - 4Kian-f5e18eeea5
+      - 4Nika-905e011d24
 rules:
   - MATCH,Proxy

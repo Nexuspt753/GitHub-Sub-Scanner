@@ -1,32 +1,13 @@
 proxies:
   - type: hysteria2
-    name: 4Kian-54e072e671
-    server: 135.126.41.75
-    port: 61945
-    password: 7bbb0269-25d3-4702-99c2-097506ae53c9
-    sni: pl.stopurban.ru
-    alpn:
-      - h3
-  - type: hysteria2
-    name: 4Sarina-158bf00a91
-    server: 135.126.63.155
-    port: 443
-    password: 98dbcab7-e4e4-482e-bdf2-8da003bf11d4
-    sni: berlin.stopurban.ru
-  - type: hysteria2
-    name: 4Kian-219cf0f4d6
+    name: 4Mohsen-61d61af18e
     server: berlin.stopurban.ru
     port: 443
     password: 98dbcab7-e4e4-482e-bdf2-8da003bf11d4
     sni: berlin.stopurban.ru
+    skip-cert-verify: true
     alpn:
       - h3
-  - type: hysteria2
-    name: 4Kian-51901a44a0
-    server: 135.126.41.75
-    port: 5441
-    password: e535b1c0-d33f-4238-b408-36b343d0fe9d
-    sni: se.stopurban.ru
   - type: vless
     name: 4Kian-5dae31f0cb
     server: 135.126.63.41
@@ -55,28 +36,128 @@ proxies:
       short-id: 7ed9232f
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-fa136135c9
+    server: ultrapl16.scalenot.com
+    port: 443
+    uuid: a9326747-fcd9-466d-b451-9495457edfae
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: ultrapl16.scalenot.com
+    reality-opts:
+      public-key: KG_bLNMYG1O7yES8_6mAhZjjv8f5u759ZP86i5hIETo
+      short-id: 48900d5e744ad448
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-d0f8665318
+    server: cdn.clainarenos.cfd
+    port: 443
+    uuid: ed7a68f5-c9df-4bb3-af62-b2ce1a6ac4b2
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: sports.ru
+    reality-opts:
+      public-key: bjUEgJEJGII1poH7xdOzwJUiohV-U9Ah4eaCwdlww1Y
+      short-id: 34dc63a6398292a3
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Sarina-0a5938486b
+    server: cdn.clainarenos.cfd
+    port: 443
+    uuid: ed7a68f5-c9df-4bb3-af62-b2ce1a6ac4b2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: sports.ru
+    reality-opts:
+      public-key: bjUEgJEJGII1poH7xdOzwJUiohV-U9Ah4eaCwdlww1Y
+      short-id: 34dc63a6398292a3
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Nika-fcd838cbbb
+    server: media.avenlore.site
+    port: 443
+    uuid: ed7a68f5-c9df-4bb3-af62-b2ce1a6ac4b2
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: media.avenlore.site
+    reality-opts:
+      public-key: bjUEgJEJGII1poH7xdOzwJUiohV-U9Ah4eaCwdlww1Y
+      short-id: 34dc63a6398292a3
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Sarina-a297a8e26e
+    server: media.avenlore.site
+    port: 443
+    uuid: ed7a68f5-c9df-4bb3-af62-b2ce1a6ac4b2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: media.avenlore.site
+    reality-opts:
+      public-key: bjUEgJEJGII1poH7xdOzwJUiohV-U9Ah4eaCwdlww1Y
+      short-id: 34dc63a6398292a3
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Mohsen-18d7e3dfb4
+    server: waw1.avenlore.site
+    port: 443
+    uuid: ed7a68f5-c9df-4bb3-af62-b2ce1a6ac4b2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: waw1.avenlore.site
+    reality-opts:
+      public-key: bjUEgJEJGII1poH7xdOzwJUiohV-U9Ah4eaCwdlww1Y
+      short-id: 34dc63a6398292a3
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-54e072e671
-      - 4Sarina-158bf00a91
-      - 4Kian-219cf0f4d6
-      - 4Kian-51901a44a0
+      - 4Mohsen-61d61af18e
       - 4Kian-5dae31f0cb
       - 4Kian-257321a4e5
+      - 4Mohsen-fa136135c9
+      - 4Mohsen-d0f8665318
+      - 4Sarina-0a5938486b
+      - 4Nika-fcd838cbbb
+      - 4Sarina-a297a8e26e
+      - 4Mohsen-18d7e3dfb4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-54e072e671
-      - 4Sarina-158bf00a91
-      - 4Kian-219cf0f4d6
-      - 4Kian-51901a44a0
+      - 4Mohsen-61d61af18e
       - 4Kian-5dae31f0cb
       - 4Kian-257321a4e5
+      - 4Mohsen-fa136135c9
+      - 4Mohsen-d0f8665318
+      - 4Sarina-0a5938486b
+      - 4Nika-fcd838cbbb
+      - 4Sarina-a297a8e26e
+      - 4Mohsen-18d7e3dfb4
 rules:
   - MATCH,Proxy

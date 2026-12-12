@@ -13,28 +13,12 @@ proxies:
       short-id: c01c651e840afe9e
     flow: xtls-rprx-vision
     xudp: true
-  - type: vmess
-    name: 4Nika-b8630bc7fb
-    server: 124.222.189.225
-    port: 80
-    uuid: a8c9ad5b-1f58-4234-b5fe-a895bee9a047
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-a5302cc2d5
-      - 4Nika-b8630bc7fb
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -42,6 +26,5 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-a5302cc2d5
-      - 4Nika-b8630bc7fb
 rules:
   - MATCH,Proxy

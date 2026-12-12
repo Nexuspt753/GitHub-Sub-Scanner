@@ -1,5 +1,22 @@
 proxies:
   - type: vmess
+    name: 4Sarina-2708a470ea
+    server: stock.hostmonit.com
+    port: 443
+    uuid: 20e92881-5fb4-4b05-bc77-57929476dc69
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: sg-ovh.sharecentre.online
+  - type: vmess
     name: 4Kian-b95206ee3d
     server: stock.hostmonit.com
     port: 443
@@ -22,6 +39,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Sarina-2708a470ea
       - 4Kian-b95206ee3d
   - name: Auto
     type: url-test
@@ -29,6 +47,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Sarina-2708a470ea
       - 4Kian-b95206ee3d
 rules:
   - MATCH,Proxy
