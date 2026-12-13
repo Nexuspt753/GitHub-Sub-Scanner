@@ -1,5 +1,31 @@
 proxies:
   - type: vless
+    name: 4Jadi-9e5864236b
+    server: 31.58.177.174
+    port: 443
+    uuid: 31581231-2dc3-4c89-a0e9-1b5c4683c5e8
+    udp: true
+    tls: true
+    client-fingerprint: hellofirefox_120
+    servername: hos-de07.voxicheck.com
+    reality-opts:
+      public-key: _p24twNlnUIdoSiWlNoxSlu95PfQAoLIrxKQU4IBsU4
+      short-id: abcd1234
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-dafc8f6d11
+    server: pl.monkora.org
+    port: 443
+    uuid: 454431fc-71e2-42b1-b375-5b55dd06666a
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: example.org
+    reality-opts:
+      public-key: aUdvs6o4PHN6jmdkIKBA2rHsN_7l8W2SaDfNgzn-BwU
+    xudp: true
+  - type: vless
     name: 4Nika-6f7701bba1
     server: deu196.unboundaccess.org
     port: 443
@@ -17,6 +43,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Jadi-9e5864236b
+      - 4Mohsen-dafc8f6d11
       - 4Nika-6f7701bba1
   - name: Auto
     type: url-test
@@ -24,6 +52,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-9e5864236b
+      - 4Mohsen-dafc8f6d11
       - 4Nika-6f7701bba1
 rules:
   - MATCH,Proxy

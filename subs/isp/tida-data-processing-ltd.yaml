@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Jadi-5d013119fa
+    server: cvv1.asghar.network
+    port: 1010
+    uuid: 53c7d9d2-95b2-432a-a5a1-f2d9b34df272
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: moloud.org
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-5d013119fa
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-5d013119fa
+rules:
+  - MATCH,Proxy

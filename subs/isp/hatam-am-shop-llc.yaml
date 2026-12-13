@@ -6,12 +6,20 @@ proxies:
     cipher: chacha20-ietf-poly1305
     password: abc62f00-95a8-4c2e-a85d-36a2cdc977da
     udp: true
+  - type: ss
+    name: 4FreeIran-cc655d28b5
+    server: waic.pro.main.sys-metric-report.com
+    port: 28014
+    cipher: chacha20-ietf-poly1305
+    password: abc62f00-95a8-4c2e-a85d-36a2cdc977da
+    udp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4FreeIran-a225e25265
+      - 4FreeIran-cc655d28b5
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -19,5 +27,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4FreeIran-a225e25265
+      - 4FreeIran-cc655d28b5
 rules:
   - MATCH,Proxy

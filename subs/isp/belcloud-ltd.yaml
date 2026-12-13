@@ -27,6 +27,21 @@ proxies:
       short-id: 9ce04f63
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-0177573f14
+    server: 88.80.150.15
+    port: 443
+    uuid: 1d46250c-f015-439d-a7fd-c4d9e2a4c63d
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - h2
+    servername: bg2.oncloudvpn.com
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
@@ -34,6 +49,7 @@ proxy-groups:
       - Auto
       - EXPRESSVPN_420¹
       - 4Jadi-71866ee7db
+      - 4Jadi-0177573f14
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -42,5 +58,6 @@ proxy-groups:
     proxies:
       - EXPRESSVPN_420¹
       - 4Jadi-71866ee7db
+      - 4Jadi-0177573f14
 rules:
   - MATCH,Proxy

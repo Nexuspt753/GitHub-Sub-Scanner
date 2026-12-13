@@ -1,16 +1,5 @@
 proxies:
   - type: vless
-    name: 💠15@oneclickvpnkeys
-    server: 45.137.203.227
-    port: 443
-    uuid: 1417c21b-00f4-4fa3-93f6-dc519b7179bc
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: fajube.hagrid-connected.com
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: NexGozar
     server: 45.137.203.227
     port: 443
@@ -55,13 +44,30 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Mohsen-6fe217d1dc
+    name: 4Mohsen-a8ed6e6337
     server: 45.137.203.230
     port: 443
     uuid: 3da201a0-cf6c-4690-b767-2feece3f6026
     udp: true
     tls: true
     client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: kejeci.hagrid-connected.com
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-7733ce66fc
+    server: kejeci.hagrid-connected.com
+    port: 443
+    uuid: 954f7311-ebff-411e-ac47-188ad1f7e3cb
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
     servername: kejeci.hagrid-connected.com
     flow: xtls-rprx-vision
     xudp: true
@@ -70,23 +76,23 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 💠15@oneclickvpnkeys
       - NexGozar
       - meliproxyy
       - 4Mohsen-9b201b6d62
       - 4Mohsen-3d880579ed
-      - 4Mohsen-6fe217d1dc
+      - 4Mohsen-a8ed6e6337
+      - 4Kian-7733ce66fc
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 💠15@oneclickvpnkeys
       - NexGozar
       - meliproxyy
       - 4Mohsen-9b201b6d62
       - 4Mohsen-3d880579ed
-      - 4Mohsen-6fe217d1dc
+      - 4Mohsen-a8ed6e6337
+      - 4Kian-7733ce66fc
 rules:
   - MATCH,Proxy

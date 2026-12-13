@@ -1,34 +1,50 @@
 proxies:
   - type: vless
-    name: 4Mohsen-a80d89477c
-    server: palangsorati.buxtep.ir
-    port: 28443
-    uuid: ab671d2b-1969-a168-c2fa-2cf714b44828
+    name: 4Nika-9d35c9e52c
+    server: server1.sub-rock.ir
+    port: 1370
+    uuid: aa124731-4367-78db-b03e-8749591a71cb
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: palangsorati.buxtep.ir
     xudp: true
-    network: ws
-    ws-opts:
-      path: /ws28443
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: palangsorati.buxtep.ir
+  - type: vless
+    name: 4Kian-1da390d0d7
+    server: server1.sub-rock.ir
+    port: 1373
+    uuid: aa124731-4367-78db-b03e-8749591a71cb
+    udp: true
+    xudp: true
+  - type: vless
+    name: 4Mohsen-480c764369
+    server: server1.sub-rock.ir
+    port: 1374
+    uuid: aa124731-4367-78db-b03e-8749591a71cb
+    udp: true
+    xudp: true
+  - type: vless
+    name: 4FreeIran-6ca6da6669
+    server: server1.sub-rock.ir
+    port: 1379
+    uuid: aa124731-4367-78db-b03e-8749591a71cb
+    udp: true
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-a80d89477c
+      - 4Nika-9d35c9e52c
+      - 4Kian-1da390d0d7
+      - 4Mohsen-480c764369
+      - 4FreeIran-6ca6da6669
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-a80d89477c
+      - 4Nika-9d35c9e52c
+      - 4Kian-1da390d0d7
+      - 4Mohsen-480c764369
+      - 4FreeIran-6ca6da6669
 rules:
   - MATCH,Proxy

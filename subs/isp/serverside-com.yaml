@@ -1,0 +1,23 @@
+proxies:
+  - type: hysteria2
+    name: 4Nika-9f583a654b
+    server: sync.lvregina.top
+    port: 34433
+    password: ZdckBHkteo9SFxcbcz7dVPw1
+    sni: sync.lvregina.top
+    skip-cert-verify: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-9f583a654b
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-9f583a654b
+rules:
+  - MATCH,Proxy

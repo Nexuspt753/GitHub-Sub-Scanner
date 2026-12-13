@@ -1,32 +1,29 @@
 proxies:
   - type: vless
-    name: 4Kian-e6c1c63a01
-    server: 89.218.15.90
-    port: 10002
-    uuid: 392fcc7e-b995-11f1-a6b7-1b2272a86bd5
+    name: 4Kian-9b9a033a84
+    server: mediakz-1cdn.cdcult.ru
+    port: 443
+    uuid: 2af842e7-67c2-4a83-bf5a-b15562c2432e
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: kz1.vpnjantit.com
+    client-fingerprint: firefox
+    servername: mediakz-1cdn.cdcult.ru
+    reality-opts:
+      public-key: 7CXK1PD8zAqU4jAD2hn4CyaLWQOutA76_WR3tdwQQno
+    flow: xtls-rprx-vision
     xudp: true
-    network: ws
-    ws-opts:
-      path: /vpnjantit
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: kz1.vpnjantit.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-e6c1c63a01
+      - 4Kian-9b9a033a84
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-e6c1c63a01
+      - 4Kian-9b9a033a84
 rules:
   - MATCH,Proxy

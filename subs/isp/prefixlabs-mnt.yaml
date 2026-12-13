@@ -1,30 +1,32 @@
 proxies:
   - type: vless
-    name: 4Kian-99d3657079
-    server: time.salphetka.ru
-    port: 443
-    uuid: 92295a0d-b610-4075-85e9-bfab09ec6f3a
+    name: 4Kian-c6f0d14a89
+    server: 187.55.170.96
+    port: 8443
+    uuid: cc2ab5b7-aca2-42a8-a537-f74ee7cb85e0
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: www.unb.ca
+    servername: pl.lolvpn.online
     reality-opts:
-      public-key: 5qe0MF8LdxPLFyPkyPkUdQs58rK9J7B0Q5TUj7tSnn4
-      short-id: 654119f9d6f01dba
-    flow: xtls-rprx-vision
+      public-key: 9fefP1tMcKXxq7vetZ5mg0_4uxinfEKrLzg34exesWw
+      short-id: af2b5df231c04eef
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-99d3657079
+      - 4Kian-c6f0d14a89
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-99d3657079
+      - 4Kian-c6f0d14a89
 rules:
   - MATCH,Proxy

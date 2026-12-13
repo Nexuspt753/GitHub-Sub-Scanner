@@ -1,0 +1,29 @@
+proxies:
+  - type: vless
+    name: 4Kian-5f0a46a80d
+    server: khavarivpn.ahbpanel.ir
+    port: 433
+    uuid: f64d7569-e577-4527-b915-7ee781787f11
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.microsoft.com
+    reality-opts:
+      public-key: RhUWY0nVATDvPcdDGjk3B8ZeIvlJdgKm1K1oA67bIVQ
+      short-id: fdeb96e02773c942
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-5f0a46a80d
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-5f0a46a80d
+rules:
+  - MATCH,Proxy

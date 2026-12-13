@@ -1,12 +1,26 @@
 proxies:
   - type: vless
-    name: 4Sarina-c415621ad1
+    name: fastkanfig
     server: 86.54.28.75
     port: 443
     uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
+      short-id: 1d86d17709852910
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-aac36d5672
+    server: 86.54.28.75
+    port: 443
+    uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
     alpn:
       - h2
       - http/1.1
@@ -16,18 +30,53 @@ proxies:
       short-id: 1d86d17709852910
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-9f4bbf78c2
+    server: free-amsterdam-node-1.cloudwidecdn.com
+    port: 443
+    uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2%2chttp%2f1.1
+    servername: www.apple.com
+    reality-opts:
+      public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
+      short-id: 1d86d17709852910
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-3776a3a653
+    server: 45.12.60.90
+    port: 443
+    uuid: 73615ac1-d383-4a53-a362-7de354de74ec
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: gw-jp-s3.api-mesh.dev
+    reality-opts:
+      public-key: ZSSjOY-iYx0k3yKhDrdLeb3zQaO4VOf1jD1uj_Ka8is
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-c415621ad1
+      - fastkanfig
+      - 4Sarina-aac36d5672
+      - 4Sarina-9f4bbf78c2
+      - 4Kian-3776a3a653
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-c415621ad1
+      - fastkanfig
+      - 4Sarina-aac36d5672
+      - 4Sarina-9f4bbf78c2
+      - 4Kian-3776a3a653
 rules:
   - MATCH,Proxy

@@ -13,12 +13,27 @@ proxies:
       short-id: e204defc87a8949e
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-1d5c20a7d1
+    server: 92.42.201.64
+    port: 443
+    uuid: fa8b3c25-ca49-4d48-aad5-dce31723f494
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: slv.xvanta.online
+    reality-opts:
+      public-key: ctoBmEjNiaIpb9suggZla0pNIydS72EFeLjFKpwNQUM
+      short-id: 232f066ad8ab750b
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Jadi-98f23641b2
+      - 4Mohsen-1d5c20a7d1
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Jadi-98f23641b2
+      - 4Mohsen-1d5c20a7d1
 rules:
   - MATCH,Proxy

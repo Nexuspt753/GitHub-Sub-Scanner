@@ -1,27 +1,32 @@
 proxies:
   - type: vless
-    name: 4Nika-9922c2b57f
-    server: 188.130.233.135
-    port: 8501
-    uuid: 6af93624-e25e-4ce7-aade-f94296a61232
+    name: 4FreeIran-3c515a1238
+    server: 185.186.142.75
+    port: 9443
+    uuid: 148ff399-126c-4b7c-bd95-a1d3c0a26469
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: kudame.hagrid-connected.com
-    flow: xtls-rprx-vision
+    servername: cdn.okko.tv
+    reality-opts:
+      public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
+      short-id: 91c91e25817ab51c
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-9922c2b57f
+      - 4FreeIran-3c515a1238
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-9922c2b57f
+      - 4FreeIran-3c515a1238
 rules:
   - MATCH,Proxy
