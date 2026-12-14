@@ -1,32 +1,38 @@
 proxies:
   - type: vless
-    name: 4Nika-786ef87bcd
-    server: DETUN.PRIMESELL.IR
-    port: 3535
-    uuid: 83e56eb0-0876-4647-8ff2-e408cf4247e3
+    name: 4Mohsen-48d8d2d164
+    server: 5.159.49.161
+    port: 1340
+    uuid: 5c67ffce-bef1-4c3c-a298-732fc06924a7
+    udp: true
+    xudp: true
+  - type: vless
+    name: 4Nika-740dab0780
+    server: 5.159.49.161
+    port: 1342
+    uuid: 5c67ffce-bef1-4c3c-a298-732fc06924a7
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: pars.aitseller.ir
+    client-fingerprint: firefox
+    servername: snappfood.ir
+    reality-opts:
+      public-key: oiffjQbMe-UMZe7n1i4DozkIhpaYu-MYMO5QgqvhJzE
+      short-id: 36a40a
     xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: ttuit.aitseller.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-786ef87bcd
+      - 4Mohsen-48d8d2d164
+      - 4Nika-740dab0780
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-786ef87bcd
+      - 4Mohsen-48d8d2d164
+      - 4Nika-740dab0780
 rules:
   - MATCH,Proxy

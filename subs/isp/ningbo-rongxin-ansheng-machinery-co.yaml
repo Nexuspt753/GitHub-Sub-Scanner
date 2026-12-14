@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Kian-8d589780db
+    server: r4tkxoeht2uopgdg.aad830a7.e.yuetong.online
+    port: 443
+    uuid: 77a231ec-7212-460d-a1c3-f003866fea09
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.netapp.com
+    reality-opts:
+      public-key: xNJRgRb-n678kWWzb7LbRoZGeNZR3GFPmcDfVds7FSc
+      short-id: d5301dbe
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-8d589780db
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-8d589780db
+rules:
+  - MATCH,Proxy

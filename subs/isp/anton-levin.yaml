@@ -1,14 +1,5 @@
 proxies:
   - type: vless
-    name: vless
-    server: 194.146.223.27
-    port: 443
-    uuid: 40af2e3c-2db0-45fe-9612-f05a76b1cafd
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    xudp: true
-  - type: vless
     name: 4Mohsen-68951b1398
     server: 217.177.45.31
     port: 443
@@ -54,44 +45,22 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: renderer-stream-2-62.mirra.now
-  - type: vmess
-    name: 4Sarina-cde7fbec1a
-    server: 94.177.51.198
-    port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: renderer-stream-2-62.mirra.now
-    network: ws
-    ws-opts:
-      path: /api/v1/gpu-stream/socket
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - vless
       - 4Mohsen-68951b1398
       - 4Nika-7ccf8a5d7d
       - 4Sarina-d47b2676b6
-      - 4Sarina-cde7fbec1a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - vless
       - 4Mohsen-68951b1398
       - 4Nika-7ccf8a5d7d
       - 4Sarina-d47b2676b6
-      - 4Sarina-cde7fbec1a
 rules:
   - MATCH,Proxy

@@ -1,50 +1,30 @@
 proxies:
   - type: vless
-    name: 4Kian-7e1f75ae93
-    server: 45.82.244.40
-    port: 443
-    uuid: 5e90a83d-4082-42c1-abcf-bd5f06dee084
+    name: 4Kian-7dcfd7c6ca
+    server: 66.132.239.9
+    port: 1443
+    uuid: 003be168-dcbe-4039-84c3-4af09cf9935e
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: 8t.de5.net
+    client-fingerprint: firefox
+    servername: v1-dy.ixigua.com
+    reality-opts:
+      public-key: VTGBNIjbdTxr6_hOG9HN6QnefvBwLx_YRc4EzaYKqQ4
+      short-id: c0056ef5
+    flow: xtls-rprx-vision
     xudp: true
-    network: ws
-    ws-opts:
-      path: /5e90a83d-4082-42c1-abcf-bd5f06dee084?ed=2048fp=chrome
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: 8t.de5.net
-  - type: vless
-    name: 4Sarina-c3fc347c78
-    server: 188.255.156.218
-    port: 443
-    uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: senflarelink-node-nwz76h.pages.dev
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: senflarelink-node-nwz76h.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-7e1f75ae93
-      - 4Sarina-c3fc347c78
+      - 4Kian-7dcfd7c6ca
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-7e1f75ae93
-      - 4Sarina-c3fc347c78
+      - 4Kian-7dcfd7c6ca
 rules:
   - MATCH,Proxy

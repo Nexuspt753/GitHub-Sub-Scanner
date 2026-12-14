@@ -12,12 +12,31 @@ proxies:
       public-key: 677ZsjRoUgfBSoSx2tgglkAAlrBtX4Ogd64u7Ll8ahg
       short-id: 1635f8c2ff2eba1d
     xudp: true
+  - type: vless
+    name: 4FreeIran-84f8530e63
+    server: 45.135.194.154
+    port: 443
+    uuid: 9cdf5010-1b94-4f21-8aff-62fb88a50537
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: 45.135.194.154
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /connect-main
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 45.135.194.154
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-b90a5ae31b
+      - 4FreeIran-84f8530e63
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -25,5 +44,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-b90a5ae31b
+      - 4FreeIran-84f8530e63
 rules:
   - MATCH,Proxy

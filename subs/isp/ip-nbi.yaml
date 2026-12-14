@@ -1,30 +1,33 @@
 proxies:
   - type: vless
-    name: 4Jadi-c0d373e551
-    server: 37.151.89.25
+    name: 4Mohsen-1c2c613d30
+    server: kzws.moordox.com
     port: 443
-    uuid: 1cc0ca22-e238-4122-9677-e7cca445141a
+    uuid: 2a5c2d4c-ff80-4a97-8dff-2649d68dd29f
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: kaz.nelketer.app
-    reality-opts:
-      public-key: NI2B0PORMr-o0Bl5-ZI-iWu9gvym0un_qOJXYA1RGww
-      short-id: b2a6e3d42f05c3d1
-    flow: xtls-rprx-vision
+    alpn:
+      - http/1.1
+    servername: kzws.moordox.com
     xudp: true
+    network: ws
+    ws-opts:
+      path: /api/bhjz9yn06tzjnj312oxkd1gso4k444y4
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-c0d373e551
+      - 4Mohsen-1c2c613d30
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-c0d373e551
+      - 4Mohsen-1c2c613d30
 rules:
   - MATCH,Proxy

@@ -1,30 +1,26 @@
 proxies:
-  - type: vless
-    name: 4Jadi-6118458323
-    server: irsil111.wannexo.ir
-    port: 11123
-    uuid: 54b1384b-9292-4e79-86ff-6b4be4127841
+  - type: vmess
+    name: 4Sarina-2f1ba1a01c
+    server: 92.42.203.240
+    port: 2052
+    uuid: 6a9d4c0b-938a-4b58-911d-e3ca45d17ab5
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - h2
-      - http/1.1
-    servername: irsil111.wannexo.ir
-    flow: xtls-rprx-vision
     xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-6118458323
+      - 4Sarina-2f1ba1a01c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-6118458323
+      - 4Sarina-2f1ba1a01c
 rules:
   - MATCH,Proxy

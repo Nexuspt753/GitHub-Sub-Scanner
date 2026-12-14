@@ -1,23 +1,30 @@
 proxies:
-  - type: ss
-    name: DeltaKroneckerGithub
-    server: 188.239.9.91
+  - type: vless
+    name: 4FreeIran-f10e71b815
+    server: 119.12.172.195
     port: 443
-    cipher: none
-    password: 59fc5f8c-5697-4eb8-acf2-8ae363f203a2
+    uuid: 1235431b-b6b8-4add-bff4-a6d71bcc4d71
     udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: dl.google.com
+    reality-opts:
+      public-key: qzoG-cG8dG_C1T2tsWnWgooE9eekntARY0fVGIyg4Fg
+      short-id: c11a9913
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - DeltaKroneckerGithub
+      - 4FreeIran-f10e71b815
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - DeltaKroneckerGithub
+      - 4FreeIran-f10e71b815
 rules:
   - MATCH,Proxy

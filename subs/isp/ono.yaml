@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Jadi-858e56f539
+    server: 80.224.178.4
+    port: 49000
+    uuid: 3c93503d-628b-4b49-b358-447059557f52
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: cirruslbs.falsemirrov.com
+    reality-opts:
+      public-key: dhD4uyPUGp-XztaZRYSYc5Exb7FA90AZedZRA-WaJjM
+      short-id: 78f9b7ebc25de1aa
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-858e56f539
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-858e56f539
+rules:
+  - MATCH,Proxy

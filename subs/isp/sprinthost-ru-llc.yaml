@@ -1,26 +1,30 @@
 proxies:
-  - type: hysteria2
-    name: 4Jadi-66f720cfd2
-    server: 185.72.147.157
-    port: 59243
-    password: 811cac849f6f876012d1e67049a16e7c3e24c4cd3d8ec4ca3372b2af7cf61236
-    sni: www.apple.com
-    skip-cert-verify: true
-    obfs: salamander
-    obfs-password: 2e913812db3a29fb1a44f27ea466c3ec
-    fingerprint: 27c48ed37e08e0db38f89bf6d7319c18fbe20c5aaeef1f42355cb2b2bbd07286
+  - type: vless
+    name: 4Nika-cc9813e54d
+    server: proxy.api-services.cc
+    port: 443
+    uuid: 2d653b53-5ced-445c-8c31-0f087ce7ff5b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: dostavka.sendmsg.ru
+    reality-opts:
+      public-key: cBNuFvTxs4mV1E_Y_O9Y5GqVptE4BHlRvUdZcQ1VZTo
+      short-id: 398ca550
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-66f720cfd2
+      - 4Nika-cc9813e54d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-66f720cfd2
+      - 4Nika-cc9813e54d
 rules:
   - MATCH,Proxy
