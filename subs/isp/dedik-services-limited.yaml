@@ -1,6 +1,20 @@
 proxies:
   - type: vless
-    name: 4FreeIran-a7d857e836
+    name: 4Sarina-12fb818426
+    server: 93.152.220.23
+    port: 443
+    uuid: 0480039e-2e85-49e4-9087-ba85e738851a
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: nl-3.it-crp.ru
+    reality-opts:
+      public-key: HLKQ0JvyaZ16JNdl0pbEPkiVRYJDiZNzGz9prDMiw2s
+      short-id: a1b2c3d4b5
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-b822d6aa8a
     server: 96.62.224.59
     port: 12391
     uuid: 466f1e48-4591-4827-85f6-2e3f3719ebaa
@@ -13,18 +27,36 @@ proxies:
       short-id: 0ae49955ad8a90c4
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-23e64510e9
+    server: rus.energetikline.ru
+    port: 443
+    uuid: bea91bc0-edc6-453d-a000-1d4964da3ae0
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: rus.energetikline.ru
+    reality-opts:
+      public-key: 1CeF--TRFkLMpf_KLZ8HxHecoMTIdEtIsfs0lD9T3UM
+      short-id: 008e415687f8abdd
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-a7d857e836
+      - 4Sarina-12fb818426
+      - 4Sarina-b822d6aa8a
+      - 4Sarina-23e64510e9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-a7d857e836
+      - 4Sarina-12fb818426
+      - 4Sarina-b822d6aa8a
+      - 4Sarina-23e64510e9
 rules:
   - MATCH,Proxy

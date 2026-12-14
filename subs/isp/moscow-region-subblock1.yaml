@@ -1,30 +1,32 @@
 proxies:
   - type: vless
-    name: 4Mohsen-873c81d72e
+    name: 4Nika-cb0c911393
     server: 138.16.240.59
-    port: 12443
-    uuid: 4a6001ed-9a73-4d1d-8f1a-b62ee7c7b625
+    port: 7443
+    uuid: 8d0e4b75-771d-4857-b2de-9820d6495e3d
     udp: true
     tls: true
     client-fingerprint: firefox
-    alpn:
-      - h2
-      - http/1.1
-    servername: cdn-glavslush.herumhas.shop
-    flow: xtls-rprx-vision
+    servername: aurora-coffee.site
+    reality-opts:
+      public-key: xuCfFoK0x0ZEOvd7HQ9dF2HlZMkKvVV9rQmkiYcBuik
+      short-id: 327088cd7331
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-873c81d72e
+      - 4Nika-cb0c911393
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-873c81d72e
+      - 4Nika-cb0c911393
 rules:
   - MATCH,Proxy

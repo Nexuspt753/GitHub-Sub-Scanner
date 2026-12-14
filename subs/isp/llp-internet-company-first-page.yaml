@@ -1,50 +1,30 @@
 proxies:
   - type: vless
-    name: 4Jadi-267004d7eb
-    server: 109.248.18.169
+    name: 4Kian-c53fb7f21a
+    server: status.leadns.org
     port: 443
-    uuid: 5bbbbf2c-9031-4511-8222-b6cecd5a5291
+    uuid: 7e9a9dd8-6ae1-419d-b5dc-2533a5fb19ff
     udp: true
     tls: true
-    client-fingerprint: random
-    servername: us-lax.862400.xyz
+    client-fingerprint: firefox
+    servername: status.leadns.org
+    reality-opts:
+      public-key: JjND7VXTj9UlrffDST7qsdAMgEZQs7xep6RRYTPOgyQ
+      short-id: 4e0924750cbe9ee8
+    flow: xtls-rprx-vision
     xudp: true
-    network: ws
-    ws-opts:
-      path: /announcement?ed=2048
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: us-lax.862400.xyz
-  - type: vless
-    name: 4Kian-7d4a15f098
-    server: 109.248.18.169
-    port: 443
-    uuid: 5bbbbf2c-9031-4511-8222-b6cecd5a5291
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: us-lax.862400.xyz
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /announcement?ed=2048fp=random
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: us-lax.862400.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-267004d7eb
-      - 4Kian-7d4a15f098
+      - 4Kian-c53fb7f21a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-267004d7eb
-      - 4Kian-7d4a15f098
+      - 4Kian-c53fb7f21a
 rules:
   - MATCH,Proxy

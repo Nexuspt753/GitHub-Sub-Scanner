@@ -1,4 +1,18 @@
 proxies:
+  - type: vless
+    name: 4Nika-859d0371e9
+    server: irsil11.wannexo.ir
+    port: 11122
+    uuid: 54b1384b-9292-4e79-86ff-6b4be4127841
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: irsil11.wannexo.ir
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vmess
     name: 4Sarina-2f1ba1a01c
     server: 92.42.203.240
@@ -14,6 +28,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Nika-859d0371e9
       - 4Sarina-2f1ba1a01c
   - name: Auto
     type: url-test
@@ -21,6 +36,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-859d0371e9
       - 4Sarina-2f1ba1a01c
 rules:
   - MATCH,Proxy

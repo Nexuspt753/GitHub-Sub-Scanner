@@ -1,26 +1,36 @@
 proxies:
   - type: vless
-    name: VPsave
-    server: 89.223.7.251
-    port: 2053
-    uuid: ef2dddef-631b-4c3d-94db-71f69465e674
+    name: vless
+    server: vle-ams6coff.airfolder.me
+    port: 443
+    uuid: 103699bb-a974-4f7e-acf3-2ab6203613d6
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: strm.yandex.net
-    reality-opts:
-      public-key: zainb9IJdm06lF0R_iXm7jJS-d93UI3NSO8xHbhrCiE
-      short-id: 2cba5882b6a81b07
-    flow: xtls-rprx-vision
+    alpn:
+      - h2
+      - http/1.1
     xudp: true
   - type: vless
-    name: 4Sarina-2a701d50c8
+    name: vless-01
+    server: rsvnor.jz0ntuaiib.h1cloud.lol
+    port: 443
+    uuid: 687393f3-e3fb-4f25-a4d8-325697bf3d5f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    xudp: true
+  - type: vless
+    name: 4Kian-0c9931185f
     server: 89.223.7.251
     port: 2053
     uuid: ef2dddef-631b-4c3d-94db-71f69465e674
     udp: true
     tls: true
-    client-fingerprint: chrome
+    client-fingerprint: firefox
     servername: strm.yandex.net
     reality-opts:
       public-key: zainb9IJdm06lF0R_iXm7jJS-d93UI3NSO8xHbhrCiE
@@ -32,15 +42,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - VPsave
-      - 4Sarina-2a701d50c8
+      - vless
+      - vless-01
+      - 4Kian-0c9931185f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - VPsave
-      - 4Sarina-2a701d50c8
+      - vless
+      - vless-01
+      - 4Kian-0c9931185f
 rules:
   - MATCH,Proxy

@@ -1,19 +1,5 @@
 proxies:
   - type: vless
-    name: fastkanfig
-    server: 163.128.99.186
-    port: 443
-    uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.apple.com
-    reality-opts:
-      public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
-      short-id: 52cec7b7cc6880ad
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: ConfigV2RayNG
     server: 163.128.99.186
     port: 443
@@ -29,6 +15,20 @@ proxies:
     xudp: true
   - type: vless
     name: B2Hub
+    server: 163.128.99.186
+    port: 443
+    uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
+      short-id: 52cec7b7cc6880ad
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: ConfigV2RayNG-01
     server: 163.128.99.186
     port: 443
     uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
@@ -70,17 +70,31 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: i10VPN¹⁰
-    server: 163.128.98.104
+    name: ConfigV2RayNG-02
+    server: 163.128.98.245
     port: 443
-    uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
+    uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
     udp: true
     tls: true
     client-fingerprint: chrome
     servername: www.apple.com
     reality-opts:
-      public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
-      short-id: 147ee475565ba91c
+      public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+      short-id: f85930b7b7fd1b57
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: ConfigV2RayNG-03
+    server: 163.128.98.245
+    port: 443
+    uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+      short-id: f85930b7b7fd1b57
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
@@ -97,46 +111,32 @@ proxies:
       short-id: f85930b7b7fd1b57
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Kian-04b4d2120f
-    server: 163.128.98.104
-    port: 443
-    uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.apple.com
-    reality-opts:
-      public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
-      short-id: 147ee475565ba91c
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - fastkanfig
       - ConfigV2RayNG
       - B2Hub
+      - ConfigV2RayNG-01
       - 4Nika-c0c9c04316
       - 4Mohsen-66f3bb7976
-      - i10VPN¹⁰
+      - ConfigV2RayNG-02
+      - ConfigV2RayNG-03
       - 4Jadi-2019767d96
-      - 4Kian-04b4d2120f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - fastkanfig
       - ConfigV2RayNG
       - B2Hub
+      - ConfigV2RayNG-01
       - 4Nika-c0c9c04316
       - 4Mohsen-66f3bb7976
-      - i10VPN¹⁰
+      - ConfigV2RayNG-02
+      - ConfigV2RayNG-03
       - 4Jadi-2019767d96
-      - 4Kian-04b4d2120f
 rules:
   - MATCH,Proxy

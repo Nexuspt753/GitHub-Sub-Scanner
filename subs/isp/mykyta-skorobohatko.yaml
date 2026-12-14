@@ -1,19 +1,5 @@
 proxies:
   - type: vless
-    name: 4Jadi-f8bba8c37a
-    server: 45.142.30.12
-    port: 443
-    uuid: 2f41268c-bbfd-42bf-9888-a591d08c6638
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: de.b00b5.static-pulse.uk
-    reality-opts:
-      public-key: HY54JbB-SV9cPoUpxw46vYoMp7iY123Z-l4JHw0i7EY
-      short-id: 7da52da1e6c9812d
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4Nika-5ff78b2166
     server: com.pravda-gazeta.site
     port: 443
@@ -26,20 +12,33 @@ proxies:
       public-key: VQJ78WSNow4YWj-e-rGyfv7Uhmev_tu1GRuvC-0y3HY
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-9b6e22904a
+    server: fi4.dataroute.biz
+    port: 443
+    uuid: e0c72b41-ecd6-43b5-9bea-b9788a8b8ec6
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: fi4.dataroute.biz
+    reality-opts:
+      public-key: dMTxDKG-2AERHjNbLh2Ky7vJHoLb0MjkDzOcS-fr4wY
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-f8bba8c37a
       - 4Nika-5ff78b2166
+      - 4Sarina-9b6e22904a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-f8bba8c37a
       - 4Nika-5ff78b2166
+      - 4Sarina-9b6e22904a
 rules:
   - MATCH,Proxy

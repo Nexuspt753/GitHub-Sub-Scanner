@@ -1,24 +1,29 @@
 proxies:
-  - type: hysteria2
-    name: 4Kian-c74df4ba13
-    server: 151.236.114.252
-    port: 8444
-    password: 0d428835-f81a-4915-91bb-e450a4fafdf0
-    sni: o3.origincache.net
-    alpn:
-      - h3
+  - type: vless
+    name: 4Mohsen-529120493e
+    server: 151.236.114.220
+    port: 443
+    uuid: f4fc85e1-dcad-4dbf-99b0-68caeec828f6
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 151.236.114.220
+    reality-opts:
+      public-key: R1Es7L_C_sOeQdP0L3aORd90n_jGNS9D_ZBQbtud20M
+      short-id: 0123456789abcdef
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-c74df4ba13
+      - 4Mohsen-529120493e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-c74df4ba13
+      - 4Mohsen-529120493e
 rules:
   - MATCH,Proxy

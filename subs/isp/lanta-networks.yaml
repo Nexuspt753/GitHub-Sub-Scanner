@@ -1,46 +1,32 @@
 proxies:
   - type: vless
-    name: 4Nika-8dcd6f0f31
-    server: home-1.searchwork.app
+    name: 4Nika-0b7a659d94
+    server: 37.235.152.151
     port: 443
-    uuid: 24073efa-b561-4a0f-bc4c-7ef4e73f641c
+    uuid: 82d85ff4-ce21-4599-9f59-e8328ee9acc8
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: home-1.searchwork.app
+    servername: n-g1.fpradius.com
     reality-opts:
-      public-key: hu0vfV4_OkD8BO0W0EpzFCn-eGfVLcorqCJxpgIfLhE
-      short-id: 6ba85179e30d4fc2
-    flow: xtls-rprx-vision
+      public-key: md0KO5Z6s2QR2m_lfxyoWKNsjGuE1sxbNIckvccSgV4
+      short-id: 3d003b1b3f8fa31c
     xudp: true
-  - type: vless
-    name: 4Jadi-dc2b1b311f
-    server: home-2.searchwork.app
-    port: 443
-    uuid: 24073efa-b561-4a0f-bc4c-7ef4e73f641c
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: home-2.searchwork.app
-    reality-opts:
-      public-key: QnBrBKlId-pVR4oCrANFkAS3qsvmL3lBd-yU6VyYHC4
-      short-id: 6ba85179e30d4fc2
-    flow: xtls-rprx-vision
-    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-8dcd6f0f31
-      - 4Jadi-dc2b1b311f
+      - 4Nika-0b7a659d94
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-8dcd6f0f31
-      - 4Jadi-dc2b1b311f
+      - 4Nika-0b7a659d94
 rules:
   - MATCH,Proxy

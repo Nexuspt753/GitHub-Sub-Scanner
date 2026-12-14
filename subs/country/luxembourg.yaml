@@ -1,18 +1,4 @@
 proxies:
-  - type: trojan
-    name: Roost · 4Kian-b8630db67b
-    server: 107.189.2.206
-    port: 8443
-    password: f426d3c9-fb43-43c0-868b-898dfa451a74
-    udp: true
-    tls: true
-    sni: likejennie.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
     name: "Schieren · Join:"
     server: subgift3.gcorecdn.com
@@ -61,24 +47,59 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: subgift2.gcorecdn.com
+  - type: vless
+    name: Schieren · 4Nika-39bfa37950
+    server: subgift2.gcorecdn.com
+    port: 443
+    uuid: 910cf755-375a-4267-b711-22ddf509c005
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: subgift2.gcorecdn.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /t.me-SubGift
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: subgift2.gcorecdn.com
+  - type: vmess
+    name: Schieren · 4Kian-a611986852
+    server: 23.109.136.74
+    port: 443
+    uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+    alterId: 64
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /path/191019072927
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: www.82710897.xyz
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - Roost · 4Kian-b8630db67b
       - "Schieren · Join:"
       - Schieren · 4FreeIran-d467f9fc24
       - Schieren · Join:-01
+      - Schieren · 4Nika-39bfa37950
+      - Schieren · 4Kian-a611986852
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Roost · 4Kian-b8630db67b
       - "Schieren · Join:"
       - Schieren · 4FreeIran-d467f9fc24
       - Schieren · Join:-01
+      - Schieren · 4Nika-39bfa37950
+      - Schieren · 4Kian-a611986852
 rules:
   - MATCH,Proxy

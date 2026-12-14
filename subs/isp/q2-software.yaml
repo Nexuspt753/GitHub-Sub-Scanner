@@ -1,6 +1,36 @@
 proxies:
   - type: vless
+    name: 4FreeIran-93f3fafea3
+    server: cdn.speedur.org
+    port: 443
+    uuid: 054f4679-2dfe-4718-af5c-bcaf267f9eee
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - http/1.1
+    servername: dlk.mobileemdad.top
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /?ed=2048
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: dlk.mobileemdad.top
+  - type: vless
     name: vless
+    server: ip1.avngshop.ir
+    port: 443
+    uuid: 66d4ea4d-e5dd-4c5f-aae3-ff6af5180656
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h3
+      - h2
+    xudp: true
+  - type: vless
+    name: vless-01
     server: 192.0.54.181
     port: 443
     uuid: V2XNET
@@ -17,13 +47,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4FreeIran-93f3fafea3
       - vless
+      - vless-01
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-93f3fafea3
       - vless
+      - vless-01
 rules:
   - MATCH,Proxy

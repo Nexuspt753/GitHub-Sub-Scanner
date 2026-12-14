@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: MTMVPN-79
+    server: se2.h1cloud.net
+    port: 25197
+    uuid: eb49d7c0-b97f-470a-86eb-323587467980
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: cdn-se.floweb.club
+    reality-opts:
+      public-key: "-QaVWObsnxBPIZ1FGPjg1dytH4SX1mmN9u3zfNTvcAI"
+      short-id: 0e42f92eaceaebd1
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - MTMVPN-79
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - MTMVPN-79
+rules:
+  - MATCH,Proxy

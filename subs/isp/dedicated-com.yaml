@@ -1,5 +1,12 @@
 proxies:
   - type: ss
+    name: ss
+    server: 216.105.168.18
+    port: 443
+    cipher: chacha20-ietf-poly1305
+    password: bQZl7HDxSabr1FurTYQHFU
+    udp: true
+  - type: ss
     name: Tel-@AZARBAYJAB1🍶
     server: 216.105.168.18
     port: 443
@@ -11,6 +18,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - ss
       - Tel-@AZARBAYJAB1🍶
   - name: Auto
     type: url-test
@@ -18,6 +26,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - ss
       - Tel-@AZARBAYJAB1🍶
 rules:
   - MATCH,Proxy

@@ -1,16 +1,30 @@
 proxies:
   - type: vless
-    name: 4FreeIran-a6aa8b808b
-    server: 5.180.21.37
-    port: 44444
-    uuid: 696a23e6-12b3-43e6-bdfe-e5c0a9d21242
+    name: 4Kian-580c4d649b
+    server: 5.180.54.96
+    port: 443
+    uuid: 24abfa5d-3b0f-4058-bca1-128f41c9a132
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: kaz02.stillgrid.net
+    alpn:
+      - h2
+      - http/1.1
+    servername: 1kz3vk.virtual-network.lol
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-04b28a2771
+    server: kazakhstan.letsconnectpoint.com
+    port: 443
+    uuid: 93e7decd-374b-4ab4-aebc-6109d7ae11d0
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: kazakhstan.letsconnectpoint.com
     reality-opts:
-      public-key: 2vftF-6DBvA_YW5FwiSTWamAvZWwNNFmNHCNoQGYxCE
-      short-id: 54e6b22bb76580ce
+      public-key: v36yrZJ-5Zikx9eh_SXaoDS2GuobOA4_WLagBVO0vxk
+      short-id: a9c3f7e2
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -18,13 +32,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4FreeIran-a6aa8b808b
+      - 4Kian-580c4d649b
+      - 4Mohsen-04b28a2771
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-a6aa8b808b
+      - 4Kian-580c4d649b
+      - 4Mohsen-04b28a2771
 rules:
   - MATCH,Proxy

@@ -1,17 +1,26 @@
 proxies:
   - type: vless
-    name: 4Jadi-c28d7a89a6
-    server: 209.33.173.237
+    name: 4Sarina-d1f08f46c5
+    server: 95.169.166.72
     port: 443
-    uuid: 49a0f107-fb57-4df8-ab7f-d69e24bf6840
+    uuid: 003be168-dcbe-4039-84c3-4af09cf9935e
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: yahoo.com
+    client-fingerprint: chrome
+    servername: itunes.apple.com
     reality-opts:
-      public-key: sE5nPyThFKgO_Qzi3K6n4a8ilqOpXuzzzyPruPLUXCM
-      short-id: 5d8e7fbd
+      public-key: khEvnbR8fxZCRIQkpJr9o57-dq_ufC7ErMKFo34im10
+      short-id: be8dcf0d
     flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: vless
+    server: 103.219.195.65
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
     xudp: true
   - type: vless
     name: 4Sarina-24ea7e569e
@@ -29,20 +38,68 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: jp3.yohototo.top
+  - type: vless
+    name: 4Jadi-9c572f2532
+    server: 103.219.195.65
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: jp3.yohototo.top
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /tyxyws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4FreeIran-c52e0f1e01
+    server: 103.219.195.65
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: unsafe
+    servername: jp3.yohototo.top
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /tyxyws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: jp3.yohototo.top
+  - type: vless
+    name: 4FreeIran-08cf8944d0
+    server: 103.219.195.65
+    port: 443
+    uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-c28d7a89a6
+      - 4Sarina-d1f08f46c5
+      - vless
       - 4Sarina-24ea7e569e
+      - 4Jadi-9c572f2532
+      - 4FreeIran-c52e0f1e01
+      - 4FreeIran-08cf8944d0
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-c28d7a89a6
+      - 4Sarina-d1f08f46c5
+      - vless
       - 4Sarina-24ea7e569e
+      - 4Jadi-9c572f2532
+      - 4FreeIran-c52e0f1e01
+      - 4FreeIran-08cf8944d0
 rules:
   - MATCH,Proxy
