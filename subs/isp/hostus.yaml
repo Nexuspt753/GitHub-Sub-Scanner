@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Kian-6a9aae0276
+    server: 160.119.71.182
+    port: 2087
+    uuid: 72dd0fd3-90f1-41e8-93e2-e0588927ac4f
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 0bc4a604.zentrolamia.xyz
+    reality-opts:
+      public-key: v-rTWM60UeiNRXYKLv8fk7owISArdloQqPN199B0lAY
+      short-id: 117fec565a95507f
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-6a9aae0276
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-6a9aae0276
+rules:
+  - MATCH,Proxy

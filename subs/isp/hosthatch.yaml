@@ -1,29 +1,32 @@
 proxies:
   - type: vless
-    name: 4Sarina-a9dc3c906a
-    server: 151.245.106.49
-    port: 2053
-    uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
+    name: 4Sarina-74efb1888b
+    server: 185.175.58.196
+    port: 443
+    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: www.cloudflare.com
-    reality-opts:
-      public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
-      short-id: c78cf8492031bfb0
+    servername: v5-4b5.pages.dev
     xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: v5-4b5.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-a9dc3c906a
+      - 4Sarina-74efb1888b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-a9dc3c906a
+      - 4Sarina-74efb1888b
 rules:
   - MATCH,Proxy

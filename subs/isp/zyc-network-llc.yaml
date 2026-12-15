@@ -1,8 +1,58 @@
 proxies:
+  - type: vless
+    name: 4Kian-9716f1f49a
+    server: 23.156.153.40
+    port: 443
+    uuid: 99c5b713-dedf-4a10-8070-916ff3f49b0e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: fs.qicai99.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: fs.qicai99.com
   - type: vmess
-    name: 4Nika-82a20ecdd3
+    name: 4Jadi-8dedc543e1
+    server: b3z1a.xiaoyan.io
+    port: 16622
+    uuid: 40c97604-fae8-42cb-9c65-032432047f87
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    servername: 52083e92ea89c1568c444959bf55f937.mobgslb.tbcache.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 52083e92ea89c1568c444959bf55f937.mobgslb.tbcache.com
+  - type: vmess
+    name: 4Jadi-aa01750fa7
+    server: b3z1a.xiaoyan.io
+    port: 16632
+    uuid: 40c97604-fae8-42cb-9c65-032432047f87
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    servername: 52083e92ea89c1568c444959bf55f937.mobgslb.tbcache.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 52083e92ea89c1568c444959bf55f937.mobgslb.tbcache.com
+  - type: vmess
+    name: 4FreeIran-91ebbc085f
     server: fctwi.xiaoyan.io
-    port: 16648
+    port: 16618
     uuid: 967fbc94-fccd-46c2-9241-be92d4906186
     alterId: 0
     cipher: auto
@@ -15,18 +65,42 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: 86714acc4cc5924e812db1c117db832f.mobgslb.tbcache.com
+  - type: vmess
+    name: 4FreeIran-673ef5c4a6
+    server: r5g9m.xiaoyan.io
+    port: 16622
+    uuid: 40c97604-fae8-42cb-9c65-032432047f87
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 52083e92ea89c1568c444959bf55f937.mobgslb.tbcache.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-82a20ecdd3
+      - 4Kian-9716f1f49a
+      - 4Jadi-8dedc543e1
+      - 4Jadi-aa01750fa7
+      - 4FreeIran-91ebbc085f
+      - 4FreeIran-673ef5c4a6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-82a20ecdd3
+      - 4Kian-9716f1f49a
+      - 4Jadi-8dedc543e1
+      - 4Jadi-aa01750fa7
+      - 4FreeIran-91ebbc085f
+      - 4FreeIran-673ef5c4a6
 rules:
   - MATCH,Proxy

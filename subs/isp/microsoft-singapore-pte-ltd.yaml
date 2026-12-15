@@ -1,0 +1,32 @@
+proxies:
+  - type: hysteria2
+    name: 🇯🇵
+    server: 135.149.36.252
+    port: 3488
+    password: ae0bdd0d-4269-40df-a263-d3bbebb21ab0
+    sni: admin.blob.core.windows.net
+    skip-cert-verify: true
+  - type: hysteria2
+    name: 4Kian-76c69db0fd
+    server: 135.149.36.252
+    port: 3488
+    password: ae0bdd0d-4269-40df-a263-d3bbebb21ab0
+    sni: admin.blob.core.windows.net
+    skip-cert-verify: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 🇯🇵
+      - 4Kian-76c69db0fd
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 🇯🇵
+      - 4Kian-76c69db0fd
+rules:
+  - MATCH,Proxy

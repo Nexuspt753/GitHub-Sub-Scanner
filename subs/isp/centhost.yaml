@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Nika-4548fdb14e
+    server: shopstars12.5gvpn.pw
+    port: 2053
+    uuid: 45e5364e-c47f-4986-9c18-8c9668e6a063
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: shopstars12.5gvpn.pw
+    reality-opts:
+      public-key: LtFLHt0B4WfVjrCQ56yLvMQNH176v4WCjpjo6Z8RlVY
+      short-id: 8b3423b6462c4530
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Sarina-b19283f4ad
     server: pl02.stillgrid.net
     port: 443
@@ -29,35 +43,22 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
-  - type: vless
-    name: 4Sarina-8416a750a5
-    server: ee-nts.meltun.org
-    port: 2053
-    uuid: d15522ca-4673-47a8-8b05-fdbb00cc2ab1
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: ee-nts.meltun.org
-    reality-opts:
-      public-key: nLt7RwTvG21aZ04YygKD1cmE-wRTmS30EtDLmmqYvQk
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Nika-4548fdb14e
       - 4Sarina-b19283f4ad
       - 4Mohsen-e3ff83254a
-      - 4Sarina-8416a750a5
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Nika-4548fdb14e
       - 4Sarina-b19283f4ad
       - 4Mohsen-e3ff83254a
-      - 4Sarina-8416a750a5
 rules:
   - MATCH,Proxy

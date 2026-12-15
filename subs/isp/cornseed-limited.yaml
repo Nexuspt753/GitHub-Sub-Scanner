@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Jadi-1686a74920
+    server: 82.22.26.12
+    port: 25680
+    uuid: 1352e8ba-4a1f-4aa2-ad31-47d43bd38a36
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: apple.com
+    reality-opts:
+      public-key: hARhHGV09mnEUWA1a7pG6_K4lztUhKCK3iGeboGGP2g
+      short-id: 7ce8c8e1
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Nika-c9ec19df78
     server: 82.22.26.11
     port: 25680
@@ -18,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Jadi-1686a74920
       - 4Nika-c9ec19df78
   - name: Auto
     type: url-test
@@ -25,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-1686a74920
       - 4Nika-c9ec19df78
 rules:
   - MATCH,Proxy

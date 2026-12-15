@@ -1,32 +1,61 @@
 proxies:
   - type: trojan
-    name: 4FreeIran-0bd419bec6
-    server: 171.15.37.203
-    port: 59443
-    password: 06cf12a7fab279375e55e2f0cfdef381
-    udp: true
-    client-fingerprint: chrome
-  - type: trojan
     name: 4Kian-5c9f304a0b
     server: ja304.magiclampcloud.cn
     port: 59443
     password: 06cf12a7fab279375e55e2f0cfdef381
     udp: true
     client-fingerprint: chrome
+  - type: trojan
+    name: 4Mohsen-912c286dc7
+    server: ja304.magiclampcloud.cn
+    port: 59443
+    password: 1c8c770339adb746416981873a96c423
+    udp: true
+    tls: true
+    sni: ja304.magiclampcloud.cn
+    client-fingerprint: chrome
+  - type: trojan
+    name: "[16247]"
+    server: ja304.magiclampcloud.cn
+    port: 59443
+    password: 06cf12a7fab279375e55e2f0cfdef381
+    udp: true
+    client-fingerprint: chrome
+  - type: vmess
+    name: 4Mohsen-b7b005915c
+    server: u.p.e.k.3.t.m.3.b.hk10-vm5.entry.v51124-1.qpon
+    port: 13483
+    uuid: 1b8cfa28-ff20-330a-8ed9-4da72d4c72ac
+    alterId: 1
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: speedtest-bgp-01-10.entry-0.chinasnow.net
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-0bd419bec6
       - 4Kian-5c9f304a0b
+      - 4Mohsen-912c286dc7
+      - "[16247]"
+      - 4Mohsen-b7b005915c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-0bd419bec6
       - 4Kian-5c9f304a0b
+      - 4Mohsen-912c286dc7
+      - "[16247]"
+      - 4Mohsen-b7b005915c
 rules:
   - MATCH,Proxy

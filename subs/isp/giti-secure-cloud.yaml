@@ -28,6 +28,24 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: mt.parhamm1.ir
+  - type: vless
+    name: vless
+    server: panel.void-net.ir
+    port: 2101
+    uuid: 3adef6ff-e848-4c83-9578-2c29c0570698
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
+  - type: vless
+    name: vless-01
+    server: panel.void-net.ir
+    port: 2102
+    uuid: 3adef6ff-e848-4c83-9578-2c29c0570698
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
@@ -35,6 +53,8 @@ proxy-groups:
       - Auto
       - 4Mohsen-ebc3b22dea
       - 4Sarina-1907eaa200
+      - vless
+      - vless-01
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -43,5 +63,7 @@ proxy-groups:
     proxies:
       - 4Mohsen-ebc3b22dea
       - 4Sarina-1907eaa200
+      - vless
+      - vless-01
 rules:
   - MATCH,Proxy

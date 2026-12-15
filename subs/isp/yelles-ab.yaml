@@ -1,0 +1,62 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-9030b8e6a7
+    server: 192.36.176.201
+    port: 443
+    uuid: a3b88469-2fb9-488d-8d52-baf6c1b0f832
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: assets.nyakawai.shop
+    reality-opts:
+      public-key: Z3_tLvDtWVRRtD4BtmIoFjlKe7GhsWFx9CRcER3EmXI
+      short-id: f8acaeba13c7b24d
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-9fd872028d
+    server: 192.36.176.201
+    port: 443
+    uuid: d8a9b3c7-3618-4d67-b881-5d8bd4db1b32
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: assets.nyakawai.shop
+    reality-opts:
+      public-key: Z3_tLvDtWVRRtD4BtmIoFjlKe7GhsWFx9CRcER3EmXI
+      short-id: f8acaeba13c7b24d
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-6867dbebd1
+    server: 192.36.176.201
+    port: 443
+    uuid: dbb25679-9f84-4c88-887d-9ce441bc4bbf
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: assets.nyakawai.shop
+    reality-opts:
+      public-key: Z3_tLvDtWVRRtD4BtmIoFjlKe7GhsWFx9CRcER3EmXI
+      short-id: f8acaeba13c7b24d
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-9030b8e6a7
+      - 4Sarina-9fd872028d
+      - 4Nika-6867dbebd1
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-9030b8e6a7
+      - 4Sarina-9fd872028d
+      - 4Nika-6867dbebd1
+rules:
+  - MATCH,Proxy

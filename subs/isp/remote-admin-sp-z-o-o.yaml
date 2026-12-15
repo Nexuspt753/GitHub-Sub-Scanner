@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Nika-004bca9932
+    server: 193.56.240.199
+    port: 2087
+    uuid: 8f7e3278-a8e4-4d57-8767-b6f5e0ea37ff
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 17e0f2f9.zentrolamia.xyz
+    reality-opts:
+      public-key: DisEQHG3BMWpf5wU2S6U2h6wzpkam3Rq5fdKNcOnxz0
+      short-id: 7c2b1b2c7c6607fd
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-004bca9932
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-004bca9932
+rules:
+  - MATCH,Proxy

@@ -1,5 +1,22 @@
 proxies:
   - type: trojan
+    name: fastkanfig
+    server: 78.17.171.140
+    port: 2053
+    password: t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX
+    udp: true
+    tls: true
+    sni: ra-p1.victorycloud.ru
+    alpn:
+      - http/1.1
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /2fc2ec03a65d451dffa4592d68c43a29?
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: ra-p1.victorycloud.ru
+  - type: trojan
     name: pass_net
     server: 78.17.171.140
     port: 2053
@@ -48,22 +65,6 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4FreeIran-368c5f3825
-    server: 48.103.203.128
-    port: 8444
-    uuid: 15565750-bbc5-4ae8-8555-7a6f7be29caf
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: ya.ru
-    reality-opts:
-      public-key: ZBlbRKHaqXX1hXrVhCJc4Yvgh0-HQENUZv7TScKKL1k
-      short-id: 346bbe20a31439b9
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
     name: 4Mohsen-1d7b3ed9fb
     server: 48.103.203.71
     port: 8445
@@ -80,7 +81,7 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: 4FreeIran-1988450415
+    name: 4Kian-e14be06ecb
     server: 48.103.203.13
     port: 20443
     uuid: 37c7d34e-5a84-42e5-bd1f-88c5452c21af
@@ -98,23 +99,23 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - fastkanfig
       - pass_net
       - 4Sarina-fb4138e01c
       - ✅
-      - 4FreeIran-368c5f3825
       - 4Mohsen-1d7b3ed9fb
-      - 4FreeIran-1988450415
+      - 4Kian-e14be06ecb
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - fastkanfig
       - pass_net
       - 4Sarina-fb4138e01c
       - ✅
-      - 4FreeIran-368c5f3825
       - 4Mohsen-1d7b3ed9fb
-      - 4FreeIran-1988450415
+      - 4Kian-e14be06ecb
 rules:
   - MATCH,Proxy

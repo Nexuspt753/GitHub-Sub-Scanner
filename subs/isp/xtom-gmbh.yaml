@@ -29,6 +29,34 @@ proxies:
       short-id: 051f20c2344a2dfd
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4FreeIran-d5a8e2dab8
+    server: germany.avara.fit
+    port: 443
+    uuid: bf958b01-e9d8-4228-85d4-c556b820e337
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: germany.avara.fit
+    reality-opts:
+      public-key: "-jdqVd5ghT8RpV2UE7wQP2nGTK1wJBvbPFD4fPOVZhM"
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-cf74a9b961
+    server: netherlands.avara.fit
+    port: 443
+    uuid: c6494b4e-e56a-4aaa-b29c-32773fefcc83
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: netherlands.avara.fit
+    reality-opts:
+      public-key: jtwwnj2p4FdgQmUliAwTBwG-4RMKTte75LSuVPVkxXQ
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
@@ -37,6 +65,8 @@ proxy-groups:
       - 4Nika-a134c6f11b
       - 4Mohsen-058dae0f13
       - 4Mohsen-a86248b750
+      - 4FreeIran-d5a8e2dab8
+      - 4Mohsen-cf74a9b961
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -46,5 +76,7 @@ proxy-groups:
       - 4Nika-a134c6f11b
       - 4Mohsen-058dae0f13
       - 4Mohsen-a86248b750
+      - 4FreeIran-d5a8e2dab8
+      - 4Mohsen-cf74a9b961
 rules:
   - MATCH,Proxy

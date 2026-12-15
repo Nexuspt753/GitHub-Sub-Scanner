@@ -1,0 +1,23 @@
+proxies:
+  - type: ss
+    name: 4Mohsen-dd0c7acdab
+    server: Ippppp-286262626---------------101010101.kafsh-topakin.ir
+    port: 48768
+    cipher: aes-128-gcm
+    password: 5hZKc+RN7pHbhXdHmbo9/Fmhbeb9RFBjeCU1yvUirss=
+    udp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-dd0c7acdab
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-dd0c7acdab
+rules:
+  - MATCH,Proxy

@@ -1,19 +1,5 @@
 proxies:
   - type: vless
-    name: 4Sarina-1efbf3f060
-    server: 212.193.164.132
-    port: 443
-    uuid: 31c9a9c4-bcdb-40a8-a7c7-03215a15fa2e
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: oracle.com
-    reality-opts:
-      public-key: aFbCyrLOre-V3ORpBjqenGfDt62Ng_i1sSq-DmZHVgc
-      short-id: 89e0494514ec
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4Nika-ae4339811d
     server: 212.193.162.124
     port: 443
@@ -28,70 +14,18 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
-  - type: vless
-    name: 4Kian-afe4c0308c
-    server: 212.193.162.88
-    port: 3443
-    uuid: 5b21ae28-5efb-49cd-bb98-8b7eb3aa990a
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: translate.yandex.ru
-    reality-opts:
-      public-key: w4rmObA0Pc62o_eRgZ5OvcEYqmnoC1Z8pfxacMH04Xc
-      short-id: c8381e1c
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4FreeIran-40aec3445a
-    server: 212.193.162.88
-    port: 4443
-    uuid: 96544c2f-2199-4cf2-bffc-df7e0105051e
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: dzen.ru
-    reality-opts:
-      public-key: n6_DOqb7eFbKW-fCiy4slU072LLdyF710Xgm2c0ioT8
-      short-id: c9feee60
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Kian-b2dc44fc34
-    server: 212.193.162.88
-    port: 9448
-    uuid: e619af60-043e-4636-878e-0add35e36791
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: dzen.ru
-    reality-opts:
-      public-key: FQHucknbcDZArmJcsWHS8FEeVxooGL2jCRgf1yYK-ik
-      short-id: 7062de7476118c96
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-1efbf3f060
       - 4Nika-ae4339811d
-      - 4Kian-afe4c0308c
-      - 4FreeIran-40aec3445a
-      - 4Kian-b2dc44fc34
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-1efbf3f060
       - 4Nika-ae4339811d
-      - 4Kian-afe4c0308c
-      - 4FreeIran-40aec3445a
-      - 4Kian-b2dc44fc34
 rules:
   - MATCH,Proxy
