@@ -1,18 +1,44 @@
 proxies:
   - type: vless
-    name: Athens · 4Kian-b007927a54
-    server: 82.47.179.25
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    name: Thessaloniki · @hex_proxy
+    server: 85.90.197.220
+    port: 443
+    uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: cloudflare.com
+    servername: www.cloudflare.com
     reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
+      public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
+      short-id: 94acb54627612d43
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: Thessaloniki · 4FreeIran-f04acfeebb
+    server: greeeeeek.pumpkinpie.study
+    port: 443
+    uuid: 8f6e49e6-7f03-4f10-9da9-1716158d80ed
+    udp: true
+    tls: true
+    client-fingerprint: random
+    servername: greeeeeek.pumpkinpie.study
+    reality-opts:
+      public-key: lza1anie-lqVSKrFdfSzq4XLd8Ge2qyCDkgZb1xr1k0
+      short-id: 9fa5c0092361b848
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vmess
+    name: Athens · 4Mohsen-9192499138
+    server: 82.47.179.24
+    port: 11371
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: xmfhlpy.com
   - type: vmess
     name: Athens · 4Nika-28493c29c8
     server: 82.47.179.24
@@ -24,34 +50,24 @@ proxies:
     xudp: true
     skip-cert-verify: false
     tls: true
-  - type: vmess
-    name: Athens · 4Kian-6548782c67
-    server: 82.47.179.24
-    port: 11371
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: xmfhlpy.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - Athens · 4Kian-b007927a54
+      - Thessaloniki · @hex_proxy
+      - Thessaloniki · 4FreeIran-f04acfeebb
+      - Athens · 4Mohsen-9192499138
       - Athens · 4Nika-28493c29c8
-      - Athens · 4Kian-6548782c67
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Athens · 4Kian-b007927a54
+      - Thessaloniki · @hex_proxy
+      - Thessaloniki · 4FreeIran-f04acfeebb
+      - Athens · 4Mohsen-9192499138
       - Athens · 4Nika-28493c29c8
-      - Athens · 4Kian-6548782c67
 rules:
   - MATCH,Proxy

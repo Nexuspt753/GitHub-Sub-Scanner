@@ -1,20 +1,6 @@
 proxies:
-  - type: ss
-    name: 4Sarina-3cf1182e6b
-    server: 203.236.144.48
-    port: 8388
-    cipher: aes-256-gcm
-    password: NekoClaudeKorean2026!
-    udp: true
-  - type: ss
-    name: ConfigV2RayNG
-    server: 203.236.144.48
-    port: 8388
-    cipher: aes-256-gcm
-    password: NekoClaudeKorean2026!
-    udp: true
   - type: vless
-    name: ConfigV2RayNG-01
+    name: ConfigV2RayNG
     server: 203.227.191.97
     port: 443
     uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
@@ -28,7 +14,7 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Nika-2b864de362
+    name: VConfing
     server: 203.227.191.97
     port: 443
     uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
@@ -46,19 +32,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Sarina-3cf1182e6b
       - ConfigV2RayNG
-      - ConfigV2RayNG-01
-      - 4Nika-2b864de362
+      - VConfing
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-3cf1182e6b
       - ConfigV2RayNG
-      - ConfigV2RayNG-01
-      - 4Nika-2b864de362
+      - VConfing
 rules:
   - MATCH,Proxy

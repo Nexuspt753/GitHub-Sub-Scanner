@@ -56,33 +56,6 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: "[173951]"
-    server: 144.31.150.140
-    port: 443
-    uuid: c071224a-5feb-417a-bb27-94980718e805
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: fl1.sky-vault.top
-    reality-opts:
-      public-key: _KTsOFhGnC0W28ZqO8_FApozMp7tJ9cVBTLKLAA_OR0
-      short-id: ae64c9b46bff174a
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Mohsen-05b915c112
-    server: 87.232.116.50
-    port: 443
-    uuid: 645710cd-317d-420b-bb07-db6620cc65d0
-    udp: true
-    tls: true
-    client-fingerprint: edge
-    servername: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
     name: 4Nika-64b56ce3cf
     server: 144.31.150.140
     port: 443
@@ -96,6 +69,24 @@ proxies:
       short-id: ae64c9b46bff174a
     flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: 4Mohsen-f30ff4499b
+    server: germanyhetz.onlinernet.ir
+    port: 443
+    uuid: 11edc5c6-bd3f-48f5-ae44-7b61758f323b
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: germanyhetz.onlinernet.ir
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: germanyhetz.onlinernet.ir
 proxy-groups:
   - name: Proxy
     type: select
@@ -105,9 +96,8 @@ proxy-groups:
       - mehrosaboran
       - 4Kian-0052d10a41
       - 4FreeIran-ddd45ae668
-      - "[173951]"
-      - 4Mohsen-05b915c112
       - 4Nika-64b56ce3cf
+      - 4Mohsen-f30ff4499b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -118,8 +108,7 @@ proxy-groups:
       - mehrosaboran
       - 4Kian-0052d10a41
       - 4FreeIran-ddd45ae668
-      - "[173951]"
-      - 4Mohsen-05b915c112
       - 4Nika-64b56ce3cf
+      - 4Mohsen-f30ff4499b
 rules:
   - MATCH,Proxy

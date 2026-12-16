@@ -1,29 +1,30 @@
 proxies:
   - type: vless
-    name: 4Sarina-66d6d8acd8
-    server: 217.60.147.54
-    port: 443
-    uuid: c92f130b-7679-49eb-9473-8b6fea5dd0cf
+    name: 4Jadi-a960ddc98b
+    server: 217.60.147.112
+    port: 20443
+    uuid: 23713c33-60ea-43d9-9163-13339bb6d5ff
     udp: true
     tls: true
-    client-fingerprint: edge
-    servername: 217.60.147.54
+    client-fingerprint: firefox
+    servername: fin.meow1one.com
+    reality-opts:
+      public-key: 6FoAs0oLXEsdXYFPOoNdT3HY9od6vfruyXgkZ9lfT28
+      short-id: 4fc15abb80ba6b31
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-66d6d8acd8
+      - 4Jadi-a960ddc98b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-66d6d8acd8
+      - 4Jadi-a960ddc98b
 rules:
   - MATCH,Proxy

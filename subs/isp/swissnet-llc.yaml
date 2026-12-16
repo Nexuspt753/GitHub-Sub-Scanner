@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Jadi-411195ed45
+    server: 31.56.209.130
+    port: 443
+    uuid: 01a27ee7-ec5c-7763-86ed-769daebeb688
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 31.56.209.65
+    reality-opts:
+      public-key: wTNuN47h1liFpuQsqhF5AVGCioMPLuNVXtUVONzyTzM
+      short-id: 2d1678112cab3716
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-411195ed45
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-411195ed45
+rules:
+  - MATCH,Proxy

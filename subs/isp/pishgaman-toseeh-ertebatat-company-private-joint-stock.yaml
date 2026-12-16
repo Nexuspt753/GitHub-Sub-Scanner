@@ -18,32 +18,12 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4Sarina-553e46ca46
-    server: mooz.arman-a.ir
-    port: 35454
-    uuid: 5df000b6-0279-47e6-8210-2716232884a6
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - h3
-      - h2
-      - http/1.1
-    servername: vip.skplshop.ir
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - vmesskhodam
-      - 4Sarina-553e46ca46
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -51,6 +31,5 @@ proxy-groups:
     tolerance: 100
     proxies:
       - vmesskhodam
-      - 4Sarina-553e46ca46
 rules:
   - MATCH,Proxy

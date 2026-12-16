@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-09b88d7feb
+    server: gr2.devmixa.ir
+    port: 18139
+    uuid: b9ec45d9-0e0e-41e7-9807-937eebe982fd
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: play.google.com
+    reality-opts:
+      public-key: vyPK3J9-0mxe6Qk_SH--oJHR3r7Zzqzl3K9aQoVOo30
+      short-id: 3dc509d2bae69071
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-09b88d7feb
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-09b88d7feb
+rules:
+  - MATCH,Proxy

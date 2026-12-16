@@ -1,28 +1,26 @@
 proxies:
-  - type: vless
-    name: 4Kian-c11ba53004
-    server: 5.160.131.102
-    port: 51097
-    uuid: 9364697f-cee4-4b14-95fa-ac3eed5ade54
+  - type: vmess
+    name: 4FreeIran-91d110c299
+    server: uu.soralis.ir
+    port: 2087
+    uuid: 655e002b-98e3-45b8-b6fe-57f18931b367
+    alterId: 0
+    cipher: auto
     udp: true
     xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-c11ba53004
+      - 4FreeIran-91d110c299
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-c11ba53004
+      - 4FreeIran-91d110c299
 rules:
   - MATCH,Proxy

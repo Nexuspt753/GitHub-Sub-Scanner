@@ -1,29 +1,34 @@
 proxies:
   - type: vless
-    name: 4Mohsen-08e415ff25
-    server: dl.hessabb.ir
-    port: 2051
-    uuid: 0ca340c0-5e43-46b0-8690-31f92a78a198
+    name: 4Nika-27f114bb19
+    server: api2.safebridge.ir
+    port: 8443
+    uuid: 9955847f-fa71-4179-8123-1a30c275f51a
     udp: true
+    tls: true
+    client-fingerprint: random
+    alpn:
+      - http/1.1
+    servername: uk.safebridge.ir
     xudp: true
     network: ws
     ws-opts:
-      path: /download
+      path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: dl.hessabb.ir
+        Host: uk.safebridge.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-08e415ff25
+      - 4Nika-27f114bb19
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-08e415ff25
+      - 4Nika-27f114bb19
 rules:
   - MATCH,Proxy

@@ -1,23 +1,29 @@
 proxies:
-  - type: hysteria2
-    name: 4Mohsen-c51e51a5bc
-    server: starlink-fit2.251313.xyz
-    port: 443
-    password: MxVP5vREzh_ugO-cdR8F7udW
-    sni: www.cloudflare.com
-    skip-cert-verify: true
+  - type: vless
+    name: 4Nika-54b134cf90
+    server: 92.6.221.155
+    port: 26261
+    uuid: 0a66dfee-7f0c-4a19-b2de-ba632facc32e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: w-7Zi8h9ZuTV9WKJdWr5x1HkOQWnrBorOqJIdgNsHRg
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-c51e51a5bc
+      - 4Nika-54b134cf90
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-c51e51a5bc
+      - 4Nika-54b134cf90
 rules:
   - MATCH,Proxy

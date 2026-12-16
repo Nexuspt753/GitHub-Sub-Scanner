@@ -1,9 +1,23 @@
 proxies:
+  - type: ss
+    name: 4FreeIran-803d91ce40
+    server: netherlandemg.zeromusix.top
+    port: 6464
+    cipher: chacha20-ietf-poly1305
+    password: I2a_NSONeVOie_XwIv6nNs5aZrqFpGgM
+    udp: true
   - type: vless
     name: 4Kian-d0f7335c94
     server: run.koomeh.net
     port: 8783
     uuid: 559400a8-34e2-4e3c-992e-3ce5b5eb2a9e
+    udp: true
+    xudp: true
+  - type: vless
+    name: 4Sarina-964287aa5a
+    server: run.koomeh.net
+    port: 8682
+    uuid: 82df7ac9-f637-4f74-96dc-6b4a6912ddd3
     udp: true
     xudp: true
   - type: vmess
@@ -22,38 +36,24 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: play.google.com
-  - type: vmess
-    name: 4Sarina-21cc875c63
-    server: tun1.warzhost.ir
-    port: 2082
-    uuid: c6685dbb-ded3-4c3c-b2c5-f631892a3fe6
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: play.google.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4FreeIran-803d91ce40
       - 4Kian-d0f7335c94
+      - 4Sarina-964287aa5a
       - 4Jadi-a7cbeb551a
-      - 4Sarina-21cc875c63
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-803d91ce40
       - 4Kian-d0f7335c94
+      - 4Sarina-964287aa5a
       - 4Jadi-a7cbeb551a
-      - 4Sarina-21cc875c63
 rules:
   - MATCH,Proxy

@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: VPsave
+    server: 103.137.215.121
+    port: 443
+    uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
+      short-id: 9de0781494911ff3
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: "[185272]"
     server: 103.137.215.121
     port: 443
@@ -14,7 +28,7 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: ConfigV2RayNG
+    name: 🇯🇵244769
     server: 103.137.215.121
     port: 443
     uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
@@ -27,36 +41,34 @@ proxies:
       short-id: 9de0781494911ff3
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Sarina-2ee7e60833
-    server: 116.206.93.33
+  - type: vmess
+    name: 4Sarina-26a5ab4259
+    server: 116.206.92.180
     port: 443
-    uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+    uuid: a7e26545-0fb8-4d50-94bc-3740d57a33e8
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.apple.com
-    reality-opts:
-      public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
-      short-id: 9b395e284c122848
-    flow: xtls-rprx-vision
     xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - VPsave
       - "[185272]"
-      - ConfigV2RayNG
-      - 4Sarina-2ee7e60833
+      - 🇯🇵244769
+      - 4Sarina-26a5ab4259
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - VPsave
       - "[185272]"
-      - ConfigV2RayNG
-      - 4Sarina-2ee7e60833
+      - 🇯🇵244769
+      - 4Sarina-26a5ab4259
 rules:
   - MATCH,Proxy

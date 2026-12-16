@@ -14,19 +14,6 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Jadi-9ed9ce67c6
-    server: 95.128.71.79
-    port: 14430
-    uuid: 8cef7621-c6f0-486e-b51d-59c30c5b0b25
-    udp: true
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: 95.128.71.79
-  - type: vless
     name: 4Mohsen-38dc1553b0
     server: 178.172.227.228
     port: 10444
@@ -40,14 +27,27 @@ proxies:
       short-id: 8debcf36f1cc69ff
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Kian-3c34a386e5
+    server: 178.172.227.228
+    port: 14430
+    uuid: b6e5dc56-836f-48c1-9163-b0b0b43b647d
+    udp: true
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 178.172.227.228
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Nika-32a38b93be
-      - 4Jadi-9ed9ce67c6
       - 4Mohsen-38dc1553b0
+      - 4Kian-3c34a386e5
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -55,7 +55,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-32a38b93be
-      - 4Jadi-9ed9ce67c6
       - 4Mohsen-38dc1553b0
+      - 4Kian-3c34a386e5
 rules:
   - MATCH,Proxy

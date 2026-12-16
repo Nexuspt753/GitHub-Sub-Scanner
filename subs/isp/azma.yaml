@@ -1,0 +1,26 @@
+proxies:
+  - type: vmess
+    name: 4Sarina-713500f42c
+    server: aeli.orevix.ir
+    port: 4200
+    uuid: 40052699-47f0-4815-9725-c1698d1b0648
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-713500f42c
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-713500f42c
+rules:
+  - MATCH,Proxy
