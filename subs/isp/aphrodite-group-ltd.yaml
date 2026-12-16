@@ -1,22 +1,16 @@
 proxies:
   - type: vless
-    name: probabblynot-mci4
-    server: 155.212.240.147
-    port: 2087
-    uuid: probabblynot-ch
+    name: vless
+    server: cnam2.avngshop.ir
+    port: 443
+    uuid: 66d4ea4d-e5dd-4c5f-aae3-ff6af5180656
     udp: true
     tls: true
     client-fingerprint: chrome
     alpn:
-      - http/1.1
-    servername: probabblynot.fazelextremeisreal.com
+      - h3
+      - h2
     xudp: true
-    network: ws
-    ws-opts:
-      path: /@probabblynot
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: probabblynot.fazelextremeisreal.com
   - type: vless
     name: 4Sarina-d7375318e7
     server: 155.212.240.147
@@ -40,7 +34,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - probabblynot-mci4
+      - vless
       - 4Sarina-d7375318e7
   - name: Auto
     type: url-test
@@ -48,7 +42,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - probabblynot-mci4
+      - vless
       - 4Sarina-d7375318e7
 rules:
   - MATCH,Proxy

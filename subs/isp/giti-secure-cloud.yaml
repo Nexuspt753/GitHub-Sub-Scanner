@@ -1,37 +1,8 @@
 proxies:
   - type: vless
-    name: 4Mohsen-ebc3b22dea
-    server: mt.parhamm1.ir
-    port: 26181
-    uuid: 38b48a66-6ded-4d12-9895-ebbf46250abe
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: wikipedia.org
-    reality-opts:
-      public-key: "-iX3lVRjEk6pwISY7bhMVueewch6F3xSXo_cEkvQuk0"
-      short-id: 5634ffbc9295b548
-    xudp: true
-  - type: vless
-    name: 4Sarina-1907eaa200
-    server: mt.parhamm1.ir
-    port: 7443
-    uuid: 38b48a66-6ded-4d12-9895-ebbf46250abe
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: mt.parhamm1.ir
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: mt.parhamm1.ir
-  - type: vless
     name: vless
     server: panel.void-net.ir
-    port: 2101
+    port: 2084
     uuid: 3adef6ff-e848-4c83-9578-2c29c0570698
     udp: true
     tls: true
@@ -40,30 +11,49 @@ proxies:
   - type: vless
     name: vless-01
     server: panel.void-net.ir
+    port: 2101
+    uuid: 3adef6ff-e848-4c83-9578-2c29c0570698
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    xudp: true
+  - type: vless
+    name: vless-02
+    server: panel.void-net.ir
     port: 2102
     uuid: 3adef6ff-e848-4c83-9578-2c29c0570698
     udp: true
     tls: true
     client-fingerprint: chrome
     xudp: true
+  - type: vmess
+    name: 4Mohsen-828e5dcf31
+    server: 2.madovp.com.tr
+    port: 2053
+    uuid: 5a3a9e22-768d-4aee-a33a-dea9724944d4
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-ebc3b22dea
-      - 4Sarina-1907eaa200
       - vless
       - vless-01
+      - vless-02
+      - 4Mohsen-828e5dcf31
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-ebc3b22dea
-      - 4Sarina-1907eaa200
       - vless
       - vless-01
+      - vless-02
+      - 4Mohsen-828e5dcf31
 rules:
   - MATCH,Proxy

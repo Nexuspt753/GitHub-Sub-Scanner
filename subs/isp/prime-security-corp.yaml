@@ -1,13 +1,4 @@
 proxies:
-  - type: trojan
-    name: 4Nika-373d74f915
-    server: op.bcv1.com
-    port: 11000
-    password: da2ba9e8-dccd-44a5-ac80-dacbe128609c
-    udp: true
-    tls: true
-    sni: www.biliimg.com
-    client-fingerprint: chrome
   - type: vless
     name: 4Mohsen-71136afd73
     server: 104.251.231.205
@@ -25,36 +16,35 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: senflarelink-node-2nkx0c.pages.dev
   - type: vless
-    name: 4FreeIran-27119be047
+    name: 4Kian-c651d8f49e
     server: 104.251.231.205
     port: 8443
     uuid: a4e9d95f-1b2a-4495-aea7-23b35b750643
     udp: true
     tls: true
-    client-fingerprint: firefox
+    client-fingerprint: chrome
     servername: senflarelink-node-2nkx0c.pages.dev
     xudp: true
     network: ws
     ws-opts:
-      path: /
+      path: /fp=chrome
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-2nkx0c.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-373d74f915
       - 4Mohsen-71136afd73
-      - 4FreeIran-27119be047
+      - 4Kian-c651d8f49e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-373d74f915
       - 4Mohsen-71136afd73
-      - 4FreeIran-27119be047
+      - 4Kian-c651d8f49e
 rules:
   - MATCH,Proxy

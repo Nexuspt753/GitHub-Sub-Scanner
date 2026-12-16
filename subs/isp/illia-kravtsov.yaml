@@ -1,12 +1,14 @@
 proxies:
   - type: vless
-    name: 4Jadi-f9e0bc53c8
+    name: 4Jadi-b004e3f7b6
     server: 2.27.255.205
     port: 9443
-    uuid: b1913e3d-2d59-425f-be9b-f22b74684424
+    uuid: f3e57f3e-5d15-4b81-92ce-6caa011e28d8
     udp: true
     tls: true
     client-fingerprint: firefox
+    alpn:
+      - http/1.1
     servername: stonearchive.makhkets.ru
     flow: xtls-rprx-vision
     xudp: true
@@ -15,13 +17,13 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Jadi-f9e0bc53c8
+      - 4Jadi-b004e3f7b6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-f9e0bc53c8
+      - 4Jadi-b004e3f7b6
 rules:
   - MATCH,Proxy

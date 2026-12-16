@@ -1,30 +1,34 @@
 proxies:
   - type: vless
-    name: 4Jadi-f3b48e2993
-    server: cdn579.birtix-vids.net
-    port: 12411
-    uuid: c1ba8eb2-b313-4739-82dd-894c8b835385
+    name: 4Mohsen-df3619cff9
+    server: 31.177.111.127
+    port: 443
+    uuid: 6b93f3e0-39f5-41b6-8acd-f42ebc83ca1d
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: passport.yandex.ru
-    reality-opts:
-      public-key: HGCO5edh4RTOcNZD1vrW_rswVJY79J4umyV6Fa8h0yw
-      short-id: bd989ea279a85b8f
-    flow: xtls-rprx-vision
+    alpn:
+      - http/1.1
+    servername: 31.177.111.127
     xudp: true
+    network: ws
+    ws-opts:
+      path: /static/events/91b3d224a202/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 31.177.111.127
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-f3b48e2993
+      - 4Mohsen-df3619cff9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-f3b48e2993
+      - 4Mohsen-df3619cff9
 rules:
   - MATCH,Proxy

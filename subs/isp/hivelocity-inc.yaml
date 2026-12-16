@@ -13,12 +13,38 @@ proxies:
       short-id: c47eebaddf019503
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-e824703f85
+    server: 83.168.122.242
+    port: 443
+    uuid: 3328f319-dc53-4d89-99b7-fa3168382aad
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: pine-cabinet-l26.river-fishing.org
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-d22d651e51
+    server: 83.168.122.242
+    port: 443
+    uuid: 5f69e224-f8b4-4c69-a957-590feb610ce7
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: pine-cabinet-l26.river-fishing.org
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-218c86a88c
+      - 4Mohsen-e824703f85
+      - 4Sarina-d22d651e51
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +52,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-218c86a88c
+      - 4Mohsen-e824703f85
+      - 4Sarina-d22d651e51
 rules:
   - MATCH,Proxy

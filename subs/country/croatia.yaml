@@ -1,12 +1,42 @@
 proxies:
+  - type: ss
+    name: Zagreb · 4Nika-d422752b00
+    server: 82.47.142.9
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - type: ss
+    name: Zagreb · 4Mohsen-d8afcbdddb
+    server: leviko-hr8386.shopingggg.ir
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
   - type: vless
-    name: Sisak · 4Kian-d5adf7b8cc
+    name: Zagreb · 4FreeIran-a5253dc4f7
+    server: 151.145.192.109
+    port: 443
+    uuid: 04bceda2-98aa-4de4-bdf5-868773e552bb
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: cdn.external.exit70.eclipsecore.is
+    reality-opts:
+      public-key: W1F26bsbRDoMViVwcUoQ367J2B10WQbCMQgpgQaWeBo
+      short-id: d8f87a4176290377
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: Sisak · 4Mohsen-a804285d8f
     server: 45.95.169.31
     port: 443
     uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
     udp: true
     tls: true
     client-fingerprint: firefox
+    alpn:
+      - h2
     servername: cloud-3ijg.sagereef.org
     xudp: true
     network: grpc
@@ -28,19 +58,6 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
-    name: Sisak · 4Kian-b6f9754a3e
-    server: 45.95.169.35
-    port: 443
-    uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: pages-q2dd.sagereef.org
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
     name: Sisak · 4Kian-f63a054cf4
     server: 45.95.169.44
     port: 443
@@ -55,56 +72,41 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
-  - type: vless
-    name: Sisak · 4Nika-6eb3c8a31d
-    server: shop-2pbd.sagereef.org
-    port: 443
-    uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+  - type: vmess
+    name: Zagreb · 4Mohsen-441fafa9ff
+    server: 82.47.142.6
+    port: 11371
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - h2
-    servername: shop-2pbd.sagereef.org
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
-    name: Sisak · 4Sarina-e50e783e0c
-    server: shop-2pbd.sagereef.org
-    port: 443
-    uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
-    udp: true
+    skip-cert-verify: false
     tls: true
-    client-fingerprint: firefox
-    servername: shop-2pbd.sagereef.org
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - Sisak · 4Kian-d5adf7b8cc
+      - Zagreb · 4Nika-d422752b00
+      - Zagreb · 4Mohsen-d8afcbdddb
+      - Zagreb · 4FreeIran-a5253dc4f7
+      - Sisak · 4Mohsen-a804285d8f
       - Sisak · 4Mohsen-2be36b3359
-      - Sisak · 4Kian-b6f9754a3e
       - Sisak · 4Kian-f63a054cf4
-      - Sisak · 4Nika-6eb3c8a31d
-      - Sisak · 4Sarina-e50e783e0c
+      - Zagreb · 4Mohsen-441fafa9ff
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Sisak · 4Kian-d5adf7b8cc
+      - Zagreb · 4Nika-d422752b00
+      - Zagreb · 4Mohsen-d8afcbdddb
+      - Zagreb · 4FreeIran-a5253dc4f7
+      - Sisak · 4Mohsen-a804285d8f
       - Sisak · 4Mohsen-2be36b3359
-      - Sisak · 4Kian-b6f9754a3e
       - Sisak · 4Kian-f63a054cf4
-      - Sisak · 4Nika-6eb3c8a31d
-      - Sisak · 4Sarina-e50e783e0c
+      - Zagreb · 4Mohsen-441fafa9ff
 rules:
   - MATCH,Proxy

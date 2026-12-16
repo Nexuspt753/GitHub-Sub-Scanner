@@ -1,34 +1,28 @@
 proxies:
   - type: vless
-    name: De Quincey Village · 4Nika-dbe847c1f3
-    server: mali3.www-fifaweb.com
+    name: De Quincey Village · vless
+    server: cnam2.avngshop.ir
     port: 443
-    uuid: 760c9990-4b4b-840e-8ef1-824a410a9421
+    uuid: 66d4ea4d-e5dd-4c5f-aae3-ff6af5180656
     udp: true
     tls: true
     client-fingerprint: chrome
     alpn:
-      - http/1.1
-    servername: apitr10.cd-au.ir
+      - h3
+      - h2
     xudp: true
-    network: ws
-    ws-opts:
-      path: /odin-ssl/
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: apitr10.cd-au.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - De Quincey Village · 4Nika-dbe847c1f3
+      - De Quincey Village · vless
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - De Quincey Village · 4Nika-dbe847c1f3
+      - De Quincey Village · vless
 rules:
   - MATCH,Proxy

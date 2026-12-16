@@ -1,0 +1,41 @@
+proxies:
+  - type: vmess
+    name: Kathmandu · 4Nika-fe172df946
+    server: 147.136.86.6
+    port: 11371
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: xmfhlpy.com
+  - type: vmess
+    name: Kathmandu · 4Kian-1b34f5be2b
+    server: 147.136.86.6
+    port: 11371
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - Kathmandu · 4Nika-fe172df946
+      - Kathmandu · 4Kian-1b34f5be2b
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - Kathmandu · 4Nika-fe172df946
+      - Kathmandu · 4Kian-1b34f5be2b
+rules:
+  - MATCH,Proxy

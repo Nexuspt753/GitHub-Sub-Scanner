@@ -1,29 +1,44 @@
 proxies:
   - type: vless
-    name: 4Sarina-20c819125b
-    server: 201.10.76.172
+    name: MTMVPN-715
+    server: 201.10.76.182
     port: 443
-    uuid: 645710cd-317d-420b-bb07-db6620cc65d0
+    uuid: a75a8f66-d593-4e85-b2bd-c60039d484d8
     udp: true
     tls: true
-    client-fingerprint: edge
-    servername: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
+    client-fingerprint: chrome
+    servername: fjord-lantern.cdn.cachefleet.com
+    reality-opts:
+      public-key: 30G1qOdxicVZe5FKwRswIgK46h6n179p-iuTXY-BLj8
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+  - type: vless
+    name: 4Kian-d85efe4cf1
+    server: 201.10.76.182
+    port: 443
+    uuid: a75a8f66-d593-4e85-b2bd-c60039d484d8
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: fjord-lantern.cdn.cachefleet.com
+    reality-opts:
+      public-key: 30G1qOdxicVZe5FKwRswIgK46h6n179p-iuTXY-BLj8
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-20c819125b
+      - MTMVPN-715
+      - 4Kian-d85efe4cf1
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-20c819125b
+      - MTMVPN-715
+      - 4Kian-d85efe4cf1
 rules:
   - MATCH,Proxy

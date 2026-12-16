@@ -1,29 +1,68 @@
 proxies:
+  - type: ss
+    name: 4Sarina-dbbf6a5658
+    server: 142.214.215.218
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
   - type: vless
-    name: 🇺🇸
-    server: 66.154.101.36
-    port: 443
-    uuid: c166ca49-4af0-416d-8411-2100f7bde9fe
+    name: 4Nika-e887b433af
+    server: 142.214.215.218
+    port: 52014
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: www.tesla.com
+    client-fingerprint: random
+    servername: cloudflare.com
     reality-opts:
-      public-key: t_aj99mkcVXDY_7xI9RhWyEY3khupiGiDsGKEJ7EajM
-      short-id: 5590a9bae52e0586
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-d442c79bea
+    server: 142.214.215.218
+    port: 52014
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    udp: true
+    tls: true
+    client-fingerprint: random
+    servername: cloudflare.com
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-e624fd4682
+    server: 142.214.215.218
+    port: 8443
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    udp: true
+    tls: true
+    client-fingerprint: random
+    servername: adfstat.yandex.ru
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 🇺🇸
+      - 4Sarina-dbbf6a5658
+      - 4Nika-e887b433af
+      - 4Mohsen-d442c79bea
+      - 4Kian-e624fd4682
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 🇺🇸
+      - 4Sarina-dbbf6a5658
+      - 4Nika-e887b433af
+      - 4Mohsen-d442c79bea
+      - 4Kian-e624fd4682
 rules:
   - MATCH,Proxy

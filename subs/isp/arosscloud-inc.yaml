@@ -1,6 +1,6 @@
 proxies:
   - type: vless
-    name: 4Mohsen-ec9dd571ca
+    name: v2ray313
     server: 186.244.245.117
     port: 443
     uuid: 753c69a3-c2c5-42fc-b212-d65be44eff11
@@ -13,18 +13,34 @@ proxies:
       short-id: c5265be9bcd5c30c
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-cbacb61b1f
+    server: 186.244.245.117
+    port: 443
+    uuid: 753c69a3-c2c5-42fc-b212-d65be44eff11
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: gateway.icloud.com
+    reality-opts:
+      public-key: MTckR4GDlgw8BzqJQh5l5f9N_kUyc1RdkY4otPcmEV0
+      short-id: c5265be9bcd5c30c
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-ec9dd571ca
+      - v2ray313
+      - 4Mohsen-cbacb61b1f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-ec9dd571ca
+      - v2ray313
+      - 4Mohsen-cbacb61b1f
 rules:
   - MATCH,Proxy

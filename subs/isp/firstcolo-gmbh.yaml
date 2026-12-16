@@ -1,47 +1,29 @@
 proxies:
   - type: vless
-    name: 4Sarina-e3f9083400
-    server: de14.my-cdn.org
-    port: 443
-    uuid: 1bd325c8-4e88-475e-b115-308998a97180
+    name: 4Kian-dbc126fa71
+    server: de.infinitecreativehorizons.com
+    port: 8080
+    uuid: 0532f70d-70e4-4894-b946-f8e64a348eb3
     udp: true
-    tls: true
-    client-fingerprint: edge
-    alpn:
-      - h2
-    servername: de14.my-cdn.org
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
-    name: 4Mohsen-f6a39a4b6e
-    server: 84.200.62.235
-    port: 443
-    uuid: b71c9fb5-fcdd-427e-816a-15dd2e511829
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: de1.my-cdn.org
-    reality-opts:
-      public-key: 4EUWyCLFjgb-cDwj8ws2nC82mCY_L5VvoCia7mHPH2o
-      short-id: adbbecad
-    flow: xtls-rprx-vision
-    xudp: true
+    network: ws
+    ws-opts:
+      path: /path
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: google.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-e3f9083400
-      - 4Mohsen-f6a39a4b6e
+      - 4Kian-dbc126fa71
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-e3f9083400
-      - 4Mohsen-f6a39a4b6e
+      - 4Kian-dbc126fa71
 rules:
   - MATCH,Proxy

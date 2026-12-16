@@ -1,66 +1,23 @@
 proxies:
-  - type: vless
-    name: 4Mohsen-1fe17e61c9
-    server: 185.211.57.168
-    port: 48312
-    uuid: f47057d5-120d-4b42-b6d6-30469aef6813
+  - type: ss
+    name: 4Mohsen-b5c74b9f26
+    server: 193.58.119.99
+    port: 3023
+    cipher: 2022-blake3-aes-256-gcm
+    password: fZ0JCoSNIzlaVbPi27JtXMZczbKnalIVAmkWpvAlMMU=:ILQxGvwocnOYooSxPW9oNr5r7sHI6m7S005ixPdGN/Q=
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.cloudflare.com
-    reality-opts:
-      public-key: d9eM_jy8ztZrOf3DMq1m55VQSo7bnKcG1dRnO9ktJ2Y
-      short-id: 902c315efc
-    xudp: true
-    network: http
-    http-opts:
-      path:
-        - /
-      headers: "{}"
-  - type: vless
-    name: 4Jadi-32f046eded
-    server: tunell2027.crackerbinam.org
-    port: 48312
-    uuid: f47057d5-120d-4b42-b6d6-30469aef6813
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.cloudflare.com
-    reality-opts:
-      public-key: d9eM_jy8ztZrOf3DMq1m55VQSo7bnKcG1dRnO9ktJ2Y
-      short-id: 902c315efc
-    xudp: true
-    network: http
-    http-opts:
-      path:
-        - /
-      headers: "{}"
-  - type: vless
-    name: 4Sarina-a107fa34ec
-    server: tunell2027.crackerbinam.org
-    port: 48312
-    uuid: f47057d5-120d-4b42-b6d6-30469aef6813
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.cloudflare.com
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-1fe17e61c9
-      - 4Jadi-32f046eded
-      - 4Sarina-a107fa34ec
+      - 4Mohsen-b5c74b9f26
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-1fe17e61c9
-      - 4Jadi-32f046eded
-      - 4Sarina-a107fa34ec
+      - 4Mohsen-b5c74b9f26
 rules:
   - MATCH,Proxy

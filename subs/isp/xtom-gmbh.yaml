@@ -1,13 +1,5 @@
 proxies:
   - type: trojan
-    name: 4Nika-a134c6f11b
-    server: 194.124.216.192
-    port: 443
-    password: M08tvzYWtUEJNtbpHp
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-  - type: trojan
     name: 4Mohsen-058dae0f13
     server: nl-4.tr202512.com
     port: 443
@@ -15,6 +7,20 @@ proxies:
     udp: true
     tls: true
     client-fingerprint: chrome
+  - type: vless
+    name: 4Mohsen-1572331d15
+    server: 162.248.75.29
+    port: 443
+    uuid: 2821b8cf-0afa-45c1-8b3f-dd58515a7971
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: portal.citygrainla.com
+    reality-opts:
+      public-key: BlSccfT5tvDIOS7v9VaPd0ulUNhUdvlMjGiNzDNDUHE
+      short-id: 051f20c2344a2dfd
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vless
     name: 4Mohsen-a86248b750
     server: c20s5.portablesubmarines.com
@@ -29,54 +35,22 @@ proxies:
       short-id: 051f20c2344a2dfd
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4FreeIran-d5a8e2dab8
-    server: germany.avara.fit
-    port: 443
-    uuid: bf958b01-e9d8-4228-85d4-c556b820e337
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: germany.avara.fit
-    reality-opts:
-      public-key: "-jdqVd5ghT8RpV2UE7wQP2nGTK1wJBvbPFD4fPOVZhM"
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Mohsen-cf74a9b961
-    server: netherlands.avara.fit
-    port: 443
-    uuid: c6494b4e-e56a-4aaa-b29c-32773fefcc83
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: netherlands.avara.fit
-    reality-opts:
-      public-key: jtwwnj2p4FdgQmUliAwTBwG-4RMKTte75LSuVPVkxXQ
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-a134c6f11b
       - 4Mohsen-058dae0f13
+      - 4Mohsen-1572331d15
       - 4Mohsen-a86248b750
-      - 4FreeIran-d5a8e2dab8
-      - 4Mohsen-cf74a9b961
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-a134c6f11b
       - 4Mohsen-058dae0f13
+      - 4Mohsen-1572331d15
       - 4Mohsen-a86248b750
-      - 4FreeIran-d5a8e2dab8
-      - 4Mohsen-cf74a9b961
 rules:
   - MATCH,Proxy

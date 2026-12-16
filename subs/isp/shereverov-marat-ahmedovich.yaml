@@ -1,0 +1,23 @@
+proxies:
+  - type: ss
+    name: 4Sarina-531129ce6e
+    server: 45.87.249.131
+    port: 2066
+    cipher: chacha20-ietf-poly1305
+    password: KwURnZpEeXNFzIJViuvssQ
+    udp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-531129ce6e
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-531129ce6e
+rules:
+  - MATCH,Proxy

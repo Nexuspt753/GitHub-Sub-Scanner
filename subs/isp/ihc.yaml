@@ -1,12 +1,12 @@
 proxies:
   - type: vless
-    name: 4Nika-1f1f0989ca
+    name: 4Jadi-1c35d76764
     server: ihc185.adrtun.ru
     port: 443
     uuid: 44113a5e-91d1-0001-9cca-0797eec7173d
     udp: true
     tls: true
-    client-fingerprint: chrome
+    client-fingerprint: firefox
     servername: ads.x5.ru
     reality-opts:
       public-key: 1vSZjvhZO01oAEH3b7eebR1qF5dLU1Dq2E7xu8pwGSs
@@ -15,18 +15,69 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Nika-367d4fe56e
+    server: 46.254.17.88
+    port: 443
+    uuid: ba57d729-0730-4622-9211-eaf318421089
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: client-e007454d7473eec7.rus-buket.shop
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /api/v1/channels/4589dc5f1e7a0bcf71895539b719c803/stream/1/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Kian-c5ea44c009
+    server: client-e007454d7473eec7.rus-buket.shop
+    port: 443
+    uuid: ba57d729-0730-4622-9211-eaf318421089
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: client-e007454d7473eec7.rus-buket.shop
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /api/v1/channels/4589dc5f1e7a0bcf71895539b719c803/stream/1/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Nika-c4d0a51130
+    server: 46.254.19.39
+    port: 443
+    uuid: be7fc0ea-6548-4bb2-8f83-85973c0ea8d4
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: smartcaptcha.yandexcloud.net
+    reality-opts:
+      public-key: maEcFG2CQupwOGLZQfCreUqukBqbcvog67-zVx9exB0
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-1f1f0989ca
+      - 4Jadi-1c35d76764
+      - 4Nika-367d4fe56e
+      - 4Kian-c5ea44c009
+      - 4Nika-c4d0a51130
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-1f1f0989ca
+      - 4Jadi-1c35d76764
+      - 4Nika-367d4fe56e
+      - 4Kian-c5ea44c009
+      - 4Nika-c4d0a51130
 rules:
   - MATCH,Proxy

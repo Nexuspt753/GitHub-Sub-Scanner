@@ -1,0 +1,78 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-c419e6cdb4
+    server: 45.132.180.236
+    port: 443
+    uuid: 8625c9ef-c3a2-4721-84a1-196a96304e39
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: mail51.hotservice.icu
+    reality-opts:
+      public-key: A9mhYJj8zv39o_9q57D8wd1nVYJhLjFhVCkSqE_U-1E
+      short-id: 736f2394
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-26dd00b585
+    server: 45.132.180.94
+    port: 443
+    uuid: 8625c9ef-c3a2-4721-84a1-196a96304e39
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: portal21.hotservice.icu
+    reality-opts:
+      public-key: A9mhYJj8zv39o_9q57D8wd1nVYJhLjFhVCkSqE_U-1E
+      short-id: 736f2394
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-45abb0fec3
+    server: dashboard57.hotservice.icu
+    port: 443
+    uuid: 8625c9ef-c3a2-4721-84a1-196a96304e39
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: dashboard57.hotservice.icu
+    reality-opts:
+      public-key: A9mhYJj8zv39o_9q57D8wd1nVYJhLjFhVCkSqE_U-1E
+      short-id: 736f2394
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-7f34b01784
+    server: mail51.hotservice.icu
+    port: 443
+    uuid: 8625c9ef-c3a2-4721-84a1-196a96304e39
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: mail51.hotservice.icu
+    reality-opts:
+      public-key: A9mhYJj8zv39o_9q57D8wd1nVYJhLjFhVCkSqE_U-1E
+      short-id: 736f2394
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-c419e6cdb4
+      - 4Mohsen-26dd00b585
+      - 4Kian-45abb0fec3
+      - 4Jadi-7f34b01784
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-c419e6cdb4
+      - 4Mohsen-26dd00b585
+      - 4Kian-45abb0fec3
+      - 4Jadi-7f34b01784
+rules:
+  - MATCH,Proxy

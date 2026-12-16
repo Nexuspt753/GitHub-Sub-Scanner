@@ -1,0 +1,46 @@
+proxies:
+  - type: vless
+    name: 4Sarina-aeb1f2908a
+    server: 171.22.239.220
+    port: 443
+    uuid: 75dc4914-b905-4f13-883f-e3ddfc5afb74
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: atlas.dispatch-uae.xyz
+    reality-opts:
+      public-key: HFwKXJFSvlMF8Ch620rpoIkvr4ep6gXc7EMpG2IV8G8
+      short-id: a5ce6453ff2e5059
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-970405ce62
+    server: atlas.dispatch-uae.xyz
+    port: 443
+    uuid: 75dc4914-b905-4f13-883f-e3ddfc5afb74
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: atlas.dispatch-uae.xyz
+    reality-opts:
+      public-key: HFwKXJFSvlMF8Ch620rpoIkvr4ep6gXc7EMpG2IV8G8
+      short-id: a5ce6453ff2e5059
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-aeb1f2908a
+      - 4FreeIran-970405ce62
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-aeb1f2908a
+      - 4FreeIran-970405ce62
+rules:
+  - MATCH,Proxy
