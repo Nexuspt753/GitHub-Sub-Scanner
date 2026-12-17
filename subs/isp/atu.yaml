@@ -1,0 +1,34 @@
+proxies:
+  - type: vless
+    name: 4Jadi-5ee3ebe375
+    server: 5.160.252.205
+    port: 2053
+    uuid: a3d985d8-e6d9-4301-91d5-c26615967fc0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: 45.144.48.149
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /8d9568d465b48ae22a1ed41f
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 45.144.48.149
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-5ee3ebe375
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-5ee3ebe375
+rules:
+  - MATCH,Proxy

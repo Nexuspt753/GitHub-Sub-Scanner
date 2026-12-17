@@ -1,9 +1,9 @@
 proxies:
   - type: vless
-    name: v2ray_phoenix
-    server: 178.214.125.5
+    name: hex_proxy
+    server: 178.214.125.6
     port: 443
-    uuid: b97f0812-31dd-4855-9e6d-c27d235e7637
+    uuid: 8e0f350a-d57a-4f59-945a-1ca52efda968
     udp: true
     tls: true
     client-fingerprint: chrome
@@ -28,6 +28,20 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
+    name: v2ray_phoenix
+    server: 178.214.125.5
+    port: 443
+    uuid: b97f0812-31dd-4855-9e6d-c27d235e7637
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 7k2mx9qvwp.mail.ru
+    reality-opts:
+      public-key: ZxCwJxbsZWJYYCPzeWj7_fxJMVhwh4XGfpvjmEIQjHY
+      short-id: 6172ba9cffe9c22f
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Mohsen-183061e57c
     server: 178.214.125.6
     port: 443
@@ -42,13 +56,13 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4FreeIran-88a627ca8a
-    server: 178.214.125.5
+    name: 4Mohsen-70c199e7c4
+    server: 178.214.125.7
     port: 443
-    uuid: b97f0812-31dd-4855-9e6d-c27d235e7637
+    uuid: 965e3b0e-c670-490a-a678-a5f94bb6c905
     udp: true
     tls: true
-    client-fingerprint: chrome
+    client-fingerprint: firefox
     servername: 7k2mx9qvwp.mail.ru
     reality-opts:
       public-key: ZxCwJxbsZWJYYCPzeWj7_fxJMVhwh4XGfpvjmEIQjHY
@@ -60,19 +74,21 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - v2ray_phoenix
+      - hex_proxy
       - 4Jadi-9c8cf82354
+      - v2ray_phoenix
       - 4Mohsen-183061e57c
-      - 4FreeIran-88a627ca8a
+      - 4Mohsen-70c199e7c4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - v2ray_phoenix
+      - hex_proxy
       - 4Jadi-9c8cf82354
+      - v2ray_phoenix
       - 4Mohsen-183061e57c
-      - 4FreeIran-88a627ca8a
+      - 4Mohsen-70c199e7c4
 rules:
   - MATCH,Proxy

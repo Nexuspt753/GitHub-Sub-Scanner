@@ -1,7 +1,14 @@
 proxies:
   - type: vless
-    name: 4Jadi-1674a34d8e
-    server: amst.hnetia.ir
+    name: vless
+    server: al22.hnetia.ir
+    port: 80
+    uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+    udp: true
+    xudp: true
+  - type: vless
+    name: 4Kian-aed70284f6
+    server: al22.hnetia.ir
     port: 80
     uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
     udp: true
@@ -11,13 +18,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Jadi-1674a34d8e
+      - vless
+      - 4Kian-aed70284f6
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-1674a34d8e
+      - vless
+      - 4Kian-aed70284f6
 rules:
   - MATCH,Proxy
