@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Kian-775ed2d008
+    server: 478e9.ggdrops.cc
+    port: 443
+    uuid: 71dfa832-3713-442d-8df7-e743dbd94465
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 478e9.ggdrops.cc
+    reality-opts:
+      public-key: QHh_UJffm-Oe4QtuSljlmCBlgCPidsAVY-DGfK9DoCg
+      short-id: 9cc9137a
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-775ed2d008
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-775ed2d008
+rules:
+  - MATCH,Proxy

@@ -1,19 +1,5 @@
 proxies:
   - type: vless
-    name: meliproxyy
-    server: us1.transitbp2systems.com
-    port: 443
-    uuid: f1811eb4-f1c0-11f1-992d-bae97b3a6843
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: us1.transitbp2systems.com
-    reality-opts:
-      public-key: 2hpuvlX2_GG1vbkdyEfhebRe1iafuJxB9wengVIq3l4
-      short-id: 236306e7c1f68927
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: MTMVPN-2008
     server: us1.transitbp2systems.com
     port: 443
@@ -56,7 +42,7 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: meliproxyy-01
+    name: meliproxyy
     server: us1.transitbp2systems.com
     port: 443
     uuid: f1811eb4-f1c0-11f1-992d-bae97b3a6843
@@ -74,21 +60,19 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - meliproxyy
       - MTMVPN-2008
       - MTMVPN-2030
       - Telegram
-      - meliproxyy-01
+      - meliproxyy
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - meliproxyy
       - MTMVPN-2008
       - MTMVPN-2030
       - Telegram
-      - meliproxyy-01
+      - meliproxyy
 rules:
   - MATCH,Proxy

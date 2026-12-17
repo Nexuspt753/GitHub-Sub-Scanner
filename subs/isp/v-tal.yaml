@@ -1,0 +1,29 @@
+proxies:
+  - type: vless
+    name: 4Kian-4bca75d258
+    server: xray2.rocket-x0net.com
+    port: 28820
+    uuid: 322aed00-af0a-4598-aa7b-eb856dbb80f3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: weatherunderground.com
+    reality-opts:
+      public-key: 11qIuOMIVtYDntOKvBbsbiJrBrq4qAQiIhw0uGatTVE
+      short-id: 8351d17adde34f
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-4bca75d258
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-4bca75d258
+rules:
+  - MATCH,Proxy

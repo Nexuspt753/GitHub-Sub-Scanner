@@ -4,20 +4,6 @@ proxies:
     server: tr.xn--9kqx4sc0n.shop
     port: 21325
     password: afc8e385-dc0f-4b26-a5ed-b0fbf08b9df6
-  - type: vless
-    name: VEGAAS_VPN
-    server: 153.79.248.159
-    port: 2087
-    uuid: 59dcf86b-3174-4ea4-83a3-307b618554d2
-    udp: true
-    xudp: true
-  - type: vless
-    name: 4Nika-b5fc4203ed
-    server: 153.79.248.159
-    port: 2087
-    uuid: 59dcf86b-3174-4ea4-83a3-307b618554d2
-    udp: true
-    xudp: true
   - type: vmess
     name: 4Jadi-9974c7f9c7
     server: hohm.microsoft.com
@@ -69,17 +55,33 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: hohm.microsoft.com
+  - type: vmess
+    name: 4Mohsen-3f57c581ea
+    server: hohm.microsoft.com
+    port: 443
+    uuid: 2b214122-1906-428a-bbb7-a039cbb7cd5c
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /9JZFDTKE
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: hohm.microsoft.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4FreeIran-25179dc25d
-      - VEGAAS_VPN
-      - 4Nika-b5fc4203ed
       - 4Jadi-9974c7f9c7
       - 4Jadi-afc31c015d
       - 4FreeIran-828dcde26d
+      - 4Mohsen-3f57c581ea
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -87,10 +89,9 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4FreeIran-25179dc25d
-      - VEGAAS_VPN
-      - 4Nika-b5fc4203ed
       - 4Jadi-9974c7f9c7
       - 4Jadi-afc31c015d
       - 4FreeIran-828dcde26d
+      - 4Mohsen-3f57c581ea
 rules:
   - MATCH,Proxy

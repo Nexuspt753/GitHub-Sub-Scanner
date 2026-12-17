@@ -13,12 +13,27 @@ proxies:
       short-id: 9e4eced6e98ed4d4
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-8c794e779d
+    server: lve.chick-chirik.com
+    port: 443
+    uuid: fe46a700-2331-4940-9b05-21c9d5ae87b1
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: lv-forward-test.chick-chirik.com
+    reality-opts:
+      public-key: OO9Wo9lS8krZGRCqE7LfulT1ge4yUvWL18npqlswynI
+      short-id: 14cb261561314187
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - leviconfigs🪐-13
+      - 4Mohsen-8c794e779d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - leviconfigs🪐-13
+      - 4Mohsen-8c794e779d
 rules:
   - MATCH,Proxy

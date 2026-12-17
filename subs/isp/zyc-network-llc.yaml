@@ -1,32 +1,32 @@
 proxies:
-  - type: vmess
-    name: 4Mohsen-7a4ea641a2
-    server: byr3a.xiaoyan.io
-    port: 16622
-    uuid: 904f0569-8695-466f-97cf-0de2face1b46
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4Kian-9716f1f49a
+    server: 23.156.153.40
+    port: 443
+    uuid: 99c5b713-dedf-4a10-8070-916ff3f49b0e
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: fs.qicai99.com
     xudp: true
-    skip-cert-verify: false
     network: ws
     ws-opts:
-      path: /
+      path: /fp=chrome
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: f9309cc88637c26f552a1a64fb311cae.mobgslb.tbcache.com
+        Host: fs.qicai99.com
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-7a4ea641a2
+      - 4Kian-9716f1f49a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-7a4ea641a2
+      - 4Kian-9716f1f49a
 rules:
   - MATCH,Proxy
