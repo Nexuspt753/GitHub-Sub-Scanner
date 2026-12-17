@@ -1,9 +1,30 @@
 proxies:
   - type: vless
-    name: 4Nika-a1936d8b68
-    server: 89.106.206.29
-    port: 43973
-    uuid: 096959ae-1104-40a6-b089-601c6606ad00
+    name: vless
+    server: al22.hnetia.ir
+    port: 80
+    uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+    udp: true
+    xudp: true
+  - type: vless
+    name: vless-01
+    server: amst.hnetia.ir
+    port: 80
+    uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+    udp: true
+    xudp: true
+  - type: vless
+    name: 4Kian-aed70284f6
+    server: al22.hnetia.ir
+    port: 80
+    uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+    udp: true
+    xudp: true
+  - type: vless
+    name: 4Jadi-1674a34d8e
+    server: amst.hnetia.ir
+    port: 80
+    uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
     udp: true
     xudp: true
 proxy-groups:
@@ -11,13 +32,19 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Nika-a1936d8b68
+      - vless
+      - vless-01
+      - 4Kian-aed70284f6
+      - 4Jadi-1674a34d8e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-a1936d8b68
+      - vless
+      - vless-01
+      - 4Kian-aed70284f6
+      - 4Jadi-1674a34d8e
 rules:
   - MATCH,Proxy

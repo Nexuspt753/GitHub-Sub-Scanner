@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: MTMVPN-3001
+    server: tr.devmixa.ir
+    port: 18139
+    uuid: b9ec45d9-0e0e-41e7-9807-937eebe982fd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: play.google.com
+    reality-opts:
+      public-key: vyPK3J9-0mxe6Qk_SH--oJHR3r7Zzqzl3K9aQoVOo30
+      short-id: 3dc509d2bae69071
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-bdf1f240af
     server: tr.devmixa.ir
     port: 18139
@@ -18,6 +32,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - MTMVPN-3001
       - 4Kian-bdf1f240af
   - name: Auto
     type: url-test
@@ -25,6 +40,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - MTMVPN-3001
       - 4Kian-bdf1f240af
 rules:
   - MATCH,Proxy

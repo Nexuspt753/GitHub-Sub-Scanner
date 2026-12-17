@@ -1,16 +1,27 @@
 proxies:
   - type: vless
-    name: 4Mohsen-0bb057bb88
-    server: 810c0dd15a7c.salzivo.ir
-    port: 8080
-    uuid: 410bc842-c3df-4fc5-9e11-0feab5c97d64
+    name: 4Jadi-9110cae7c4
+    server: 217.216.242.7
+    port: 52014
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     udp: true
     tls: true
-    client-fingerprint: chrome
-    servername: www.hexogate.net
+    client-fingerprint: random
+    servername: cloudflare.com
     reality-opts:
-      public-key: GTdGxDMN3PNfdwYe0N2YsjhhOGCN4iVjyBWbmtS0PAA
-      short-id: 1cbc156ff9ed89b7
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-24178d4bce
+    server: 217.216.242.7
+    port: 52014
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    udp: true
+    tls: true
+    client-fingerprint: random
+    servername: cloudflare.com
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -18,13 +29,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-0bb057bb88
+      - 4Jadi-9110cae7c4
+      - 4Mohsen-24178d4bce
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-0bb057bb88
+      - 4Jadi-9110cae7c4
+      - 4Mohsen-24178d4bce
 rules:
   - MATCH,Proxy

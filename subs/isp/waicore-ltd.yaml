@@ -5,18 +5,16 @@ proxies:
     port: 443
     password: 549766c3-fa5f-471e-8031-ffc1f8d5064f
   - type: vless
-    name: 4Sarina-756f789e8b
-    server: 138.124.41.107
+    name: vless
+    server: 138.124.37.18
     port: 443
-    uuid: 5a5df65a-4977-4090-9974-f41effc55e11
+    uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: vk.orbivault.ru
+    client-fingerprint: chrome
+    servername: de-modx.nodexphere.net
     reality-opts:
-      public-key: xvswQU7xYR1z-LsrU6mmG4jS01TpoJ6Bhky76v9tvUM
-      short-id: 8528372c50
-    flow: xtls-rprx-vision
+      public-key: mvftK1HPHzpwowTw8ElAwf-GEECYx38GCTq4ihhEmAY
     xudp: true
   - type: vless
     name: 4Nika-ce9f2f9364
@@ -30,14 +28,32 @@ proxies:
     reality-opts:
       public-key: mvftK1HPHzpwowTw8ElAwf-GEECYx38GCTq4ihhEmAY
     xudp: true
+  - type: vmess
+    name: 4Jadi-f99d8f21af
+    server: 95.85.233.138
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-d0cc36fa9c
-      - 4Sarina-756f789e8b
+      - vless
       - 4Nika-ce9f2f9364
+      - 4Jadi-f99d8f21af
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -45,7 +61,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-d0cc36fa9c
-      - 4Sarina-756f789e8b
+      - vless
       - 4Nika-ce9f2f9364
+      - 4Jadi-f99d8f21af
 rules:
   - MATCH,Proxy

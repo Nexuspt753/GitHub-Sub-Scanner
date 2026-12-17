@@ -1,11 +1,4 @@
 proxies:
-  - type: ss
-    name: 4Jadi-b01abee555
-    server: u.s.5.k.3.y.m.3.b.sg02-ae5.entry.v51124-1.qpon
-    port: 20075
-    cipher: aes-256-gcm
-    password: 1b8cfa28-ff20-330a-8ed9-4da72d4c72ac
-    udp: true
   - type: vmess
     name: 4Sarina-77b0b7d0af
     server: b.d.h.3.z.y.2.e.d.hk09-vm5.entry.v51124-5.qpon
@@ -16,38 +9,18 @@ proxies:
     udp: true
     xudp: true
     skip-cert-verify: false
-  - type: vmess
-    name: 4Mohsen-a517fdb9b0
-    server: r.s.n.k.k.y.y.3.b.hk10-vm5.entry.v51124-1.qpon
-    port: 13483
-    uuid: 1b8cfa28-ff20-330a-8ed9-4da72d4c72ac
-    alterId: 1
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: speedtest-bgp-01-10.entry-0.chinasnow.net
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-b01abee555
       - 4Sarina-77b0b7d0af
-      - 4Mohsen-a517fdb9b0
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-b01abee555
       - 4Sarina-77b0b7d0af
-      - 4Mohsen-a517fdb9b0
 rules:
   - MATCH,Proxy

@@ -1,0 +1,32 @@
+proxies:
+  - type: vless
+    name: 4Sarina-73de94aea4
+    server: rpc.cloudgarage.org
+    port: 443
+    uuid: 8b6d7851-4801-4a88-be37-e7f29995b331
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: rpc.cloudgarage.org
+    reality-opts:
+      public-key: NCcBFRFhc3ORxmipW4KkiFV8FffNjDtbJSRiPlz0URg
+      short-id: e4b521630d9d8555
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-73de94aea4
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-73de94aea4
+rules:
+  - MATCH,Proxy

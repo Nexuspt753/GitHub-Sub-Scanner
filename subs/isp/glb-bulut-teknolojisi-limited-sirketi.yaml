@@ -1,5 +1,33 @@
 proxies:
   - type: vless
+    name: fastkanfig
+    server: 194.59.40.85
+    port: 13443
+    uuid: b4259b39-4b46-41d9-8182-f6f2af79f048
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: edge.bruhvpn.ru
+    reality-opts:
+      public-key: UEWZ6lJ3HYU8LVIjgE1vxUAWLxV99efzOUKEcKSXgyQ
+      short-id: 8db69393ea85ec73
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: hex_proxy
+    server: 194.59.40.85
+    port: 13443
+    uuid: b4259b39-4b46-41d9-8182-f6f2af79f048
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: edge.bruhvpn.ru
+    reality-opts:
+      public-key: UEWZ6lJ3HYU8LVIjgE1vxUAWLxV99efzOUKEcKSXgyQ
+      short-id: 8db69393ea85ec73
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Kian-c11e66e4c8
     server: 194.59.40.85
     port: 13443
@@ -14,7 +42,7 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Mohsen-f8cc7fe9a8
+    name: 4Nika-454e7a7de7
     server: 194.59.40.85
     port: 10443
     uuid: c69d7ecb-a6f6-4785-89a9-3198bf21f8ba
@@ -32,15 +60,19 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - fastkanfig
+      - hex_proxy
       - 4Kian-c11e66e4c8
-      - 4Mohsen-f8cc7fe9a8
+      - 4Nika-454e7a7de7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - fastkanfig
+      - hex_proxy
       - 4Kian-c11e66e4c8
-      - 4Mohsen-f8cc7fe9a8
+      - 4Nika-454e7a7de7
 rules:
   - MATCH,Proxy

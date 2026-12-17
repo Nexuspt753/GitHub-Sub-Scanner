@@ -17,12 +17,30 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: 31.177.111.127
+  - type: vless
+    name: 4Sarina-4a5352607c
+    server: daggorfort.com
+    port: 443
+    uuid: e9d1e8fe-c36b-4db5-955a-3a21b3e7b0a9
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    alpn:
+      - http/1.1
+    servername: daggorfort.com
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /b1dfaeef0611822ews
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-df3619cff9
+      - 4Sarina-4a5352607c
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -30,5 +48,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-df3619cff9
+      - 4Sarina-4a5352607c
 rules:
   - MATCH,Proxy

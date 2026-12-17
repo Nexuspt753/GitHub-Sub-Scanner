@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-3a555121aa
+    server: 5.181.134.138
+    port: 443
+    uuid: ea6c06dc-ef6e-48f8-8e6d-bcf1f7314f33
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: tolvex-anri.free-lipe.online
+    reality-opts:
+      public-key: 9d4zbYkxpZP45WYe9hyxgUaYI93CQS7qyyobTGaL0jc
+      short-id: dfd7f51f
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-3a555121aa
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-3a555121aa
+rules:
+  - MATCH,Proxy

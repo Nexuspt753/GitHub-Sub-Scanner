@@ -1,5 +1,18 @@
 proxies:
   - type: vless
+    name: MDvpnSEC
+    server: leg.pesfifa.monster
+    port: 13493
+    uuid: 844b758f-2a62-47fa-986f-5d71634ba2fe
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: leg.pesfifa.monster
+    xudp: true
+  - type: vless
     name: 4Sarina-58ffdd3842
     server: leg.pesfifa.monster
     port: 13493
@@ -17,6 +30,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - MDvpnSEC
       - 4Sarina-58ffdd3842
   - name: Auto
     type: url-test
@@ -24,6 +38,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - MDvpnSEC
       - 4Sarina-58ffdd3842
 rules:
   - MATCH,Proxy

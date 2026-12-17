@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Kian-06f6fee0aa
+    server: 5.231.26.234
+    port: 443
+    uuid: ea6c06dc-ef6e-48f8-8e6d-bcf1f7314f33
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: zastrovy.free-lipe.online
+    reality-opts:
+      public-key: lYZy-NA_C5T7ipCGBX-8F8K8wmKcnMzaL8UvvSdxBjU
+      short-id: b44e939e
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-06f6fee0aa
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-06f6fee0aa
+rules:
+  - MATCH,Proxy

@@ -1,19 +1,5 @@
 proxies:
   - type: vless
-    name: vmesskhodam
-    server: 144.31.150.19
-    port: 443
-    uuid: 06285b43-b428-4512-9e49-715154406d4a
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: fi-outgress.cdn.msemse.ru
-    reality-opts:
-      public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-      short-id: 56cf3d9448b626bf
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: mehrosaboran
     server: fi-outgress.cdn.msemse.ru
     port: 443
@@ -56,7 +42,7 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Nika-64b56ce3cf
+    name: "[173951]"
     server: 144.31.150.140
     port: 443
     uuid: c071224a-5feb-417a-bb27-94980718e805
@@ -69,46 +55,24 @@ proxies:
       short-id: ae64c9b46bff174a
     flow: xtls-rprx-vision
     xudp: true
-  - type: vmess
-    name: 4Mohsen-f30ff4499b
-    server: germanyhetz.onlinernet.ir
-    port: 443
-    uuid: 11edc5c6-bd3f-48f5-ae44-7b61758f323b
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: germanyhetz.onlinernet.ir
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: germanyhetz.onlinernet.ir
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - vmesskhodam
       - mehrosaboran
       - 4Kian-0052d10a41
       - 4FreeIran-ddd45ae668
-      - 4Nika-64b56ce3cf
-      - 4Mohsen-f30ff4499b
+      - "[173951]"
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - vmesskhodam
       - mehrosaboran
       - 4Kian-0052d10a41
       - 4FreeIran-ddd45ae668
-      - 4Nika-64b56ce3cf
-      - 4Mohsen-f30ff4499b
+      - "[173951]"
 rules:
   - MATCH,Proxy

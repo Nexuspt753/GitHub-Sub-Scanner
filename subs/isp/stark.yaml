@@ -1,16 +1,40 @@
 proxies:
   - type: vless
-    name: 4Mohsen-d7427fe348
-    server: 2.56.125.121
-    port: 2066
-    uuid: e41cbdee-c936-4004-bff2-cfe71b5e3255
+    name: NexGozar
+    server: pl3.omgcloud.ru
+    port: 443
+    uuid: 7f595d0e-3400-40f3-b375-75dc9bc23f73
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: google.com
+    servername: pl3.omgcloud.ru
     reality-opts:
-      public-key: 1L354xE6TuVUBF92bNUJ2pNLfAV9dFXym41Pcebu3GI
-      short-id: 1b2a3f
+      public-key: PaV9QKmhmbD8EthYg97mLHe6MKbj1CJprvE_1F3MjgM
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: Telegram
+    server: pl3.omgcloud.ru
+    port: 443
+    uuid: 7f595d0e-3400-40f3-b375-75dc9bc23f73
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: pl3.omgcloud.ru
+    reality-opts:
+      public-key: PaV9QKmhmbD8EthYg97mLHe6MKbj1CJprvE_1F3MjgM
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-c7553f0191
+    server: pl3.omgcloud.ru
+    port: 443
+    uuid: 7f595d0e-3400-40f3-b375-75dc9bc23f73
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    reality-opts:
+      public-key: PaV9QKmhmbD8EthYg97mLHe6MKbj1CJprvE_1F3MjgM
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -18,13 +42,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-d7427fe348
+      - NexGozar
+      - Telegram
+      - 4Jadi-c7553f0191
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-d7427fe348
+      - NexGozar
+      - Telegram
+      - 4Jadi-c7553f0191
 rules:
   - MATCH,Proxy

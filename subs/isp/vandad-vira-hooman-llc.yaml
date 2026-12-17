@@ -1,5 +1,27 @@
 proxies:
   - type: vless
+    name: 4Jadi-d976426716
+    server: psw2.freezen.shop
+    port: 2053
+    uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: ps.freezen.shop
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Nika-d928f8cf4a
+    server: tunir.helpower.ir
+    port: 51901
+    uuid: d4a78191-5856-4895-8a17-43847d38cb0e
+    udp: true
+    xudp: true
+  - type: vless
     name: 4Jadi-c9c524438b
     server: tunir.helpower.ir
     port: 8099
@@ -11,6 +33,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Jadi-d976426716
+      - 4Nika-d928f8cf4a
       - 4Jadi-c9c524438b
   - name: Auto
     type: url-test
@@ -18,6 +42,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Jadi-d976426716
+      - 4Nika-d928f8cf4a
       - 4Jadi-c9c524438b
 rules:
   - MATCH,Proxy

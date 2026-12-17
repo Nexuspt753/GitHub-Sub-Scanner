@@ -1,0 +1,27 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-dc6e4eb4cc
+    server: 5.178.85.33
+    port: 443
+    uuid: 17213fe7-767f-40ad-8012-71721994ecd3
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    servername: vk.mensnewspaper.ru
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-dc6e4eb4cc
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-dc6e4eb4cc
+rules:
+  - MATCH,Proxy

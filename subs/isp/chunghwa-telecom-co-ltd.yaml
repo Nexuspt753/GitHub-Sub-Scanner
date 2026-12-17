@@ -1,15 +1,36 @@
 proxies:
-  - type: trojan
-    name: 4Jadi-a7704c1dc3
-    server: a04.taipeicitygovernment.com.ua
-    port: 3462
-    password: 6e1b9a65-884f-3aa9-9469-bf6ec0f08610
-    udp: true
-    tls: true
-    sni: 45.32.28.232
-    client-fingerprint: chrome
   - type: vless
     name: ⚡07
+    server: 59.125.69.22
+    port: 443
+    uuid: c1c04450-bf71-4049-ad0c-9cf6d94d9f1f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: tse1.mm.bing.net
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /81574b6b-c9d7-44a0-b83d-dad56e8cb530
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: tse1.mm.bing.net
+  - type: vless
+    name: 4Sarina-01296878a8
+    server: 220.130.75.180
+    port: 443
+    uuid: 98177cb8-e43c-481a-9070-4a723e986166
+    udp: true
+    tls: true
+    client-fingerprint: safari
+    servername: www.acer.com
+    reality-opts:
+      public-key: 8nfCQdhpXbfnAyeBSqoLE9M_vpCnZrJi-Dms8XxNsRM
+      short-id: 21adde16
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Sarina-967c6910e2
     server: 59.125.69.22
     port: 443
     uuid: c1c04450-bf71-4049-ad0c-9cf6d94d9f1f
@@ -58,43 +79,26 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: 9641684.sdf65h4.top
-  - type: vmess
-    name: 4Mohsen-bcd089e174
-    server: 9641684.sdf65h4.top
-    port: 443
-    uuid: 250c015d-bab0-4ed3-b638-b4eda48f5840
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: 9641684.sdf65h4.top
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-a7704c1dc3
       - ⚡07
+      - 4Sarina-01296878a8
+      - 4Sarina-967c6910e2
       - 4Kian-8eb71b2aab
       - 4Mohsen-8243613b4e
-      - 4Mohsen-bcd089e174
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-a7704c1dc3
       - ⚡07
+      - 4Sarina-01296878a8
+      - 4Sarina-967c6910e2
       - 4Kian-8eb71b2aab
       - 4Mohsen-8243613b4e
-      - 4Mohsen-bcd089e174
 rules:
   - MATCH,Proxy
