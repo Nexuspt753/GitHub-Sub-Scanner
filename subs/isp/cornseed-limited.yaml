@@ -13,12 +13,27 @@ proxies:
       short-id: 7ce8c8e1
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-f40f1d6bad
+    server: 82.22.26.12
+    port: 25680
+    uuid: c8352532-bd25-4b37-9ce4-e641ba8e95fa
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: apple.com
+    reality-opts:
+      public-key: hARhHGV09mnEUWA1a7pG6_K4lztUhKCK3iGeboGGP2g
+      short-id: 7ce8c8e1
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Nika-c9ec19df78
+      - 4Mohsen-f40f1d6bad
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-c9ec19df78
+      - 4Mohsen-f40f1d6bad
 rules:
   - MATCH,Proxy

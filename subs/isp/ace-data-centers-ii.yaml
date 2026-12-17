@@ -14,8 +14,8 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vless
-    name: 4Mohsen-37de6643d5
-    server: 48.102.35.157
+    name: Telegram
+    server: cloud-de04.dynv6.net
     port: 8443
     uuid: 1d1eda2e-0bd7-4478-877b-1c5425c6c4dd
     udp: true
@@ -27,13 +27,43 @@ proxies:
       short-id: 8f3c6e2a1b5d4f09
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: Telegram-01
+    server: cloud-de04.dynv6.net
+    port: 8443
+    uuid: 1d1eda2e-0bd7-4478-877b-1c5425c6c4dd
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: tradingview.com
+    reality-opts:
+      public-key: yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38
+      short-id: 8f3c6e2a1b5d4f09
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Jadi-5b7cbef3b9
+    server: 48.102.37.50
+    port: 443
+    uuid: 683edd62-45e6-4128-a50a-f126c9ca5cf9
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: mystery.mult-fandom.ru
+    reality-opts:
+      public-key: zRVSRinqebogFvlL5GWcaYfLlKGueXknigEI-f-tKAI
+      short-id: d82c4b67f9a13e5c
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Nika-be749a1bcf
-      - 4Mohsen-37de6643d5
+      - Telegram
+      - Telegram-01
+      - 4Jadi-5b7cbef3b9
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -41,6 +71,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-be749a1bcf
-      - 4Mohsen-37de6643d5
+      - Telegram
+      - Telegram-01
+      - 4Jadi-5b7cbef3b9
 rules:
   - MATCH,Proxy

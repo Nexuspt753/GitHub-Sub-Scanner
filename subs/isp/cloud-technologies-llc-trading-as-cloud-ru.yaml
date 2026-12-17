@@ -1,30 +1,16 @@
 proxies:
   - type: vless
-    name: vasl_bashim
-    server: 87.242.127.51
-    port: 12496
-    uuid: 06731db7-b1ad-4a23-98a2-a02c2a8b89af
+    name: 4Kian-d7c4fec8fb
+    server: 168.113.253.201
+    port: 443
+    uuid: 43366c9c-373a-4cf4-9a18-52357c13f99b
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: pl29.static-s3.org
+    servername: google.lu
     reality-opts:
-      public-key: M4bIEFeV4wQZCKR19dbmDgDEoYQD0uXHKj9nfP4V7RQ
-      short-id: 8e9a2ce5d3aafcbd
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4Jadi-ab3777f918
-    server: 91.224.86.230
-    port: 443
-    uuid: 3412b395-1f52-4762-bc52-95d6feef80b0
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: brru.catneuro.su
-    reality-opts:
-      public-key: gHgaNAyoNAFQZwJak021k3JtZBduzHOH8MdMUNzlLxI
-      short-id: 23fe9e1e312e4a1e
+      public-key: SHIYN7zN9aFVxwKK-bIvDbhUgtHvlBhDi1qSl2sWwRw
+      short-id: e7
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
@@ -60,6 +46,39 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
+    name: filembad-348
+    server: 87.242.95.122
+    port: 443
+    uuid: a88ea8bf-7001-4e29-a9bb-379f6778195c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 87.242.95.122
+    reality-opts:
+      public-key: Ju_5v-rynUwHXyMxi6hW_mYtS6VhKVKXIS_hETsVVE4
+      short-id: 1a90ff47cb2e6d08
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Jadi-c15b6c55ef
+    server: 45.9.24.170
+    port: 443
+    uuid: 6e224495-73dc-4488-8f0c-9931c8d8ff25
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: 45.9.24.170
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /useraction/metrics/7d59a48ab1bc/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
     name: 4Sarina-97aea80a99
     server: 87.242.95.122
     port: 443
@@ -89,28 +108,45 @@ proxies:
       short-id: abcd
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Kian-5aa163eccb
+    server: media-cdn.zapretu.net
+    port: 443
+    uuid: cec50e7f-776f-0009-9b72-d1924915fd2a
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: media-cdn.zapretu.net
+    reality-opts:
+      public-key: l9b1AQuRbk4WA3hUVHI3mGBW-X5gNKFF72fWvismAS0
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - vasl_bashim
-      - 4Jadi-ab3777f918
+      - 4Kian-d7c4fec8fb
       - NexGozar
       - hex_proxy
+      - filembad-348
+      - 4Jadi-c15b6c55ef
       - 4Sarina-97aea80a99
       - 4Nika-05941303b0
+      - 4Kian-5aa163eccb
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - vasl_bashim
-      - 4Jadi-ab3777f918
+      - 4Kian-d7c4fec8fb
       - NexGozar
       - hex_proxy
+      - filembad-348
+      - 4Jadi-c15b6c55ef
       - 4Sarina-97aea80a99
       - 4Nika-05941303b0
+      - 4Kian-5aa163eccb
 rules:
   - MATCH,Proxy

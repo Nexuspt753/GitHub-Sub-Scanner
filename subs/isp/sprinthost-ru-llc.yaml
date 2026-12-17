@@ -1,9 +1,9 @@
 proxies:
   - type: vless
-    name: 4FreeIran-8079676ef5
+    name: 4Nika-b41d333509
     server: homelander-sprintbox-45.91.8.183-03.cloudpeak.hosting
     port: 55553
-    uuid: 8edc7660-05a9-4a2b-a593-ec8e0e5d60f6
+    uuid: 840805c1-67e1-46a6-87ce-3c9884641bd5
     udp: true
     tls: true
     client-fingerprint: firefox
@@ -13,18 +13,34 @@ proxies:
       short-id: 43dcff53849b81e6
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Nika-87e5670b7b
+    server: ru-royale-1.eurocast.work
+    port: 24444
+    uuid: f0056b50-3a7d-4a50-8417-6825642c6391
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: nc152.astrav1.online
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-8079676ef5
+      - 4Nika-b41d333509
+      - 4Nika-87e5670b7b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-8079676ef5
+      - 4Nika-b41d333509
+      - 4Nika-87e5670b7b
 rules:
   - MATCH,Proxy

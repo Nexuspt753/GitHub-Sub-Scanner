@@ -7,39 +7,6 @@ proxies:
     udp: true
     xudp: true
   - type: vless
-    name: 4Mohsen-f44d64b500
-    server: 95.111.212.169
-    port: 8443
-    uuid: 8e0a12a7-3f5b-4147-9a9d-14b8eda3b6c7
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: us.internetsab.cv
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /sabz-ws
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4Nika-514ea0e7e9
-    server: 95.111.212.169
-    port: 8443
-    uuid: 8e0a12a7-3f5b-4147-9a9d-14b8eda3b6c7
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: us.internetsab.cv
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /sabz-ws
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: us.internetsab.cv
-  - type: vless
     name: 4Mohsen-a1ea71fd31
     server: us.internetsab.cv
     port: 8443
@@ -57,15 +24,28 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: us.internetsab.cv
+  - type: vless
+    name: 4Nika-73ee248385
+    server: 85.9.199.30
+    port: 443
+    uuid: abcd27aa-9d2c-479a-8baf-5fdfeb6f2267
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: usarmy.blog
+    reality-opts:
+      public-key: yfpQBJH_aRKHa--3DCWjUMi3l1KFagKP0MYRxyXCumI
+      short-id: 19262bbf0eade73f
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - امریکا🇺🇸.
-      - 4Mohsen-f44d64b500
-      - 4Nika-514ea0e7e9
       - 4Mohsen-a1ea71fd31
+      - 4Nika-73ee248385
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -73,8 +53,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - امریکا🇺🇸.
-      - 4Mohsen-f44d64b500
-      - 4Nika-514ea0e7e9
       - 4Mohsen-a1ea71fd31
+      - 4Nika-73ee248385
 rules:
   - MATCH,Proxy

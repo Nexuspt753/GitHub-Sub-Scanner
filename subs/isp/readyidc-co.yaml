@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Sarina-507931d605
+    server: 103.107.53.42
+    port: 443
+    uuid: 1cb47241-7a0b-4c21-85b6-b4833772487c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: iok.yunn.me
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: iok.yunn.me
+  - type: vless
     name: 4FreeIran-2a7d9b3e77
     server: 103.107.53.42
     port: 443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Sarina-507931d605
       - 4FreeIran-2a7d9b3e77
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Sarina-507931d605
       - 4FreeIran-2a7d9b3e77
 rules:
   - MATCH,Proxy

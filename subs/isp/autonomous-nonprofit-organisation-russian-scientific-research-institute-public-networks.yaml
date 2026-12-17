@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Mohsen-1453eff5bc
+    server: 212.193.164.132
+    port: 443
+    uuid: 31c9a9c4-bcdb-40a8-a7c7-03215a15fa2e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: oracle.com
+    reality-opts:
+      public-key: aFbCyrLOre-V3ORpBjqenGfDt62Ng_i1sSq-DmZHVgc
+      short-id: 89e0494514ec
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Nika-ae4339811d
     server: 212.193.162.124
     port: 443
@@ -19,6 +33,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-1453eff5bc
       - 4Nika-ae4339811d
   - name: Auto
     type: url-test
@@ -26,6 +41,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-1453eff5bc
       - 4Nika-ae4339811d
 rules:
   - MATCH,Proxy

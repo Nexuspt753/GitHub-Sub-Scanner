@@ -19,18 +19,6 @@ proxies:
         Host: dlk.mobileemdad.top
   - type: vless
     name: vless
-    server: cnam2.avngshop.ir
-    port: 443
-    uuid: 66d4ea4d-e5dd-4c5f-aae3-ff6af5180656
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - h3
-      - h2
-    xudp: true
-  - type: vless
-    name: vless-01
     server: ip1.avngshop.ir
     port: 443
     uuid: 66d4ea4d-e5dd-4c5f-aae3-ff6af5180656
@@ -42,7 +30,7 @@ proxies:
       - h2
     xudp: true
   - type: vless
-    name: vless-02
+    name: vless-01
     server: 192.0.54.181
     port: 443
     uuid: V2XNET
@@ -54,6 +42,24 @@ proxies:
       - h2
       - http/1.1
     xudp: true
+  - type: vless
+    name: 4Nika-fdec5fb9b1
+    server: cdn.speedur.org
+    port: 443
+    uuid: 802dcc27-564f-427e-834c-991bbd160b0c
+    udp: true
+    tls: true
+    client-fingerprint: edge
+    alpn:
+      - http/1.1
+    servername: dlk.mobileemdad.top
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /?ed=2048
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: dlk.mobileemdad.top
 proxy-groups:
   - name: Proxy
     type: select
@@ -62,7 +68,7 @@ proxy-groups:
       - 4FreeIran-93f3fafea3
       - vless
       - vless-01
-      - vless-02
+      - 4Nika-fdec5fb9b1
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -72,6 +78,6 @@ proxy-groups:
       - 4FreeIran-93f3fafea3
       - vless
       - vless-01
-      - vless-02
+      - 4Nika-fdec5fb9b1
 rules:
   - MATCH,Proxy

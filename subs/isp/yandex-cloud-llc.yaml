@@ -1,52 +1,27 @@
 proxies:
   - type: vless
-    name: 4Mohsen-14b91ff35c
-    server: 188.72.112.1
+    name: vless
+    server: st23.erast-gold.ru
     port: 443
-    uuid: 366ef429-ac3f-4131-83ae-48616df5a281
+    uuid: 234aa572-de1d-420b-9101-a305cfd4f1de
     udp: true
     tls: true
     client-fingerprint: chrome
-    xudp: true
-  - type: vless
-    name: 4Sarina-0dfe4aead2
-    server: yc-de.usel.pro
-    port: 443
-    uuid: b18db0e7-ade6-404b-95fa-c6c6f8dab79f
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    xudp: true
-  - type: vless
-    name: 4Sarina-7ce90842e2
-    server: 89.223.7.251
-    port: 2053
-    uuid: be9e8d7f-2046-46ec-8226-9b73abdd16a3
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: strm.yandex.net
-    reality-opts:
-      public-key: zainb9IJdm06lF0R_iXm7jJS-d93UI3NSO8xHbhrCiE
-      short-id: 2cba5882b6a81b07
-    flow: xtls-rprx-vision
+    alpn:
+      - h2
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-14b91ff35c
-      - 4Sarina-0dfe4aead2
-      - 4Sarina-7ce90842e2
+      - vless
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-14b91ff35c
-      - 4Sarina-0dfe4aead2
-      - 4Sarina-7ce90842e2
+      - vless
 rules:
   - MATCH,Proxy

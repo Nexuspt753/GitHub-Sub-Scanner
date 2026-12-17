@@ -1,5 +1,21 @@
 proxies:
   - type: vless
+    name: 4Mohsen-71136afd73
+    server: 104.251.231.205
+    port: 8443
+    uuid: a4e9d95f-1b2a-4495-aea7-23b35b750643
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: senflarelink-node-2nkx0c.pages.dev
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: senflarelink-node-2nkx0c.pages.dev
+  - type: vless
     name: 4Kian-c651d8f49e
     server: 104.251.231.205
     port: 8443
@@ -20,6 +36,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-71136afd73
       - 4Kian-c651d8f49e
   - name: Auto
     type: url-test
@@ -27,6 +44,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-71136afd73
       - 4Kian-c651d8f49e
 rules:
   - MATCH,Proxy

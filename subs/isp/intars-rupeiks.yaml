@@ -1,12 +1,4 @@
 proxies:
-  - type: hysteria2
-    name: 4Jadi-02fb39a75a
-    server: 31.76.104.171
-    port: 8443
-    password: 641cef13-b3da-41c3-addf-7785073a8cc3
-    sni: speedtestmark.com
-    alpn:
-      - h3
   - type: vless
     name: NexGozar
     server: 31.76.107.12
@@ -35,22 +27,36 @@ proxies:
       short-id: 630ef6ed156efe69
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-425a0ca41d
+    server: 31.76.107.12
+    port: 8443
+    uuid: 9e986c7d-c112-45b0-85ee-a6ade7200e43
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.ardmediathek.de
+    reality-opts:
+      public-key: 4IFrK2mEJSNBJEqyiWLvPgXGNjV8vK49SxPI0RmheWg
+      short-id: df130cd835587313
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-02fb39a75a
       - NexGozar
       - 4FreeIran-1be741b297
+      - 4Sarina-425a0ca41d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-02fb39a75a
       - NexGozar
       - 4FreeIran-1be741b297
+      - 4Sarina-425a0ca41d
 rules:
   - MATCH,Proxy
