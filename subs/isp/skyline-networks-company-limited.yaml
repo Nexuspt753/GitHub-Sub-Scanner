@@ -1,0 +1,25 @@
+proxies:
+  - type: trojan
+    name: 4Jadi-8c096043b5
+    server: 74.52.13.138
+    port: 29000
+    password: b719b719-4dfa-43ba-af5b-904df680ee3f
+    udp: true
+    tls: true
+    sni: www.biliimg.com
+    client-fingerprint: chrome
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Jadi-8c096043b5
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Jadi-8c096043b5
+rules:
+  - MATCH,Proxy

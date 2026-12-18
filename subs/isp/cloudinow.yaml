@@ -1,4 +1,18 @@
 proxies:
+  - type: ss
+    name: 4Mohsen-24c318adb7
+    server: tun.sajjadat7.ir
+    port: 1377
+    cipher: aes-256-gcm
+    password: en11qbag3ko7o24k
+    udp: true
+  - type: ss
+    name: 4Sarina-42a096ca05
+    server: tun.sajjadat7.ir
+    port: 1377
+    cipher: aes-256-gcm
+    password: xgxp01qrh20mr2fu
+    udp: true
   - type: vless
     name: VPsave
     server: tun203.appii.ir
@@ -38,22 +52,38 @@ proxies:
       public-key: 3VKs9HG9EgsB69ppfvFEJcXiO5MDOvvQOByDD2HceXQ
       short-id: b7e45d3a65bfc319
     xudp: true
+  - type: vmess
+    name: 4Nika-1b815e6370
+    server: tun2.oxeron.org
+    port: 17993
+    uuid: 5541f5ce-df19-4d70-acd1-0bc8c5573dba
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Mohsen-24c318adb7
+      - 4Sarina-42a096ca05
       - VPsave
       - ✅
       - 4Sarina-79f3f36ab7
+      - 4Nika-1b815e6370
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-24c318adb7
+      - 4Sarina-42a096ca05
       - VPsave
       - ✅
       - 4Sarina-79f3f36ab7
+      - 4Nika-1b815e6370
 rules:
   - MATCH,Proxy

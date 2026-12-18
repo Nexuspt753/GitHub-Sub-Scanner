@@ -1,0 +1,23 @@
+proxies:
+  - type: ss
+    name: 4Mohsen-33032a5fc0
+    server: 171.244.3.121
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-33032a5fc0
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-33032a5fc0
+rules:
+  - MATCH,Proxy

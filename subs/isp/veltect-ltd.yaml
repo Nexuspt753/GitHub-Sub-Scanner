@@ -1,32 +1,34 @@
 proxies:
   - type: vless
-    name: 4Jadi-709185ffeb
-    server: 154.218.15.250
-    port: 2083
-    uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
+    name: 4Jadi-ae6c079b52
+    server: 154.218.15.1
+    port: 443
+    uuid: c98a16e4-0dc5-42f0-b3db-30f04525c123
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: proxy-1cu.pages.dev
+    alpn:
+      - h3
+    servername: vless2-8vx.pages.dev
     xudp: true
     network: ws
     ws-opts:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: proxy-1cu.pages.dev
+        Host: vless2-8vx.pages.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-709185ffeb
+      - 4Jadi-ae6c079b52
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-709185ffeb
+      - 4Jadi-ae6c079b52
 rules:
   - MATCH,Proxy

@@ -1,0 +1,25 @@
+proxies:
+  - type: trojan
+    name: 4Mohsen-a671156bb5
+    server: 122.9.212.100
+    port: 3110
+    password: 15d2732f-8431-5ecb-a461-948f75a6b041
+    udp: true
+    tls: true
+    sni: bua01.bbprovm.com
+    client-fingerprint: chrome
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-a671156bb5
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-a671156bb5
+rules:
+  - MATCH,Proxy

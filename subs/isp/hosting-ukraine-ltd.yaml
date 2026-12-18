@@ -9,28 +9,32 @@ proxies:
     sni: www.cordweave.com
     client-fingerprint: chrome
   - type: vless
-    name: 4FreeIran-6051762c95
+    name: 4FreeIran-310b9ef43a
     server: 173.242.63.235
     port: 8443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    uuid: 4859c235-2530-4062-9a0b-ea859cbbf861
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: vp4.1145678.xyz
+    client-fingerprint: ios
+    alpn:
+      - h3
+      - h2
+      - http/1.1
+    servername: 1.proxy2.us.ci.
     xudp: true
     network: ws
     ws-opts:
-      path: /wenku/comics
+      path: /?ed=2560
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: vp4.1145678.xyz
+        Host: 1.proxy2.us.ci.
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Nika-a7915a0da5
-      - 4FreeIran-6051762c95
+      - 4FreeIran-310b9ef43a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -38,6 +42,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-a7915a0da5
-      - 4FreeIran-6051762c95
+      - 4FreeIran-310b9ef43a
 rules:
   - MATCH,Proxy

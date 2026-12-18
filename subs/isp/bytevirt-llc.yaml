@@ -1,4 +1,20 @@
 proxies:
+  - type: vless
+    name: 4Mohsen-a40f51a552
+    server: 140.235.39.162
+    port: 443
+    uuid: c18b978e-1c4e-415c-8bea-07942b563a64
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: shuma.ccwu.cc
+    xudp: true
+    network: ws
+    ws-opts:
+      path: "%2F"
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: shuma.ccwu.cc
   - type: vmess
     name: 4Sarina-9cac83f8cf
     server: 141.11.139.102
@@ -14,6 +30,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Mohsen-a40f51a552
       - 4Sarina-9cac83f8cf
   - name: Auto
     type: url-test
@@ -21,6 +38,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-a40f51a552
       - 4Sarina-9cac83f8cf
 rules:
   - MATCH,Proxy

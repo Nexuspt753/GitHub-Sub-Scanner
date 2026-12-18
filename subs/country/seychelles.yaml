@@ -17,6 +17,18 @@ proxies:
     tls: true
     client-fingerprint: chrome
     xudp: true
+  - type: vless
+    name: De Quincey Village · vless-01
+    server: cnam2.avngshop.ir
+    port: 443
+    uuid: 66d4ea4d-e5dd-4c5f-aae3-ff6af5180656
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h3
+      - h2
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
@@ -24,6 +36,7 @@ proxy-groups:
       - Auto
       - De Quincey Village · vless
       - De Quincey Village · 4Sarina-5c334fc890
+      - De Quincey Village · vless-01
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -32,5 +45,6 @@ proxy-groups:
     proxies:
       - De Quincey Village · vless
       - De Quincey Village · 4Sarina-5c334fc890
+      - De Quincey Village · vless-01
 rules:
   - MATCH,Proxy

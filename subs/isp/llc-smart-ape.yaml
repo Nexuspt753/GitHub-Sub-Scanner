@@ -1,37 +1,53 @@
 proxies:
   - type: vless
-    name: 4Mohsen-df3619cff9
-    server: 31.177.111.127
+    name: 4Jadi-cae5e32938
+    server: 31.177.111.156
     port: 443
-    uuid: 6b93f3e0-39f5-41b6-8acd-f42ebc83ca1d
+    uuid: 9fd5cf47-0205-47ea-944c-38194b0a5db4
     udp: true
     tls: true
     client-fingerprint: firefox
     alpn:
+      - http%2F1.1
+    servername: 31.177.111.156
+    xudp: true
+    network: ws
+    ws-opts:
+      path: "%2Fstatic%2Fevents%2F91b3d224a202%2F"
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 31.177.111.156
+  - type: vless
+    name: 4Mohsen-e8af72037d
+    server: 31.177.111.156
+    port: 443
+    uuid: 9fd5cf47-0205-47ea-944c-38194b0a5db4
+    udp: true
+    tls: true
+    client-fingerprint: android
+    alpn:
       - http/1.1
-    servername: 31.177.111.127
+    servername: 31.177.111.156
     xudp: true
     network: ws
     ws-opts:
       path: /static/events/91b3d224a202/
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: 31.177.111.127
+        Host: 31.177.111.156
   - type: vless
-    name: 4Sarina-4a5352607c
-    server: daggorfort.com
+    name: 4Mohsen-6da632b5b5
+    server: 31.177.111.156
     port: 443
-    uuid: e9d1e8fe-c36b-4db5-955a-3a21b3e7b0a9
+    uuid: 9fd5cf47-0205-47ea-944c-38194b0a5db4
     udp: true
     tls: true
-    client-fingerprint: qq
-    alpn:
-      - http/1.1
-    servername: daggorfort.com
+    client-fingerprint: firefox
+    servername: 31.177.111.156
     xudp: true
     network: ws
     ws-opts:
-      path: /b1dfaeef0611822ews
+      path: /static/events/91b3d224a202/
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
@@ -39,15 +55,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-df3619cff9
-      - 4Sarina-4a5352607c
+      - 4Jadi-cae5e32938
+      - 4Mohsen-e8af72037d
+      - 4Mohsen-6da632b5b5
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-df3619cff9
-      - 4Sarina-4a5352607c
+      - 4Jadi-cae5e32938
+      - 4Mohsen-e8af72037d
+      - 4Mohsen-6da632b5b5
 rules:
   - MATCH,Proxy

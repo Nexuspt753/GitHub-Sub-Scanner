@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: Athens · @ConfigV2RayNG
+    server: 82.47.179.25
+    port: 52014
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: cloudflare.com
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: Athens · 4Sarina-73588fe210
     server: 82.47.179.16
     port: 52014
@@ -28,6 +42,32 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vmess
+    name: Athens · @filembad
+    server: 82.47.179.24
+    port: 11371
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: xmfhlpy.com
+  - type: vless
+    name: Thessaloniki · 4FreeIran-f04acfeebb
+    server: greeeeeek.pumpkinpie.study
+    port: 443
+    uuid: 8f6e49e6-7f03-4f10-9da9-1716158d80ed
+    udp: true
+    tls: true
+    client-fingerprint: random
+    servername: greeeeeek.pumpkinpie.study
+    reality-opts:
+      public-key: lza1anie-lqVSKrFdfSzq4XLd8Ge2qyCDkgZb1xr1k0
+      short-id: 9fa5c0092361b848
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vmess
     name: Athens · 4FreeIran-d2cf687041
     server: 82.47.179.24
     port: 11371
@@ -39,35 +79,28 @@ proxies:
     skip-cert-verify: false
     tls: true
     servername: xmfhlpy.com
-  - type: vmess
-    name: Athens · 4Nika-28493c29c8
-    server: 82.47.179.24
-    port: 11371
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - Athens · @ConfigV2RayNG
       - Athens · 4Sarina-73588fe210
       - Athens · 4Sarina-7ddb96d8a0
+      - Athens · @filembad
+      - Thessaloniki · 4FreeIran-f04acfeebb
       - Athens · 4FreeIran-d2cf687041
-      - Athens · 4Nika-28493c29c8
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - Athens · @ConfigV2RayNG
       - Athens · 4Sarina-73588fe210
       - Athens · 4Sarina-7ddb96d8a0
+      - Athens · @filembad
+      - Thessaloniki · 4FreeIran-f04acfeebb
       - Athens · 4FreeIran-d2cf687041
-      - Athens · 4Nika-28493c29c8
 rules:
   - MATCH,Proxy

@@ -1,32 +1,48 @@
 proxies:
   - type: vless
-    name: 4Jadi-a78f7e9bae
-    server: 109.107.171.204
+    name: 4Kian-6941cba212
+    server: 193.233.23.187
     port: 443
-    uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+    uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: vip.freevpn.cloudns.biz
+    servername: www.wikipedia.org
+    reality-opts:
+      public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
+      short-id: 8c2a1950542261ee
+    flow: xtls-rprx-vision
     xudp: true
-    network: ws
-    ws-opts:
-      path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: vip.freevpn.cloudns.biz
+  - type: vless
+    name: 4Jadi-9a56608d54
+    server: 193.233.23.187
+    port: 8443
+    uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: www.wikipedia.org
+    reality-opts:
+      public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
+      short-id: 8c2a1950542261ee
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-a78f7e9bae
+      - 4Kian-6941cba212
+      - 4Jadi-9a56608d54
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-a78f7e9bae
+      - 4Kian-6941cba212
+      - 4Jadi-9a56608d54
 rules:
   - MATCH,Proxy

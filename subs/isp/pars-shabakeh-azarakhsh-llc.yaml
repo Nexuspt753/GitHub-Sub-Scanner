@@ -1,5 +1,23 @@
 proxies:
   - type: vless
+    name: 🇩🇪17
+    server: api2.safebridge.ir
+    port: 8443
+    uuid: 9955847f-fa71-4179-8123-1a30c275f51a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    servername: uk.safebridge.ir
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: uk.safebridge.ir
+  - type: vless
     name: 4Kian-ef0f9500b6
     server: api2.safebridge.ir
     port: 8443
@@ -22,6 +40,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 🇩🇪17
       - 4Kian-ef0f9500b6
   - name: Auto
     type: url-test
@@ -29,6 +48,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 🇩🇪17
       - 4Kian-ef0f9500b6
 rules:
   - MATCH,Proxy

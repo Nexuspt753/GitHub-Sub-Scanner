@@ -7,30 +7,25 @@ proxies:
     udp: true
     xudp: true
   - type: vless
+    name: vless
+    server: USA.rehan-iogsar.ir
+    port: 8443
+    uuid: eab90eed-4f0f-4160-baac-f9e64fbb5a35
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h3
+      - h2
+      - http/1.1
+    xudp: true
+  - type: vless
     name: 4Sarina-6137ddb27e
     server: 194.113.74.166
     port: 443
     uuid: 7d5cdbb1-9632-483a-9b50-27932cfa9390
     udp: true
     xudp: true
-  - type: vless
-    name: 4Mohsen-a1ea71fd31
-    server: us.internetsab.cv
-    port: 8443
-    uuid: 8e0a12a7-3f5b-4147-9a9d-14b8eda3b6c7
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: us.internetsab.cv
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /sabz-ws
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: us.internetsab.cv
   - type: vless
     name: 4Nika-73ee248385
     server: 85.9.199.30
@@ -51,8 +46,8 @@ proxy-groups:
     proxies:
       - Auto
       - امریکا🇺🇸.
+      - vless
       - 4Sarina-6137ddb27e
-      - 4Mohsen-a1ea71fd31
       - 4Nika-73ee248385
   - name: Auto
     type: url-test
@@ -61,8 +56,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - امریکا🇺🇸.
+      - vless
       - 4Sarina-6137ddb27e
-      - 4Mohsen-a1ea71fd31
       - 4Nika-73ee248385
 rules:
   - MATCH,Proxy

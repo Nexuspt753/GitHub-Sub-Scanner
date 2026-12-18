@@ -1,28 +1,44 @@
 proxies:
   - type: vless
-    name: 4Nika-d22c4e7d8d
-    server: 83.136.248.245
-    port: 49715
-    uuid: a4ba3e2e-1f5e-47ab-acad-e7bdd51af2ca
+    name: vless
+    server: uk-lb.rehan-iogsar.ir
+    port: 8880
+    uuid: 42dba291-b26e-4f9b-90ec-9d92f67f7a2b
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h3
+      - h2
+      - http/1.1
     xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: vless-01
+    server: uk-lb.rehan-iogsar.ir
+    port: 8880
+    uuid: eab90eed-4f0f-4160-baac-f9e64fbb5a35
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h3
+      - h2
+      - http/1.1
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-d22c4e7d8d
+      - vless
+      - vless-01
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-d22c4e7d8d
+      - vless
+      - vless-01
 rules:
   - MATCH,Proxy

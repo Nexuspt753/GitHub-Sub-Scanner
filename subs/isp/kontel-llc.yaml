@@ -1,13 +1,40 @@
 proxies:
   - type: vless
-    name: 4Kian-167c3950d1
-    server: 188.130.233.135
-    port: 8501
-    uuid: 6af93624-e25e-4ce7-aade-f94296a61232
+    name: VPsave
+    server: 188.130.139.13
+    port: 8506
+    uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: figuno.karzino-connected.com
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-ff8ea73db1
+    server: 46.8.220.11
+    port: 443
+    uuid: ca416814-a49f-4994-8558-b0475df6b217
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: kudame.hagrid-connected.com
+    servername: tvsportslive.fr
+    reality-opts:
+      public-key: xMdXe0EI3-KyvXxNfAVrSXJzBhTcmQ5735LfwlByq1Q
+      short-id: 4a6efd81
+    xudp: true
+  - type: vless
+    name: 4Sarina-5f98df1897
+    server: 188.130.231.152
+    port: 443
+    uuid: f16de712-d76d-2135-9413-bd6e2a885873
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: entry14.hagrid-connected.com
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -15,13 +42,17 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Kian-167c3950d1
+      - VPsave
+      - 4Nika-ff8ea73db1
+      - 4Sarina-5f98df1897
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-167c3950d1
+      - VPsave
+      - 4Nika-ff8ea73db1
+      - 4Sarina-5f98df1897
 rules:
   - MATCH,Proxy

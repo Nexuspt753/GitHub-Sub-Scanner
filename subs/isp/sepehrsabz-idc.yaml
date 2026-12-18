@@ -1,37 +1,46 @@
 proxies:
-  - type: hysteria2
-    name: 4FreeIran-6bbb1c4444
-    server: 185.42.212.207
-    port: 26206
-    password: Telegram--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X-
-    sni: config7x.de5.net
-    obfs: salamander
-    obfs-password: vxvnmus9agdzduvz
-  - type: hysteria2
-    name: 4Nika-ec85d65d0f
-    server: m1.config7x.kz.ci
-    port: 26206
-    password: Telegram--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X--CONFIG7X-
-    sni: config7x.de5.net
-    skip-cert-verify: false
-    alpn:
-      - h3
-    obfs: salamander
-    obfs-password: vxvnmus9agdzduvz
+  - type: vless
+    name: MTMVPN-904
+    server: de.cactushub.cdnless.com
+    port: 19444
+    uuid: cc03e52b-dfc9-4d0f-973b-ccf212e69f4a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: gU7zZLaPvCNsgvu4DFSo7K6wD47Al2IWDqtHCjkKyXs
+      short-id: 44ae4d30a085848f
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-f047ea0a4a
+    server: de.cactushub.cdnless.com
+    port: 19444
+    uuid: cc03e52b-dfc9-4d0f-973b-ccf212e69f4a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: gU7zZLaPvCNsgvu4DFSo7K6wD47Al2IWDqtHCjkKyXs
+      short-id: 44ae4d30a085848f
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-6bbb1c4444
-      - 4Nika-ec85d65d0f
+      - MTMVPN-904
+      - 4FreeIran-f047ea0a4a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-6bbb1c4444
-      - 4Nika-ec85d65d0f
+      - MTMVPN-904
+      - 4FreeIran-f047ea0a4a
 rules:
   - MATCH,Proxy

@@ -1,5 +1,20 @@
 proxies:
   - type: vless
+    name: 4FreeIran-1287bc3495
+    server: fenjournal.novacelestia.live
+    port: 443
+    uuid: 48289373-b721-437e-88bf-643d4ba37d5f
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+    servername: fenjournal.novacelestia.live
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: NexGozar
     server: 168.113.141.114
     port: 443
@@ -11,6 +26,33 @@ proxies:
     reality-opts:
       public-key: trN5x0amt2YuVzF2vZnK294YBAuh_zl5QkZjPyWz-TI
       short-id: 8718c58d3d51db59
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Nika-ab91e3b5df
+    server: 168.113.141.114
+    port: 443
+    uuid: c42a21b6-15d1-4236-ad5e-1f9bb43cdfd4
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: ru3.greenzone12.com
+    reality-opts:
+      public-key: trN5x0amt2YuVzF2vZnK294YBAuh_zl5QkZjPyWz-TI
+      short-id: 8718c58d3d51db59
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-be273fa883
+    server: 168.113.142.147
+    port: 443
+    uuid: ec1fe1d0-1f9d-4568-b3e4-c1c77a523df2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: avoro104.maxleshax.icu
+    reality-opts:
+      public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
@@ -32,7 +74,10 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4FreeIran-1287bc3495
       - NexGozar
+      - 4Nika-ab91e3b5df
+      - 4Kian-be273fa883
       - 4Mohsen-178d1fe37b
   - name: Auto
     type: url-test
@@ -40,7 +85,10 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-1287bc3495
       - NexGozar
+      - 4Nika-ab91e3b5df
+      - 4Kian-be273fa883
       - 4Mohsen-178d1fe37b
 rules:
   - MATCH,Proxy

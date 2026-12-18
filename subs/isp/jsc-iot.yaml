@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: Tarkshodeh
+    server: ru.datanode-internal.net
+    port: 443
+    uuid: 212fe317-771e-458e-af13-7dd2ef11c1d8
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: openwrt.lan
+    reality-opts:
+      public-key: r6lN34m1nN-xQZ458j5NPD5xJ3_QBF2bGzY4KJEo4ic
+      short-id: abbcd128
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: Nap_v2ray
     server: 109.172.114.57
     port: 2058
@@ -98,20 +112,6 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Sarina-fbc0200ae5
-    server: 188.120.242.196
-    port: 2058
-    uuid: 4ad9f982-b56a-444a-9684-35ce51307a36
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: www.cloudflare.com
-    reality-opts:
-      public-key: lJBsn9ndieTIUBzXkJUhf6O0OE8pm29_z1fUtARwL0s
-      short-id: 937255313d6ce673
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4Kian-b52e66f83c
     server: 62.109.17.78
     port: 2058
@@ -126,27 +126,13 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Sarina-5ac6328ab7
-    server: 82.146.42.160
-    port: 2058
-    uuid: 4ad9f982-b56a-444a-9684-35ce51307a36
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: www.cloudflare.com
-    reality-opts:
-      public-key: lJBsn9ndieTIUBzXkJUhf6O0OE8pm29_z1fUtARwL0s
-      short-id: 937255313d6ce673
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
-    name: 4FreeIran-dc79ff7082
+    name: 4Sarina-1f53f99851
     server: 91.132.190.191
     port: 443
     uuid: 86fc90d5-67de-46cb-b1b9-c98067c80df9
     udp: true
     tls: true
-    client-fingerprint: chrome
+    client-fingerprint: firefox
     servername: www.wildberries.ru
     reality-opts:
       public-key: vWMmS5PpMYt2jF5Y8b2pABi0tkCUvN5SaHMOi8uMHjs
@@ -181,11 +167,25 @@ proxies:
       short-id: 14b06766e0c1d3b2
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Nika-426539d749
+    server: 168.113.187.116
+    port: 443
+    uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - http/1.1
+    servername: files.vpvi.store
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - Tarkshodeh
       - Nap_v2ray
       - ⚡️
       - ⚡️-01
@@ -193,18 +193,18 @@ proxy-groups:
       - 4Jadi-97c1e0e338
       - 4Nika-e3ace0113b
       - 4FreeIran-d1ba1954e5
-      - 4Sarina-fbc0200ae5
       - 4Kian-b52e66f83c
-      - 4Sarina-5ac6328ab7
-      - 4FreeIran-dc79ff7082
+      - 4Sarina-1f53f99851
       - 4FreeIran-5163401420
       - 4Nika-50ca8a01ee
+      - 4Nika-426539d749
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - Tarkshodeh
       - Nap_v2ray
       - ⚡️
       - ⚡️-01
@@ -212,11 +212,10 @@ proxy-groups:
       - 4Jadi-97c1e0e338
       - 4Nika-e3ace0113b
       - 4FreeIran-d1ba1954e5
-      - 4Sarina-fbc0200ae5
       - 4Kian-b52e66f83c
-      - 4Sarina-5ac6328ab7
-      - 4FreeIran-dc79ff7082
+      - 4Sarina-1f53f99851
       - 4FreeIran-5163401420
       - 4Nika-50ca8a01ee
+      - 4Nika-426539d749
 rules:
   - MATCH,Proxy
