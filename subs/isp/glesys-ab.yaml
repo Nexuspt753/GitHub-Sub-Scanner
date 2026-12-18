@@ -15,12 +15,29 @@ proxies:
     network: grpc
     grpc-opts:
       grpc-service-name: /
+  - type: vless
+    name: 4Kian-f6a12a443e
+    server: support.sber.work
+    port: 8443
+    uuid: db9f5fea-f089-4cba-8c14-c0ad84e12d5e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: support.sber.work
+    reality-opts:
+      public-key: z1LOEoMRhLNn8Rwp5jqBubp87XzFDeH6U_Bl4NUe4nY
+      short-id: f0fdaa8d14c05574
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-fc0e34d6f3
+      - 4Kian-f6a12a443e
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -28,5 +45,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-fc0e34d6f3
+      - 4Kian-f6a12a443e
 rules:
   - MATCH,Proxy

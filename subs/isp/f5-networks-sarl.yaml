@@ -1,23 +1,5 @@
 proxies:
   - type: vless
-    name: 4Jadi-c3f3efc1b5
-    server: 159.60.146.82
-    port: 443
-    uuid: e98a123b-7a6f-444d-985d-ad2c389a85ec
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: flow-vault-hiizyn.pages.dev
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /ws?ip=159.60.146.82:443fp=chrome
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: flow-vault-hiizyn.pages.dev
-  - type: vless
     name: 4Mohsen-e7e3b98b41
     server: 159.60.146.82
     port: 443
@@ -40,7 +22,6 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Jadi-c3f3efc1b5
       - 4Mohsen-e7e3b98b41
   - name: Auto
     type: url-test
@@ -48,7 +29,6 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-c3f3efc1b5
       - 4Mohsen-e7e3b98b41
 rules:
   - MATCH,Proxy

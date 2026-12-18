@@ -1,9 +1,19 @@
 proxies:
   - type: vmess
-    name: 4FreeIran-3636c6baaa
+    name: 4Mohsen-f6ca11d18c
     server: s1.connect.bloroxy.net
-    port: 1159
-    uuid: 2f1a500f-4ee9-4fef-ba53-0808ccf86b94
+    port: 1139
+    uuid: 8149b012-5f2f-47db-b564-f2c6975a24eb
+    alterId: 0
+    cipher: aes-128-gcm
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+  - type: vmess
+    name: 4FreeIran-068b1316f5
+    server: s1.connect.bloroxy.net
+    port: 1141
+    uuid: b90e7fc6-1154-470f-9a16-f45b24caec20
     alterId: 1
     cipher: aes-128-gcm
     udp: true
@@ -15,13 +25,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4FreeIran-3636c6baaa
+      - 4Mohsen-f6ca11d18c
+      - 4FreeIran-068b1316f5
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-3636c6baaa
+      - 4Mohsen-f6ca11d18c
+      - 4FreeIran-068b1316f5
 rules:
   - MATCH,Proxy

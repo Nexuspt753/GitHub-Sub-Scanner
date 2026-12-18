@@ -1,19 +1,5 @@
 proxies:
   - type: ss
-    name: 4FreeIran-b99ee0f641
-    server: 173.249.164.27
-    port: 19999
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - type: ss
-    name: 4FreeIran-80bffd7c47
-    server: 173.249.164.45
-    port: 19999
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - type: ss
     name: ⚡13
     server: 173.249.164.27
     port: 19999
@@ -23,6 +9,20 @@ proxies:
   - type: ss
     name: ⚡14
     server: 173.249.164.27
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - type: ss
+    name: 4FreeIran-b99ee0f641
+    server: 173.249.164.27
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - type: ss
+    name: 4FreeIran-80bffd7c47
+    server: 173.249.164.45
     port: 19999
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -41,26 +41,39 @@ proxies:
       short-id: d4b7e8c1a9f2b3e5
     flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: 4Jadi-6e71e25577
+    server: 173.249.164.15
+    port: 11371
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-b99ee0f641
-      - 4FreeIran-80bffd7c47
       - ⚡13
       - ⚡14
+      - 4FreeIran-b99ee0f641
+      - 4FreeIran-80bffd7c47
       - 4Nika-d2fb6dafa2
+      - 4Jadi-6e71e25577
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-b99ee0f641
-      - 4FreeIran-80bffd7c47
       - ⚡13
       - ⚡14
+      - 4FreeIran-b99ee0f641
+      - 4FreeIran-80bffd7c47
       - 4Nika-d2fb6dafa2
+      - 4Jadi-6e71e25577
 rules:
   - MATCH,Proxy

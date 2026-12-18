@@ -16,12 +16,61 @@ proxies:
       path: /static/media/7Vu71Chb8uMqpyenij5ZIA.bin
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Kian-735af88ec7
+    server: user1.appstop.link
+    port: 8443
+    uuid: db9f5fea-f089-4cba-8c14-c0ad84e12d5e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: user1.appstop.link
+    reality-opts:
+      public-key: qwWVzpasDBoJmPK53Rw02cAdbY9ayCwkxA63oeMShQg
+      short-id: 2d1d83bf4df4964b
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vmess
+    name: 4FreeIran-f6fbe9a42d
+    server: 185.227.252.204
+    port: 8080
+    uuid: 3b8687aa-e824-4a29-a6f7-d21297545c3f
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Mohsen-a1948a3bfa
+    server: 185.227.252.204
+    port: 8080
+    uuid: b3c6fb30-1416-47fc-87a1-784aeb75b526
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4FreeIran-294cf30610
+      - 4Kian-735af88ec7
+      - 4FreeIran-f6fbe9a42d
+      - 4Mohsen-a1948a3bfa
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -29,5 +78,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4FreeIran-294cf30610
+      - 4Kian-735af88ec7
+      - 4FreeIran-f6fbe9a42d
+      - 4Mohsen-a1948a3bfa
 rules:
   - MATCH,Proxy

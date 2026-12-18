@@ -1,32 +1,30 @@
 proxies:
   - type: vless
-    name: MTMVPN-900
-    server: uk.1more.mobileahmadreza.ir
-    port: 8080
-    uuid: 76456f2c-332a-4342-8420-508bb608756d
+    name: 4Mohsen-86f368fd55
+    server: cz.in.llill.tech
+    port: 443
+    uuid: 5c2c2093-7627-47f8-8b94-a929b09cd979
     udp: true
-    xudp: true
-  - type: vless
-    name: 4Nika-1d9fa0371a
-    server: uk.1more.mobileahmadreza.ir
-    port: 8080
-    uuid: 76456f2c-332a-4342-8420-508bb608756d
-    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: gameorbit.ru
+    reality-opts:
+      public-key: Mn0DIMKW6zu0_D3E1qKO7xMlIVZvB-rqO_-f7Le2vAs
+      short-id: 428ef87fd47a3a32
+    flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - MTMVPN-900
-      - 4Nika-1d9fa0371a
+      - 4Mohsen-86f368fd55
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - MTMVPN-900
-      - 4Nika-1d9fa0371a
+      - 4Mohsen-86f368fd55
 rules:
   - MATCH,Proxy
