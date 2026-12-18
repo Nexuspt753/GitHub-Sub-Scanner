@@ -1,29 +1,32 @@
 proxies:
   - type: vless
-    name: 4Sarina-6ef04902fb
-    server: 154.194.12.30
-    port: 8880
-    uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
+    name: 4Nika-dfab2691f5
+    server: 154.194.12.251
+    port: 443
+    uuid: 50414e45-4c5f-5a45-5553-872babc7e24d
     udp: true
+    tls: true
+    client-fingerprint: unsafe
+    servername: 1jzx8seluqcs.mahdiharchegani.workers.dev
     xudp: true
     network: ws
     ws-opts:
-      path: /
+      path: /stream/PANEL_ZEUS/872babc7e24d/loc-0
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: vms.lifetime35.workers.dev
+        Host: 1jzx8seluqcs.mahdiharchegani.workers.dev
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-6ef04902fb
+      - 4Nika-dfab2691f5
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-6ef04902fb
+      - 4Nika-dfab2691f5
 rules:
   - MATCH,Proxy

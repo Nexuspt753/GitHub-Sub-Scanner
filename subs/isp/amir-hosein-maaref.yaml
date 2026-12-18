@@ -1,23 +1,41 @@
 proxies:
   - type: ss
+    name: Begoo_VPN
+    server: netherlandemg.zeromusix.top
+    port: 6464
+    cipher: chacha20-ietf-poly1305
+    password: I2a_NSONeVOie_XwIv6nNs5aZrqFpGgM
+    udp: true
+  - type: ss
     name: 4FreeIran-803d91ce40
     server: netherlandemg.zeromusix.top
     port: 6464
     cipher: chacha20-ietf-poly1305
     password: I2a_NSONeVOie_XwIv6nNs5aZrqFpGgM
     udp: true
+  - type: vless
+    name: 4Kian-d0f7335c94
+    server: run.koomeh.net
+    port: 8783
+    uuid: 559400a8-34e2-4e3c-992e-3ce5b5eb2a9e
+    udp: true
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - Begoo_VPN
       - 4FreeIran-803d91ce40
+      - 4Kian-d0f7335c94
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - Begoo_VPN
       - 4FreeIran-803d91ce40
+      - 4Kian-d0f7335c94
 rules:
   - MATCH,Proxy

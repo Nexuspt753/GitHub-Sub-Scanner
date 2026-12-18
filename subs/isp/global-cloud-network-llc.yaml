@@ -1,7 +1,38 @@
 proxies:
   - type: vless
+    name: NexGozar
+    server: 46.243.234.101
+    port: 445
+    uuid: 37af0181-5598-4aad-a040-d926bcb65757
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: passport.yandex.ru
+    reality-opts:
+      public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+      short-id: 8a0cce76
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: ICV2RAY
     server: 46.243.234.101
+    port: 445
+    uuid: 37af0181-5598-4aad-a040-d926bcb65757
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: passport.yandex.ru
+    reality-opts:
+      public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: NexGozar-01
+    server: 78.159.240.11
     port: 445
     uuid: 37af0181-5598-4aad-a040-d926bcb65757
     udp: true
@@ -61,6 +92,21 @@ proxies:
     grpc-opts:
       grpc-service-name: /
   - type: vless
+    name: 4Mohsen-e45267e198
+    server: 78.159.240.11
+    port: 445
+    uuid: 37af0181-5598-4aad-a040-d926bcb65757
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: passport.yandex.ru
+    reality-opts:
+      public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: 13921@proxy_online_net
     server: e3lobcdp.edgecdn.pro
     port: 443
@@ -106,30 +152,54 @@ proxies:
       short-id: 4d3068f7578dd33d
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-15eb1ae702
+    server: 46.243.234.230
+    port: 2053
+    uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: burstwe.net
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /api/v2/events
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: burstwe.net
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - NexGozar
       - ICV2RAY
+      - NexGozar-01
       - 4Jadi-b541166b62
       - 4Mohsen-62c01b9379
       - 4Mohsen-1487d20fde
+      - 4Mohsen-e45267e198
       - 13921@proxy_online_net
       - 4Mohsen-479e532330
       - 4FreeIran-1eb9dbf4b1
+      - 4Jadi-15eb1ae702
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - NexGozar
       - ICV2RAY
+      - NexGozar-01
       - 4Jadi-b541166b62
       - 4Mohsen-62c01b9379
       - 4Mohsen-1487d20fde
+      - 4Mohsen-e45267e198
       - 13921@proxy_online_net
       - 4Mohsen-479e532330
       - 4FreeIran-1eb9dbf4b1
+      - 4Jadi-15eb1ae702
 rules:
   - MATCH,Proxy

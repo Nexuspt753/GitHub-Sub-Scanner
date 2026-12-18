@@ -1,32 +1,46 @@
 proxies:
   - type: vless
-    name: 4Nika-786ef87bcd
-    server: DETUN.PRIMESELL.IR
-    port: 3535
-    uuid: 83e56eb0-0876-4647-8ff2-e408cf4247e3
+    name: MTMVPN-904
+    server: de.cactushub.cdnless.com
+    port: 19444
+    uuid: cc03e52b-dfc9-4d0f-973b-ccf212e69f4a
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: pars.aitseller.ir
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: gU7zZLaPvCNsgvu4DFSo7K6wD47Al2IWDqtHCjkKyXs
+      short-id: 44ae4d30a085848f
+    flow: xtls-rprx-vision
     xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: ttuit.aitseller.ir
+  - type: vless
+    name: 4FreeIran-f047ea0a4a
+    server: de.cactushub.cdnless.com
+    port: 19444
+    uuid: cc03e52b-dfc9-4d0f-973b-ccf212e69f4a
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: gU7zZLaPvCNsgvu4DFSo7K6wD47Al2IWDqtHCjkKyXs
+      short-id: 44ae4d30a085848f
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-786ef87bcd
+      - MTMVPN-904
+      - 4FreeIran-f047ea0a4a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-786ef87bcd
+      - MTMVPN-904
+      - 4FreeIran-f047ea0a4a
 rules:
   - MATCH,Proxy

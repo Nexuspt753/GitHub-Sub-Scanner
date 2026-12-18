@@ -1,12 +1,12 @@
 proxies:
   - type: vless
-    name: 4Mohsen-9b201b6d62
+    name: 4Sarina-7db030a680
     server: 45.137.203.227
     port: 443
     uuid: 1417c21b-00f4-4fa3-93f6-dc519b7179bc
     udp: true
     tls: true
-    client-fingerprint: chrome
+    client-fingerprint: firefox
     servername: fajube.hagrid-connected.com
     flow: xtls-rprx-vision
     xudp: true
@@ -21,20 +21,36 @@ proxies:
     servername: fajube.hagrid-connected.com
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Kian-71d68af479
+    server: 45.137.203.230
+    port: 443
+    uuid: 3da201a0-cf6c-4690-b767-2feece3f6026
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: kejeci.hagrid-connected.com
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-9b201b6d62
+      - 4Sarina-7db030a680
       - 4Kian-b8d4098eea
+      - 4Kian-71d68af479
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-9b201b6d62
+      - 4Sarina-7db030a680
       - 4Kian-b8d4098eea
+      - 4Kian-71d68af479
 rules:
   - MATCH,Proxy

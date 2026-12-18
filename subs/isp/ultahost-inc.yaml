@@ -1,21 +1,5 @@
 proxies:
   - type: vless
-    name: 4Nika-ed3ac25b51
-    server: 84.200.193.80
-    port: 443
-    uuid: 437a052e-2183-4ad4-b006-6800c435e406
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: de92.lowlatency.cloud
-    reality-opts:
-      public-key: M4kjLmJce3lz6bk8sI9j5889cplMjkh2MtHJ4afleWY
-      short-id: 1071eb76
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
     name: 4Nika-b79b0719f3
     server: edge-gr01.davzura.ir
     port: 8887
@@ -28,59 +12,18 @@ proxies:
       public-key: B0q7cY2yDjgCheCSdnydRAimkLbNwZAX28yFTXWOVgk
       short-id: 9262c6710896560f
     xudp: true
-  - type: vmess
-    name: 4Sarina-0cddd62c12
-    server: 193.23.118.195
-    port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    network: ws
-    ws-opts:
-      path: /api/v1/gpu-stream/socket
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
-  - type: vmess
-    name: 4Jadi-5d106263ae
-    server: 193.23.118.195
-    port: 443
-    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: renderer-stream-2-62.mirra.now
-    network: ws
-    ws-opts:
-      path: /api/v1/gpu-stream/socket
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: renderer-stream-2-62.mirra.now
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-ed3ac25b51
       - 4Nika-b79b0719f3
-      - 4Sarina-0cddd62c12
-      - 4Jadi-5d106263ae
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-ed3ac25b51
       - 4Nika-b79b0719f3
-      - 4Sarina-0cddd62c12
-      - 4Jadi-5d106263ae
 rules:
   - MATCH,Proxy

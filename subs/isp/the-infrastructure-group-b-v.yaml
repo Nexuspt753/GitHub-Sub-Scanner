@@ -1,11 +1,4 @@
 proxies:
-  - type: ss
-    name: Selinc
-    server: dash.chiex.ir
-    port: 1349
-    cipher: chacha20-ietf-poly1305
-    password: tTpQALq-J0BAFcJDEL232aSdkO91bPNk
-    udp: true
   - type: vless
     name: V2ray_confiig
     server: nl4.nfnpx.online
@@ -34,22 +27,36 @@ proxies:
       short-id: 76fcb5564b425e62
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-4aad32a11a
+    server: nl5.starmy.store
+    port: 443
+    uuid: 9d4471f8-9fb9-4d96-96d8-7ae5f17d098b
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: nl5.starmy.store
+    reality-opts:
+      public-key: yzl0y6HKh1f6kdrvjFNV88Xn3xadYarIR6PhThEPrUU
+      short-id: f66a34f9924f2a94
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - Selinc
       - V2ray_confiig
       - 4Kian-e23796ce32
+      - 4Mohsen-4aad32a11a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - Selinc
       - V2ray_confiig
       - 4Kian-e23796ce32
+      - 4Mohsen-4aad32a11a
 rules:
   - MATCH,Proxy
