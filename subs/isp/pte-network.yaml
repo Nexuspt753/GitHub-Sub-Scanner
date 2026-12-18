@@ -1,0 +1,23 @@
+proxies:
+  - type: vless
+    name: 4Sarina-6a976f3cf5
+    server: tun1.dideman.com
+    port: 1234
+    uuid: 03938f8b-5158-4b50-b6e6-936ad489587d
+    udp: true
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Sarina-6a976f3cf5
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Sarina-6a976f3cf5
+rules:
+  - MATCH,Proxy

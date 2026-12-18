@@ -1,26 +1,47 @@
 proxies:
   - type: vmess
-    name: 4Sarina-713500f42c
-    server: aeli.orevix.ir
-    port: 4200
-    uuid: 40052699-47f0-4815-9725-c1698d1b0648
+    name: 4Sarina-f38a406a13
+    server: aelix.orevix.ir
+    port: 16303
+    uuid: fee2076f-743e-47b5-842a-a755eb221c08
     alterId: 0
     cipher: auto
     udp: true
     xudp: true
     skip-cert-verify: false
+  - type: vmess
+    name: 4FreeIran-f9cd93b603
+    server: getnet.serversubasli.top
+    port: 8080
+    uuid: d2b67e48-c341-47ba-8caa-5658df693ac4
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: getnet.serversubasli.top
+    alpn:
+      - http/1.1
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-713500f42c
+      - 4Sarina-f38a406a13
+      - 4FreeIran-f9cd93b603
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-713500f42c
+      - 4Sarina-f38a406a13
+      - 4FreeIran-f9cd93b603
 rules:
   - MATCH,Proxy

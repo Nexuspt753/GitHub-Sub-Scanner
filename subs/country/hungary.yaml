@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: Budapest · @fastkanfig
+    server: 87.229.35.7
+    port: 52014
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: cloudflare.com
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: Budapest · 4Mohsen-0664927dc4
     server: 87.229.35.7
     port: 52014
@@ -13,6 +27,35 @@ proxies:
       short-id: d4b7e8c1a9f2b3e5
     flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: Budapest · 4Mohsen-8ce7e601b5
+    server: 185.128.26.70
+    port: 443
+    uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+    alterId: 64
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /path/191019072927
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: www.96437658.xyz
+  - type: vmess
+    name: Budapest · 4Sarina-c9cec4e628
+    server: 212.11.29.35
+    port: 1270
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: xmfhlpy.com
   - type: vmess
     name: Budapest · 4FreeIran-8a93eacc39
     server: 212.11.29.35
@@ -29,7 +72,10 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - Budapest · @fastkanfig
       - Budapest · 4Mohsen-0664927dc4
+      - Budapest · 4Mohsen-8ce7e601b5
+      - Budapest · 4Sarina-c9cec4e628
       - Budapest · 4FreeIran-8a93eacc39
   - name: Auto
     type: url-test
@@ -37,7 +83,10 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - Budapest · @fastkanfig
       - Budapest · 4Mohsen-0664927dc4
+      - Budapest · 4Mohsen-8ce7e601b5
+      - Budapest · 4Sarina-c9cec4e628
       - Budapest · 4FreeIran-8a93eacc39
 rules:
   - MATCH,Proxy

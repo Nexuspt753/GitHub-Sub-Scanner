@@ -7,20 +7,6 @@ proxies:
     sni: buch-3.turbo-tunnel.com
     skip-cert-verify: true
   - type: vless
-    name: 4Nika-01f9ededca
-    server: 216.203.21.116
-    port: 443
-    uuid: 974a70ac-360a-40c6-b785-f9c6481b6a3a
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: stats.vk-portal.net
-    reality-opts:
-      public-key: QaEaprWFwx75gnmsjbDylPx7RuyqLwJPhUIgxYy5_mQ
-      short-id: 2b2e1c9e8b2ba18c
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4FreeIran-602e6194eb
     server: 192.153.57.136
     port: 443
@@ -34,6 +20,23 @@ proxies:
       short-id: b932b20c0bfd34b5
     flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: 4Nika-f99fe52790
+    server: 168.100.9.81
+    port: 443
+    uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    network: ws
+    ws-opts:
+      path: /api/v1/gpu-stream/socket
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: renderer-stream-2-62.mirra.now
   - type: vmess
     name: 4Kian-906a4992a9
     server: 168.100.9.81
@@ -58,8 +61,8 @@ proxy-groups:
     proxies:
       - Auto
       - 4Kian-de1da84420
-      - 4Nika-01f9ededca
       - 4FreeIran-602e6194eb
+      - 4Nika-f99fe52790
       - 4Kian-906a4992a9
   - name: Auto
     type: url-test
@@ -68,8 +71,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-de1da84420
-      - 4Nika-01f9ededca
       - 4FreeIran-602e6194eb
+      - 4Nika-f99fe52790
       - 4Kian-906a4992a9
 rules:
   - MATCH,Proxy
