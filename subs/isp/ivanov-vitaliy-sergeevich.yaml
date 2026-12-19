@@ -13,12 +13,27 @@ proxies:
       short-id: c8ac2d3510a3907b
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-e05def0a53
+    server: 170.168.43.28
+    port: 443
+    uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: betmenvpn.store
+    reality-opts:
+      public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
+      short-id: c8ac2d3510a3907b
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - i10VPN⁹
+      - 4Sarina-e05def0a53
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - i10VPN⁹
+      - 4Sarina-e05def0a53
 rules:
   - MATCH,Proxy

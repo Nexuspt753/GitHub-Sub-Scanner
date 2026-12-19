@@ -1,33 +1,36 @@
 proxies:
-  - type: vless
-    name: 4Kian-f462eea8e0
-    server: ssl-ger.zorfel.ir
-    port: 2053
-    uuid: 3267c690-ebc5-477b-a125-ce747a25c0ac
+  - type: ss
+    name: 4Mohsen-66b530e56e
+    server: 31.57.250.142
+    port: 8880
+    cipher: chacha20-ietf-poly1305
+    password: 7jd/nNjyveEO4nwQ1NORPyTNPx9ALyZY98FisqNwlCw=
     udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: play.google.com
-    reality-opts:
-      public-key: l2bwAZlV-l0TOFqLEP1WYHe5yrR7eI4q-8XXYeDublI
-      short-id: 8f0724dffa9786ea
-    xudp: true
   - type: vless
-    name: 4Jadi-acccdbd707
-    server: 31.56.176.194
+    name: 4Sarina-e1a20bfc0b
+    server: 94.183.234.245
     port: 443
-    uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+    uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: vf3uymn6bu20313tqlfvws58mnqrhxxi.pages.dev
+    servername: www.bing.com
+    reality-opts:
+      public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+      short-id: 7f1e29593aa94ad1
+    flow: xtls-rprx-vision
     xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: vf3uymn6bu20313tqlfvws58mnqrhxxi.pages.dev
+  - type: vless
+    name: 4Mohsen-35705aa743
+    server: 94.183.234.245
+    port: 443
+    uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
+    udp: true
+    tls: true
+    client-fingerprint: qq
+    servername: www.bing.com
+    flow: xtls-rprx-vision
+    xudp: true
   - type: vless
     name: vless
     server: 31.57.24.177
@@ -54,38 +57,56 @@ proxies:
       short-id: 67ece882d65d0f1a
     xudp: true
   - type: vless
-    name: 4Sarina-fad169e691
-    server: 45.38.143.210
-    port: 30584
-    uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
+    name: 4Mohsen-6ec0b4b16b
+    server: 31.57.250.142
+    port: 443
+    uuid: d3b35fe0-028c-4226-b8c7-58ba99c46e79
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: m.vk.com
+    servername: www.speedtest.net
     reality-opts:
-      public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
-      short-id: 67ece882d65d0f1a
+      public-key: aXOg4DE1zj60DqHM0TN0xwm10lghuJAP_Rme26XdwHI
+      short-id: dd94e28c8d45cf
+    flow: xtls-rprx-vision
     xudp: true
+  - type: vmess
+    name: 4Nika-0bcda8c769
+    server: france.paydar.site
+    port: 443
+    uuid: 1233c26d-95d1-459f-a1bb-7ca12bd5a124
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    network: grpc
+    grpc-opts:
+      grpc-service-name: france.paydar.site
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-f462eea8e0
-      - 4Jadi-acccdbd707
+      - 4Mohsen-66b530e56e
+      - 4Sarina-e1a20bfc0b
+      - 4Mohsen-35705aa743
       - vless
       - YFZ
-      - 4Sarina-fad169e691
+      - 4Mohsen-6ec0b4b16b
+      - 4Nika-0bcda8c769
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-f462eea8e0
-      - 4Jadi-acccdbd707
+      - 4Mohsen-66b530e56e
+      - 4Sarina-e1a20bfc0b
+      - 4Mohsen-35705aa743
       - vless
       - YFZ
-      - 4Sarina-fad169e691
+      - 4Mohsen-6ec0b4b16b
+      - 4Nika-0bcda8c769
 rules:
   - MATCH,Proxy

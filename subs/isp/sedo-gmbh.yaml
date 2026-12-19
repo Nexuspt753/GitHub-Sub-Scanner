@@ -1,15 +1,21 @@
 proxies:
   - type: vmess
-    name: 4Nika-efbf33db56
-    server: ca-v2ray.ipracevpn.com
+    name: 4Jadi-f5ea3b29ca
+    server: 17v2-cdn.hyproxy.xyz
     port: 443
-    uuid: 1b3d460b-91cc-46f9-909d-73823128ee0a
+    uuid: b596935c-bc36-43b1-b2f6-8a61c480b38a
     alterId: 0
     cipher: auto
     udp: true
     xudp: true
     skip-cert-verify: false
     tls: true
+    network: ws
+    ws-opts:
+      path: /hyproxy
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 17v2-cdn.hyproxy.xyz
   - type: vmess
     name: 4Mohsen-ac3b3a2bc6
     server: cvywfavasdc.cymlr.xyz
@@ -27,23 +33,6 @@ proxies:
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: cvywfavasdc.cymlr.xyz
-  - type: vmess
-    name: 4Nika-40a6b087e6
-    server: khvwycch.cymlr.xyz
-    port: 443
-    uuid: db39ef95-4245-418a-84c0-14c202f29bc6
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    network: ws
-    ws-opts:
-      path: /videnset
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-        Host: khvwycch.cymlr.xyz
   - type: vmess
     name: 4Jadi-2d38e2abce
     server: jpjoq.ftvpn.xyz
@@ -65,9 +54,8 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Nika-efbf33db56
+      - 4Jadi-f5ea3b29ca
       - 4Mohsen-ac3b3a2bc6
-      - 4Nika-40a6b087e6
       - 4Jadi-2d38e2abce
   - name: Auto
     type: url-test
@@ -75,9 +63,8 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-efbf33db56
+      - 4Jadi-f5ea3b29ca
       - 4Mohsen-ac3b3a2bc6
-      - 4Nika-40a6b087e6
       - 4Jadi-2d38e2abce
 rules:
   - MATCH,Proxy

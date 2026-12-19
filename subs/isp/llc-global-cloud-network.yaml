@@ -1,31 +1,34 @@
 proxies:
   - type: vless
-    name: 4Kian-ee78637237
-    server: 37.18.15.127
-    port: 444
-    uuid: 7dd69047-047e-422e-a2ba-ed773c34fd1a
+    name: 4Mohsen-479e532330
+    server: fbsv6.guardora.pro
+    port: 443
+    uuid: bc5ec86c-3e65-4272-994c-59a924c72a68
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: passport.yandex.ru
-    reality-opts:
-      public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+    alpn:
+      - http/1.1
+    servername: fbsv6.guardora.pro
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: fbsv6.guardora.pro
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-ee78637237
+      - 4Mohsen-479e532330
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-ee78637237
+      - 4Mohsen-479e532330
 rules:
   - MATCH,Proxy

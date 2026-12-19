@@ -1,16 +1,28 @@
 proxies:
   - type: vless
-    name: 4Mohsen-24ea746379
-    server: courage.shubnechkin.online
-    port: 2083
-    uuid: 389a6b43-2578-4f2a-8e29-32bfd5308ca6
+    name: MTMVPN-2027
+    server: dell.agatecore.ru
+    port: 443
+    uuid: 2e24be61-26d7-45e2-8dea-b2598ba71e59
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: courage.shubnechkin.online
+    servername: dell.agatecore.ru
     reality-opts:
-      public-key: dfP9ei-L4CpgvVZV6N6MzmFfkauXEntUPvPDUa5zBBo
-      short-id: f08440638ec9f11b
+      public-key: 1ws3SXqCXm-KMkfvUFTtZfz7mfmnX_yBuBk0ysWZ9Bo
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-cdc534eafb
+    server: dell.agatecore.ru
+    port: 443
+    uuid: 2e24be61-26d7-45e2-8dea-b2598ba71e59
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: dell.agatecore.ru
+    reality-opts:
+      public-key: 1ws3SXqCXm-KMkfvUFTtZfz7mfmnX_yBuBk0ysWZ9Bo
     flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
@@ -18,13 +30,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-24ea746379
+      - MTMVPN-2027
+      - 4Kian-cdc534eafb
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-24ea746379
+      - MTMVPN-2027
+      - 4Kian-cdc534eafb
 rules:
   - MATCH,Proxy

@@ -1,5 +1,18 @@
 proxies:
   - type: vless
+    name: proxy_online_net
+    server: 92.6.221.155
+    port: 26261
+    uuid: 0a66dfee-7f0c-4a19-b2de-ba632facc32e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: w-7Zi8h9ZuTV9WKJdWr5x1HkOQWnrBorOqJIdgNsHRg
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Nika-54b134cf90
     server: 92.6.221.155
     port: 26261
@@ -17,6 +30,7 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - proxy_online_net
       - 4Nika-54b134cf90
   - name: Auto
     type: url-test
@@ -24,6 +38,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - proxy_online_net
       - 4Nika-54b134cf90
 rules:
   - MATCH,Proxy

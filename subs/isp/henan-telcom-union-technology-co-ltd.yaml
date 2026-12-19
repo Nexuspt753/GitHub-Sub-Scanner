@@ -1,0 +1,47 @@
+proxies:
+  - type: trojan
+    name: 4Kian-216073781d
+    server: ja262.magiclampcloud.cn
+    port: 59443
+    password: 002023c45d18bca3eba2757bb683309a
+    udp: true
+    tls: true
+    sni: ja262.magiclampcloud.cn
+    client-fingerprint: chrome
+  - type: trojan
+    name: 4Sarina-ef7b1cecab
+    server: ja262.magiclampcloud.cn
+    port: 59443
+    password: 2fa9fbc5087f5905380fcac2479e2156
+    udp: true
+    tls: true
+    sni: ja262.magiclampcloud.cn
+    client-fingerprint: chrome
+  - type: trojan
+    name: 4Sarina-3c7baa0cf2
+    server: ja262.magiclampcloud.cn
+    port: 59443
+    password: da5051376e910e2b7c371ef039ab6a28
+    udp: true
+    tls: true
+    sni: ja262.magiclampcloud.cn
+    client-fingerprint: chrome
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Kian-216073781d
+      - 4Sarina-ef7b1cecab
+      - 4Sarina-3c7baa0cf2
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Kian-216073781d
+      - 4Sarina-ef7b1cecab
+      - 4Sarina-3c7baa0cf2
+rules:
+  - MATCH,Proxy

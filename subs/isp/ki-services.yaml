@@ -1,0 +1,44 @@
+proxies:
+  - type: vless
+    name: meliproxyy
+    server: tun-4.katooniha.my.id
+    port: 3300
+    uuid: 889d642e-5d0f-44e6-956a-fee3ae5d671c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: lamssettings-pa.googleapis.com
+    reality-opts:
+      public-key: tfO2La00NpMOsJRHaEBnsK14n1q-b3IntO0PDr34B2A
+      short-id: b3af270d10262f3e
+    xudp: true
+  - type: vless
+    name: MTMVPN-71
+    server: tun-4.katooniha.my.id
+    port: 3300
+    uuid: 889d642e-5d0f-44e6-956a-fee3ae5d671c
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: lamssettings-pa.googleapis.com
+    reality-opts:
+      public-key: tfO2La00NpMOsJRHaEBnsK14n1q-b3IntO0PDr34B2A
+      short-id: b3af270d10262f3e
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - meliproxyy
+      - MTMVPN-71
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - meliproxyy
+      - MTMVPN-71
+rules:
+  - MATCH,Proxy

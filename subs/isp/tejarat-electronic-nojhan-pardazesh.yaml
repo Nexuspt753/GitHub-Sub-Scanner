@@ -1,11 +1,33 @@
 proxies:
   - type: vless
+    name: 4Kian-38fc612804
+    server: fi.helpower.ir
+    port: 52907
+    uuid: d4a78191-5856-4895-8a17-43847d38cb0e
+    udp: true
+    xudp: true
+  - type: vless
     name: 4Sarina-48ddb6dce9
     server: fr.helpower.ir
     port: 52905
     uuid: d4a78191-5856-4895-8a17-43847d38cb0e
     udp: true
     xudp: true
+  - type: vless
+    name: 4FreeIran-4edd0868b3
+    server: sevira.helpower.ir
+    port: 31208
+    uuid: d4a78191-5856-4895-8a17-43847d38cb0e
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+    servername: sevira.helpower.ir
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
   - type: vmess
     name: 4Nika-bd09094968
     server: sevira.helpower.ir
@@ -30,7 +52,9 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4Kian-38fc612804
       - 4Sarina-48ddb6dce9
+      - 4FreeIran-4edd0868b3
       - 4Nika-bd09094968
   - name: Auto
     type: url-test
@@ -38,7 +62,9 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4Kian-38fc612804
       - 4Sarina-48ddb6dce9
+      - 4FreeIran-4edd0868b3
       - 4Nika-bd09094968
 rules:
   - MATCH,Proxy

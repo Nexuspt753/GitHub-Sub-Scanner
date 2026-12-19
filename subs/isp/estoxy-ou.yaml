@@ -1,30 +1,31 @@
 proxies:
   - type: vless
-    name: 4Jadi-5f6d04713e
-    server: 117.55.203.193
+    name: 4FreeIran-151d03a6d0
+    server: 37.49.229.220
     port: 443
-    uuid: fcea87b2-57c5-44c9-814b-a939166f9a75
+    uuid: 42e7accd-8b78-4265-8ad9-79e6f60e9916
     udp: true
     tls: true
-    client-fingerprint: firefox
-    servername: nid.lerogrenta.shop
-    reality-opts:
-      public-key: W-zf_ncm9sYALF5EqvUsxqTkYGdAw-tQczT2SqwVMGE
-      short-id: ff776ff77be48b88
-    flow: xtls-rprx-vision
+    client-fingerprint: safari
+    alpn:
+      - h2
+    servername: nl.cdncon-a.app
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Jadi-5f6d04713e
+      - 4FreeIran-151d03a6d0
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Jadi-5f6d04713e
+      - 4FreeIran-151d03a6d0
 rules:
   - MATCH,Proxy
