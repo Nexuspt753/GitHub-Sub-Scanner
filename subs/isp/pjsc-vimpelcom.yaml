@@ -1,24 +1,36 @@
 proxies:
-  - type: hysteria2
-    name: 4Kian-a54a990255
-    server: 78.159.250.204
-    port: 8444
-    password: 0d428835-f81a-4915-91bb-e450a4fafdf0
-    sni: o1.origincache.net
-    alpn:
-      - h3
+  - type: trojan
+    name: 4Kian-0653ae9e7a
+    server: 78.159.250.227
+    port: 443
+    password: Hqd3cnf0eEqUCa1tAfHtyNG_x0vfQD
+    udp: true
+    tls: true
+    sni: node229.overgroup.cloud
+    client-fingerprint: chrome
+  - type: trojan
+    name: 4Jadi-9bcf7765f7
+    server: 78.159.250.227
+    port: 443
+    password: KJfjyTS4870q_Xskprx6RKEb9t8dyJ
+    udp: true
+    tls: true
+    sni: node229.overgroup.cloud
+    client-fingerprint: chrome
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-a54a990255
+      - 4Kian-0653ae9e7a
+      - 4Jadi-9bcf7765f7
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-a54a990255
+      - 4Kian-0653ae9e7a
+      - 4Jadi-9bcf7765f7
 rules:
   - MATCH,Proxy

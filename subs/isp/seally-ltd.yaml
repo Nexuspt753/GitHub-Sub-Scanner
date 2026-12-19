@@ -1,29 +1,5 @@
 proxies:
   - type: vless
-    name: hex_proxy
-    server: 13.143.217.5
-    port: 443
-    uuid: d426873c-fe90-455b-ac01-b60ab08d6648
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: nl.wavostudio.com
-    reality-opts:
-      public-key: G2i-nsQgWiVf52tdCUV-G_VeuCJ3hggwDnTaEAgvg0Y
-    xudp: true
-  - type: vless
-    name: hex_proxy-01
-    server: nl.wavostudio.com
-    port: 443
-    uuid: d426873c-fe90-455b-ac01-b60ab08d6648
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: nl.wavostudio.com
-    reality-opts:
-      public-key: G2i-nsQgWiVf52tdCUV-G_VeuCJ3hggwDnTaEAgvg0Y
-    xudp: true
-  - type: vless
     name: 4Kian-fe256304e0
     server: 13.143.217.5
     port: 443
@@ -35,36 +11,18 @@ proxies:
     reality-opts:
       public-key: G2i-nsQgWiVf52tdCUV-G_VeuCJ3hggwDnTaEAgvg0Y
     xudp: true
-  - type: vless
-    name: 4Jadi-91002c2784
-    server: nl.wavostudio.com
-    port: 443
-    uuid: d426873c-fe90-455b-ac01-b60ab08d6648
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: nl.wavostudio.com
-    reality-opts:
-      public-key: G2i-nsQgWiVf52tdCUV-G_VeuCJ3hggwDnTaEAgvg0Y
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - hex_proxy
-      - hex_proxy-01
       - 4Kian-fe256304e0
-      - 4Jadi-91002c2784
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - hex_proxy
-      - hex_proxy-01
       - 4Kian-fe256304e0
-      - 4Jadi-91002c2784
 rules:
   - MATCH,Proxy

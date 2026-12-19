@@ -13,12 +13,46 @@ proxies:
       short-id: 2c88f347d4db6b6c
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-47f6b1542a
+    server: 92.243.66.100
+    port: 443
+    uuid: 45e66283-51ea-4184-8104-bef27b73b989
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: 3ac64dg.msk5.hopnode.icu
+    reality-opts:
+      public-key: 4nhF89BIEKCqs1qhHMVjYYh-cxtyd1_OlSQ43szlLn0
+      short-id: 36042356472229fd
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Kian-467b03367a
+    server: 213.111.177.107
+    port: 443
+    uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: vlso5.1d.mom
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: vlso5.1d.mom
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Nika-1bfc83bf09
+      - 4Sarina-47f6b1542a
+      - 4Kian-467b03367a
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +60,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Nika-1bfc83bf09
+      - 4Sarina-47f6b1542a
+      - 4Kian-467b03367a
 rules:
   - MATCH,Proxy

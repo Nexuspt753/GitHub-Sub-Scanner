@@ -1,30 +1,47 @@
 proxies:
   - type: vless
-    name: 4Nika-c6ccdf0901
-    server: proxy.api-services.cc
+    name: 4Kian-0bd541f00e
+    server: 91.218.230.134
     port: 443
-    uuid: 2d653b53-5ced-4e20-8c31-0f087ce7ff5b
+    uuid: 340576d1-22d2-474a-83e2-3b1bad6a95b3
     udp: true
     tls: true
     client-fingerprint: firefox
-    servername: dostavka.sendmsg.ru
-    reality-opts:
-      public-key: cBNuFvTxs4mV1E_Y_O9Y5GqVptE4BHlRvUdZcQ1VZTo
-      short-id: 398ca550
-    flow: xtls-rprx-vision
+    servername: polyartwo.speedload.ru
     xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4FreeIran-714ca64a0d
+    server: 91.218.230.134
+    port: 443
+    uuid: 340576d1-22d2-474a-83e2-3b1bad6a95b3
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: polyartwo.speedload.ru
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-c6ccdf0901
+      - 4Kian-0bd541f00e
+      - 4FreeIran-714ca64a0d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-c6ccdf0901
+      - 4Kian-0bd541f00e
+      - 4FreeIran-714ca64a0d
 rules:
   - MATCH,Proxy

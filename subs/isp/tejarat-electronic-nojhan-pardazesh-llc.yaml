@@ -1,26 +1,25 @@
 proxies:
-  - type: vmess
-    name: 4Kian-29a3497e39
-    server: s12.ecotelnetwork.com
-    port: 44580
-    uuid: 1b4eea04-b2cd-44c2-b274-fff60b74a6d7
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: vless
+    server: gpu.mehranpccomp.com
+    port: 8080
+    uuid: 27adf238-8358-482a-b72f-b3139d497cf3
     udp: true
+    tls: true
+    client-fingerprint: chrome
     xudp: true
-    skip-cert-verify: false
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-29a3497e39
+      - vless
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-29a3497e39
+      - vless
 rules:
   - MATCH,Proxy

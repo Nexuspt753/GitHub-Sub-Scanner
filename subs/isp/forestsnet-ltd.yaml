@@ -13,12 +13,27 @@ proxies:
       short-id: 81ea
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-f1df6f9ca4
+    server: b.antizapnet.com
+    port: 443
+    uuid: 9d4683bb-2bf0-449e-a1c5-6eb6ccf9e061
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: b.antizapnet.com
+    reality-opts:
+      public-key: 0AVsyS7udTbxKRdSyQ2rtFC63icDQOVWq8FvAhhU-WY
+      short-id: cbb0a5c1dc905505
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-0697482b01
+      - 4Sarina-f1df6f9ca4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-0697482b01
+      - 4Sarina-f1df6f9ca4
 rules:
   - MATCH,Proxy

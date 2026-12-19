@@ -7,63 +7,25 @@ proxies:
     udp: true
     xudp: true
   - type: vless
-    name: 4Kian-38fc612804
-    server: fi.helpower.ir
-    port: 52907
-    uuid: d4a78191-5856-4895-8a17-43847d38cb0e
-    udp: true
-    xudp: true
-  - type: vless
-    name: 4Sarina-48ddb6dce9
-    server: fr.helpower.ir
-    port: 52905
-    uuid: d4a78191-5856-4895-8a17-43847d38cb0e
-    udp: true
-    xudp: true
-  - type: vless
-    name: 4FreeIran-4edd0868b3
-    server: sevira.helpower.ir
-    port: 31208
-    uuid: d4a78191-5856-4895-8a17-43847d38cb0e
+    name: 4Sarina-dd5c1fb495
+    server: mm-ir1.master-minds.ir
+    port: 8443
+    uuid: aab0fe87-f8a8-4550-841d-3180ce0c34f5
     udp: true
     tls: true
     client-fingerprint: chrome
-    alpn:
-      - h2
-    servername: sevira.helpower.ir
+    servername: speedtest.net
+    reality-opts:
+      public-key: OZ3R7Mq7jNIeBo_xJa42rymze3CY0BBrjTdiIavyClw
+      short-id: 0bbf8e26e31ea783
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vmess
-    name: 4Nika-bd09094968
-    server: sevira.helpower.ir
-    port: 31210
-    uuid: 268484ea-7fd5-4758-a9c9-518876e81a01
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    tls: true
-    servername: sevira.helpower.ir
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /spvm
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-839c76d656
-      - 4Kian-38fc612804
-      - 4Sarina-48ddb6dce9
-      - 4FreeIran-4edd0868b3
-      - 4Nika-bd09094968
+      - 4Sarina-dd5c1fb495
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -71,9 +33,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-839c76d656
-      - 4Kian-38fc612804
-      - 4Sarina-48ddb6dce9
-      - 4FreeIran-4edd0868b3
-      - 4Nika-bd09094968
+      - 4Sarina-dd5c1fb495
 rules:
   - MATCH,Proxy

@@ -1,5 +1,31 @@
 proxies:
   - type: vless
+    name: 4FreeIran-5e1bfbcc32
+    server: 168.113.141.244
+    port: 40006
+    uuid: 04862346-4a86-473f-97b5-e38b11592b8d
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: news.intercom-home.online
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4FreeIran-1287bc3495
+    server: fenjournal.novacelestia.live
+    port: 443
+    uuid: 48289373-b721-437e-88bf-643d4ba37d5f
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    alpn:
+      - h2
+    servername: fenjournal.novacelestia.live
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
     name: NexGozar
     server: 168.113.141.114
     port: 443
@@ -28,6 +54,32 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
+    name: 4Nika-cabe90ddea
+    server: 168.113.139.107
+    port: 443
+    uuid: d7bf61ac-7bef-452e-9359-c09cb53a25a4
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: fenjournal.novacelestia.live
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Kian-be273fa883
+    server: 168.113.142.147
+    port: 443
+    uuid: ec1fe1d0-1f9d-4568-b3e4-c1c77a523df2
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: avoro104.maxleshax.icu
+    reality-opts:
+      public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Mohsen-178d1fe37b
     server: 90.156.150.130
     port: 443
@@ -46,8 +98,12 @@ proxy-groups:
     type: select
     proxies:
       - Auto
+      - 4FreeIran-5e1bfbcc32
+      - 4FreeIran-1287bc3495
       - NexGozar
       - 4Nika-ab91e3b5df
+      - 4Nika-cabe90ddea
+      - 4Kian-be273fa883
       - 4Mohsen-178d1fe37b
   - name: Auto
     type: url-test
@@ -55,8 +111,12 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
+      - 4FreeIran-5e1bfbcc32
+      - 4FreeIran-1287bc3495
       - NexGozar
       - 4Nika-ab91e3b5df
+      - 4Nika-cabe90ddea
+      - 4Kian-be273fa883
       - 4Mohsen-178d1fe37b
 rules:
   - MATCH,Proxy

@@ -1,17 +1,20 @@
 proxies:
   - type: vless
-    name: 4Kian-f462eea8e0
-    server: ssl-ger.zorfel.ir
-    port: 2053
-    uuid: 3267c690-ebc5-477b-a125-ce747a25c0ac
+    name: 4Kian-039ac180be
+    server: 217.60.60.38
+    port: 443
+    uuid: 1cb47241-7a0b-4c21-85b6-b4833772487c
     udp: true
     tls: true
     client-fingerprint: chrome
-    servername: play.google.com
-    reality-opts:
-      public-key: l2bwAZlV-l0TOFqLEP1WYHe5yrR7eI4q-8XXYeDublI
-      short-id: 8f0724dffa9786ea
+    servername: iok.yunn.me
     xudp: true
+    network: ws
+    ws-opts:
+      path: /info/document/proxyip=proxyip.us.cmliussss.net?ed=2560
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: iok.yunn.me
   - type: vless
     name: 4Kian-0ac117c67e
     server: 188.215.31.134
@@ -146,38 +149,12 @@ proxies:
       public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
       short-id: 67ece882d65d0f1a
     xudp: true
-  - type: vless
-    name: 4Sarina-fad169e691
-    server: 45.38.143.210
-    port: 30584
-    uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    servername: m.vk.com
-    reality-opts:
-      public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
-      short-id: 67ece882d65d0f1a
-    xudp: true
-  - type: vmess
-    name: 4Nika-0bcda8c769
-    server: france.paydar.site
-    port: 443
-    uuid: 1233c26d-95d1-459f-a1bb-7ca12bd5a124
-    alterId: 0
-    cipher: auto
-    udp: true
-    xudp: true
-    skip-cert-verify: false
-    network: grpc
-    grpc-opts:
-      grpc-service-name: france.paydar.site
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Kian-f462eea8e0
+      - 4Kian-039ac180be
       - 4Kian-0ac117c67e
       - 4Kian-b6ff97d0b9
       - 4Nika-cf31d93b64
@@ -187,15 +164,13 @@ proxy-groups:
       - vless
       - YFZ
       - 4Mohsen-d94cda795f
-      - 4Sarina-fad169e691
-      - 4Nika-0bcda8c769
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-f462eea8e0
+      - 4Kian-039ac180be
       - 4Kian-0ac117c67e
       - 4Kian-b6ff97d0b9
       - 4Nika-cf31d93b64
@@ -205,7 +180,5 @@ proxy-groups:
       - vless
       - YFZ
       - 4Mohsen-d94cda795f
-      - 4Sarina-fad169e691
-      - 4Nika-0bcda8c769
 rules:
   - MATCH,Proxy

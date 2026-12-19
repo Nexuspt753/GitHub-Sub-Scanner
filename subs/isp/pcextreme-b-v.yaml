@@ -13,12 +13,27 @@ proxies:
       short-id: 9aedd2b94769
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: MTMVPN-49
+    server: www.muvrel.ir
+    port: 8080
+    uuid: e9365952-ddc7-a664-8c8f-66ac13a9ae38
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: tgju.org
+    reality-opts:
+      public-key: VWvCT973Kwpyvyv1Lt0OvobOQOl6I3QAPRHx4xheSis
+      short-id: 9aedd2b94769
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - meliproxyy
+      - MTMVPN-49
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - meliproxyy
+      - MTMVPN-49
 rules:
   - MATCH,Proxy

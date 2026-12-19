@@ -1,12 +1,27 @@
 proxies:
   - type: vless
-    name: 4Mohsen-e8af72037d
+    name: 4FreeIran-f3e7d3bc4a
+    server: 31.177.111.156
+    port: 443
+    uuid: 0c326c19-4223-4698-96fa-8c512215e475
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 31.177.111.156
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /static/events/91b3d224a202/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Sarina-c8c3f528f5
     server: 31.177.111.156
     port: 443
     uuid: 9fd5cf47-0205-47ea-944c-38194b0a5db4
     udp: true
     tls: true
-    client-fingerprint: android
+    client-fingerprint: qq
     alpn:
       - http/1.1
     servername: 31.177.111.156
@@ -18,10 +33,25 @@ proxies:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
         Host: 31.177.111.156
   - type: vless
-    name: 4Mohsen-6da632b5b5
+    name: 4Jadi-500712e1fc
     server: 31.177.111.156
     port: 443
     uuid: 9fd5cf47-0205-47ea-944c-38194b0a5db4
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 31.177.111.156
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /static/events/91b3d224a202/
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vless
+    name: 4Mohsen-c105afeb6b
+    server: 31.177.111.156
+    port: 443
+    uuid: d7bf61ac-7bef-452e-9359-c09cb53a25a4
     udp: true
     tls: true
     client-fingerprint: firefox
@@ -37,15 +67,19 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Mohsen-e8af72037d
-      - 4Mohsen-6da632b5b5
+      - 4FreeIran-f3e7d3bc4a
+      - 4Sarina-c8c3f528f5
+      - 4Jadi-500712e1fc
+      - 4Mohsen-c105afeb6b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-e8af72037d
-      - 4Mohsen-6da632b5b5
+      - 4FreeIran-f3e7d3bc4a
+      - 4Sarina-c8c3f528f5
+      - 4Jadi-500712e1fc
+      - 4Mohsen-c105afeb6b
 rules:
   - MATCH,Proxy

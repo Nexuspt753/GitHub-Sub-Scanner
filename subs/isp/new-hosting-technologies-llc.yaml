@@ -1,31 +1,46 @@
 proxies:
   - type: vless
-    name: 4Mohsen-9edcc49127
-    server: 194.55.239.206
+    name: 4Sarina-9946391cba
+    server: 194.55.239.73
     port: 443
-    uuid: 730fb10d-60a1-4b1e-a272-d83496a29d84
+    uuid: 340576d1-22d2-474a-83e2-3b1bad6a95b3
     udp: true
     tls: true
-    client-fingerprint: qq
-    alpn:
-      - h2
-    servername: land-new.shop
+    client-fingerprint: firefox
+    servername: 212.192.156.15
+    reality-opts:
+      public-key: hqFk8l_iXDlFtLmkXf8YwBDMl_2Ih1sJTfa0t8fqzWw
+      short-id: 61c81e35195e67c1
+    flow: xtls-rprx-vision
     xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
+  - type: vless
+    name: 4Kian-4cc6fb94c1
+    server: 194.55.239.76
+    port: 443
+    uuid: 340576d1-22d2-474a-83e2-3b1bad6a95b3
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: 212.192.156.15
+    reality-opts:
+      public-key: hqFk8l_iXDlFtLmkXf8YwBDMl_2Ih1sJTfa0t8fqzWw
+      short-id: 61c81e35195e67c1
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Mohsen-9edcc49127
+      - 4Sarina-9946391cba
+      - 4Kian-4cc6fb94c1
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Mohsen-9edcc49127
+      - 4Sarina-9946391cba
+      - 4Kian-4cc6fb94c1
 rules:
   - MATCH,Proxy
