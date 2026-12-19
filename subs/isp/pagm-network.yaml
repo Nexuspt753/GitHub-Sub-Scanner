@@ -1,6 +1,26 @@
 proxies:
+  - type: vless
+    name: 4Nika-9bc90515a8
+    server: 5.45.119.170
+    port: 8443
+    uuid: 4859c235-2530-4062-9a0b-ea859cbbf861
+    udp: true
+    tls: true
+    client-fingerprint: ios
+    alpn:
+      - h3
+      - h2
+      - http/1.1
+    servername: 1.proxy2.us.ci.
+    xudp: true
+    network: ws
+    ws-opts:
+      path: /?ed=2560
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 1.proxy2.us.ci.
   - type: vmess
-    name: 4Kian-4c0f075c81
+    name: 4Sarina-e3645d74cd
     server: 5.101.122.59
     port: 443
     uuid: db50a20e-7ff5-4e70-948f-17cc9ca7c154
@@ -10,7 +30,6 @@ proxies:
     xudp: true
     skip-cert-verify: false
     tls: true
-    servername: renderer-stream-2-62.mirra.now
     network: ws
     ws-opts:
       path: /api/v1/gpu-stream/socket
@@ -22,13 +41,15 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Kian-4c0f075c81
+      - 4Nika-9bc90515a8
+      - 4Sarina-e3645d74cd
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Kian-4c0f075c81
+      - 4Nika-9bc90515a8
+      - 4Sarina-e3645d74cd
 rules:
   - MATCH,Proxy

@@ -1,16 +1,5 @@
 proxies:
   - type: vless
-    name: 4Sarina-7db030a680
-    server: 45.137.203.227
-    port: 443
-    uuid: 1417c21b-00f4-4fa3-93f6-dc519b7179bc
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: fajube.hagrid-connected.com
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4Kian-b8d4098eea
     server: 45.137.203.227
     port: 443
@@ -22,13 +11,27 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Kian-71d68af479
+    name: 4FreeIran-7590efa08d
     server: 45.137.203.230
     port: 443
     uuid: 3da201a0-cf6c-4690-b767-2feece3f6026
     udp: true
     tls: true
     client-fingerprint: firefox
+    alpn:
+      - h2
+      - http/1.1
+    servername: kejeci.hagrid-connected.com
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: ConfigV2RayNG
+    server: kejeci.hagrid-connected.com
+    port: 443
+    uuid: 954f7311-ebff-411e-ac47-188ad1f7e3cb
+    udp: true
+    tls: true
+    client-fingerprint: chrome
     alpn:
       - h2
       - http/1.1
@@ -65,9 +68,9 @@ proxy-groups:
     type: select
     proxies:
       - Auto
-      - 4Sarina-7db030a680
       - 4Kian-b8d4098eea
-      - 4Kian-71d68af479
+      - 4FreeIran-7590efa08d
+      - ConfigV2RayNG
       - 4Jadi-d42c9aeb30
       - 4Jadi-3cd49fb5b1
   - name: Auto
@@ -76,9 +79,9 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-7db030a680
       - 4Kian-b8d4098eea
-      - 4Kian-71d68af479
+      - 4FreeIran-7590efa08d
+      - ConfigV2RayNG
       - 4Jadi-d42c9aeb30
       - 4Jadi-3cd49fb5b1
 rules:

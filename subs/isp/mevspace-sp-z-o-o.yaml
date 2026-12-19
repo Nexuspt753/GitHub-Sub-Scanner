@@ -6,6 +6,15 @@ proxies:
     cipher: 2022-blake3-aes-256-gcm
     password: Twv+IASvMUJl7Or3sWhn1ztVXPrNyUp7UOW9YG0kTDo=:6KgFDITwnwyJPqXFRhQO7viuOREWwtYb6WEI1d8dKr8=
     udp: true
+  - type: trojan
+    name: 4Kian-2187385659
+    server: 31.77.75.78.sslip.io
+    port: 2087
+    password: 6KgFDITwnwyJPqXFRhQO7viuOREWwtYb6WEI1d8dKr8=
+    udp: true
+    tls: true
+    sni: 31.77.75.78.sslip.io
+    client-fingerprint: firefox
   - type: vless
     name: kurdconfig
     server: 31.77.75.78
@@ -119,6 +128,39 @@ proxies:
       public-key: oKyNJcAyJGz9WTb-z4ihXpvv5m3fddnniG71CQI3kgQ
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Jadi-179dea33b1
+    server: 80.47.20.5
+    port: 443
+    uuid: eb132d1c-f200-446b-a8b9-d7ce3e90f02a
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: rpc.happylumenplot.org
+    reality-opts:
+      public-key: kfJ2VbSF9OylqDaPu3ZN3_36JSdaMdPFYHG5EWl7shY
+      short-id: 99afe86e8a866dba
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vmess
+    name: 4Kian-9726abac9f
+    server: 31.77.75.78
+    port: 2096
+    uuid: 55eb34d8-5d1a-4417-9ef8-93d7afdbf721
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: 31.77.75.78.sslip.io
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
   - type: vmess
     name: 4Jadi-5ca9e5c518
     server: 31.77.75.78.sslip.io
@@ -136,12 +178,31 @@ proxies:
       path: /ws
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+  - type: vmess
+    name: 4Nika-d71c61bdf3
+    server: 31.77.75.78.sslip.io
+    port: 2096
+    uuid: 55eb34d8-5d1a-4417-9ef8-93d7afdbf721
+    alterId: 0
+    cipher: auto
+    udp: true
+    xudp: true
+    skip-cert-verify: false
+    tls: true
+    servername: 31.77.75.78.sslip.io
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
+        Host: 31.77.75.78.sslip.io
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Kian-405284d481
+      - 4Kian-2187385659
       - kurdconfig
       - 4Jadi-21317013a7
       - 4Jadi-f69e485bc5
@@ -150,7 +211,10 @@ proxy-groups:
       - 4Jadi-97657cfb2b
       - 4Kian-5d12742690
       - 4Kian-64810f36b4
+      - 4Jadi-179dea33b1
+      - 4Kian-9726abac9f
       - 4Jadi-5ca9e5c518
+      - 4Nika-d71c61bdf3
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -158,6 +222,7 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Kian-405284d481
+      - 4Kian-2187385659
       - kurdconfig
       - 4Jadi-21317013a7
       - 4Jadi-f69e485bc5
@@ -166,6 +231,9 @@ proxy-groups:
       - 4Jadi-97657cfb2b
       - 4Kian-5d12742690
       - 4Kian-64810f36b4
+      - 4Jadi-179dea33b1
+      - 4Kian-9726abac9f
       - 4Jadi-5ca9e5c518
+      - 4Nika-d71c61bdf3
 rules:
   - MATCH,Proxy

@@ -1,26 +1,46 @@
 proxies:
-  - type: vmess
-    name: 4Sarina-2f1ba1a01c
-    server: 92.42.203.240
-    port: 2052
-    uuid: 6a9d4c0b-938a-4b58-911d-e3ca45d17ab5
-    alterId: 0
-    cipher: auto
+  - type: vless
+    name: 4Sarina-b6d49b864b
+    server: irsil111.wannexo.ir
+    port: 11123
+    uuid: 66775ae6-0d54-4b56-a5d8-0de3fc789c80
     udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: irsil111.wannexo.ir
+    flow: xtls-rprx-vision
     xudp: true
-    skip-cert-verify: false
+  - type: vless
+    name: 4Nika-bf2c36c93f
+    server: irsil66.wannexo.ir
+    port: 11166
+    uuid: 66775ae6-0d54-4b56-a5d8-0de3fc789c80
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    servername: irsil66.wannexo.ir
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Sarina-2f1ba1a01c
+      - 4Sarina-b6d49b864b
+      - 4Nika-bf2c36c93f
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Sarina-2f1ba1a01c
+      - 4Sarina-b6d49b864b
+      - 4Nika-bf2c36c93f
 rules:
   - MATCH,Proxy

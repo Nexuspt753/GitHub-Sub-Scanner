@@ -1,27 +1,41 @@
 proxies:
-  - type: vless
-    name: 4Nika-bc8eb65359
-    server: 38.180.209.211
-    port: 8443
-    uuid: 6cd4e17f-f08f-40d4-9b67-e7e38f4260a9
+  - type: trojan
+    name: 4Jadi-1e69b63d61
+    server: 38.180.35.145
+    port: 443
+    password: 600421cf-11d7-429f-a65b-c30397f1bc03
     udp: true
     tls: true
-    client-fingerprint: edge
+    sni: bu2.freeguard.org
+    client-fingerprint: chrome
+  - type: vless
+    name: 4Sarina-52b73562c5
+    server: 38.180.154.151
+    port: 443
+    uuid: 9d4471f8-9fb9-4d96-96d8-7ae5f17d098b
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: fr2.nfnpx.online
     reality-opts:
-      public-key: EltWI8AOqkN8lMjRycweRRoFRah5hu6xiKtgBmQOdE8
+      public-key: HlVA72IcquHgtVxW5zOgGZgZ5g-Lcam_BAuwzgWtGzU
+      short-id: 727925419f61954b
+    flow: xtls-rprx-vision
     xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4Nika-bc8eb65359
+      - 4Jadi-1e69b63d61
+      - 4Sarina-52b73562c5
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4Nika-bc8eb65359
+      - 4Jadi-1e69b63d61
+      - 4Sarina-52b73562c5
 rules:
   - MATCH,Proxy

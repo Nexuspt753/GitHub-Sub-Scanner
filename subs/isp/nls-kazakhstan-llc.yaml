@@ -13,12 +13,27 @@ proxies:
       short-id: a9c3f7e2
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Nika-d354407771
+    server: 5.180.20.208
+    port: 443
+    uuid: 803ee4c5-90ef-4ed6-9460-b61fa11e3bfc
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: kazakhstan.letsconnectpoint.com
+    reality-opts:
+      public-key: v36yrZJ-5Zikx9eh_SXaoDS2GuobOA4_WLagBVO0vxk
+      short-id: a9c3f7e2
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-26304341da
+      - 4Nika-d354407771
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -26,5 +41,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-26304341da
+      - 4Nika-d354407771
 rules:
   - MATCH,Proxy

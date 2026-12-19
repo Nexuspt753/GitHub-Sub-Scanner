@@ -6,12 +6,27 @@ proxies:
     cipher: 2022-blake3-aes-256-gcm
     password: AOi5jxhye6vphDseK5nDKS5yw1DBwnFyMTAoXEeXn/0=
     udp: true
+  - type: vless
+    name: 4Sarina-7b1526ae85
+    server: 16.216.65.71
+    port: 8314
+    uuid: b26ede7c-b82f-4ad1-8635-e09f75b42323
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.bing.com
+    reality-opts:
+      public-key: mPzSxJ8V-0t3VFYpoqyeyEr_gFlodSVuREJfhsB5lAA
+      short-id: ee0263689c974c50
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Mohsen-b7d5710fbb
+      - 4Sarina-7b1526ae85
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -19,5 +34,6 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Mohsen-b7d5710fbb
+      - 4Sarina-7b1526ae85
 rules:
   - MATCH,Proxy

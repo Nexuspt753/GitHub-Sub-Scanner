@@ -16,30 +16,12 @@ proxies:
       path: /
       headers:
         User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
-  - type: vless
-    name: 4Mohsen-7ea72d698d
-    server: eng.1nitro.com
-    port: 8445
-    uuid: 5ca28fed-2bd9-4cb2-9026-ec76dde6d7dd
-    udp: true
-    tls: true
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    servername: eng.1nitro.com
-    xudp: true
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        User-Agent: Mozilla/5.0 (GitHub Actions; config-ranker)
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - MTMVPN-212
-      - 4Mohsen-7ea72d698d
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -47,6 +29,5 @@ proxy-groups:
     tolerance: 100
     proxies:
       - MTMVPN-212
-      - 4Mohsen-7ea72d698d
 rules:
   - MATCH,Proxy

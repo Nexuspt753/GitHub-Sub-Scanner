@@ -1,4 +1,18 @@
 proxies:
+  - type: hysteria2
+    name: OutlineReleasedKey
+    server: 38.207.136.9
+    port: 443
+    password: FuxeHy2_2026Pass
+    sni: jp.fuxe-source.top
+    skip-cert-verify: true
+  - type: hysteria2
+    name: 4Jadi-68c7352501
+    server: 38.207.136.9
+    port: 443
+    password: FuxeHy2_2026Pass
+    sni: jp.fuxe-source.top
+    skip-cert-verify: true
   - type: vless
     name: VPsave
     server: 103.137.215.121
@@ -27,20 +41,56 @@ proxies:
       short-id: 9de0781494911ff3
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Sarina-bc1044a2d2
+    server: 116.206.93.33
+    port: 443
+    uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+      short-id: 9b395e284c122848
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Mohsen-d47caca937
+    server: 38.207.136.179
+    port: 443
+    uuid: aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co
+      short-id: e60808a5876b245d
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - OutlineReleasedKey
+      - 4Jadi-68c7352501
       - VPsave
       - "[185272]"
+      - 4Sarina-bc1044a2d2
+      - 4Mohsen-d47caca937
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - OutlineReleasedKey
+      - 4Jadi-68c7352501
       - VPsave
       - "[185272]"
+      - 4Sarina-bc1044a2d2
+      - 4Mohsen-d47caca937
 rules:
   - MATCH,Proxy

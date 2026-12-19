@@ -1,0 +1,78 @@
+proxies:
+  - type: vless
+    name: "[✅]"
+    server: 38.125.120.177
+    port: 443
+    uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
+      short-id: 472c65f5eb2cec18
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: Nexus_Panell
+    server: 38.125.120.177
+    port: 443
+    uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
+      short-id: 472c65f5eb2cec18
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: "[✅]-01"
+    server: 38.125.120.177
+    port: 443
+    uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
+      short-id: 472c65f5eb2cec18
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
+    name: 4Kian-73f629ace5
+    server: 38.125.120.177
+    port: 443
+    uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: www.apple.com
+    reality-opts:
+      public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
+      short-id: 472c65f5eb2cec18
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - "[✅]"
+      - Nexus_Panell
+      - "[✅]-01"
+      - 4Kian-73f629ace5
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - "[✅]"
+      - Nexus_Panell
+      - "[✅]-01"
+      - 4Kian-73f629ace5
+rules:
+  - MATCH,Proxy

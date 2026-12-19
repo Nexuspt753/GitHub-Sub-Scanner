@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4Nika-1f024f216c
+    server: nl.vionzn.ir
+    port: 443
+    uuid: ba6c4aaa-dd62-4f48-a799-4e96aebc9ec0
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    servername: link.aparat.com
+    reality-opts:
+      public-key: Ujxrbw9tFC3UTedIMMOPeE2U5EYQs0PS9R41kgx7rGs
+      short-id: cd2127913b181d62
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Nika-1f024f216c
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Nika-1f024f216c
+rules:
+  - MATCH,Proxy

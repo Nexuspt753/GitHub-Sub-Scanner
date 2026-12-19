@@ -8,18 +8,6 @@ proxies:
     skip-cert-verify: true
     alpn:
       - h3
-  - type: trojan
-    name: 4Mohsen-cbf5478324
-    server: nd.cishosts.org
-    port: 8443
-    password: K-rSyRXE3rSTaBFQZgWENMzmZe1MtdqL
-    udp: true
-    tls: true
-    sni: nd.cishosts.org
-    alpn:
-      - h2
-      - http/1.1
-    client-fingerprint: qq
   - type: vless
     name: "[🇭🇰]t.me/v2ray_configs_pools"
     server: 204.115.18.125
@@ -48,15 +36,29 @@ proxies:
       short-id: 0e5990222686a55e
     flow: xtls-rprx-vision
     xudp: true
+  - type: vless
+    name: 4Mohsen-e3017fb542
+    server: 31.59.81.204
+    port: 443
+    uuid: 6b3d049c-9279-4ea6-97d9-f6ebd1561662
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: pl24.swcdn.xyz
+    reality-opts:
+      public-key: qugQd_yXmOVGqVi9K8w6ok0LR8FyQjd-9VV9Cm42jmY
+      short-id: 6aac39df96471206
+    flow: xtls-rprx-vision
+    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
       - 4Sarina-e3d54b72ef
-      - 4Mohsen-cbf5478324
       - "[🇭🇰]t.me/v2ray_configs_pools"
       - 4Nika-e493f6bbf2
+      - 4Mohsen-e3017fb542
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
@@ -64,8 +66,8 @@ proxy-groups:
     tolerance: 100
     proxies:
       - 4Sarina-e3d54b72ef
-      - 4Mohsen-cbf5478324
       - "[🇭🇰]t.me/v2ray_configs_pools"
       - 4Nika-e493f6bbf2
+      - 4Mohsen-e3017fb542
 rules:
   - MATCH,Proxy

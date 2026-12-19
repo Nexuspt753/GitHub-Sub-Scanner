@@ -1,16 +1,5 @@
 proxies:
   - type: vless
-    name: 4FreeIran-5e1bfbcc32
-    server: 168.113.141.244
-    port: 40006
-    uuid: 04862346-4a86-473f-97b5-e38b11592b8d
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: news.intercom-home.online
-    flow: xtls-rprx-vision
-    xudp: true
-  - type: vless
     name: 4FreeIran-1287bc3495
     server: fenjournal.novacelestia.live
     port: 443
@@ -54,19 +43,6 @@ proxies:
     flow: xtls-rprx-vision
     xudp: true
   - type: vless
-    name: 4Nika-cabe90ddea
-    server: 168.113.139.107
-    port: 443
-    uuid: d7bf61ac-7bef-452e-9359-c09cb53a25a4
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: fenjournal.novacelestia.live
-    xudp: true
-    network: grpc
-    grpc-opts:
-      grpc-service-name: /
-  - type: vless
     name: 4Kian-be273fa883
     server: 168.113.142.147
     port: 443
@@ -79,44 +55,24 @@ proxies:
       public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Mohsen-178d1fe37b
-    server: 90.156.150.130
-    port: 443
-    uuid: f9911f59-4bc8-4540-84b2-873a99bd0f1e
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: mev2.pixel-static.com
-    reality-opts:
-      public-key: gtWbRxn203JiZhVkdmrSEjmZFOQL0Q19lXEsCXPBblg
-      short-id: c2425cc973554c5c
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
-      - 4FreeIran-5e1bfbcc32
       - 4FreeIran-1287bc3495
       - NexGozar
       - 4Nika-ab91e3b5df
-      - 4Nika-cabe90ddea
       - 4Kian-be273fa883
-      - 4Mohsen-178d1fe37b
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
-      - 4FreeIran-5e1bfbcc32
       - 4FreeIran-1287bc3495
       - NexGozar
       - 4Nika-ab91e3b5df
-      - 4Nika-cabe90ddea
       - 4Kian-be273fa883
-      - 4Mohsen-178d1fe37b
 rules:
   - MATCH,Proxy

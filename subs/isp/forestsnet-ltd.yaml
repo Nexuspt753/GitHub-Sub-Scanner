@@ -1,5 +1,19 @@
 proxies:
   - type: vless
+    name: 4Mohsen-8945216904
+    server: 45.141.131.74
+    port: 443
+    uuid: 55b308a0-57f4-40b2-bb9e-2eb8af6a1460
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: b.antizapnet.com
+    reality-opts:
+      public-key: 0AVsyS7udTbxKRdSyQ2rtFC63icDQOVWq8FvAhhU-WY
+      short-id: 58fbcddfaae3ade9
+    flow: xtls-rprx-vision
+    xudp: true
+  - type: vless
     name: 4Mohsen-0697482b01
     server: 45.141.131.23
     port: 443
@@ -13,34 +27,20 @@ proxies:
       short-id: 81ea
     flow: xtls-rprx-vision
     xudp: true
-  - type: vless
-    name: 4Sarina-f1df6f9ca4
-    server: b.antizapnet.com
-    port: 443
-    uuid: 9d4683bb-2bf0-449e-a1c5-6eb6ccf9e061
-    udp: true
-    tls: true
-    client-fingerprint: firefox
-    servername: b.antizapnet.com
-    reality-opts:
-      public-key: 0AVsyS7udTbxKRdSyQ2rtFC63icDQOVWq8FvAhhU-WY
-      short-id: cbb0a5c1dc905505
-    flow: xtls-rprx-vision
-    xudp: true
 proxy-groups:
   - name: Proxy
     type: select
     proxies:
       - Auto
+      - 4Mohsen-8945216904
       - 4Mohsen-0697482b01
-      - 4Sarina-f1df6f9ca4
   - name: Auto
     type: url-test
     url: https://connectivitycheck.gstatic.com/generate_204
     interval: 300
     tolerance: 100
     proxies:
+      - 4Mohsen-8945216904
       - 4Mohsen-0697482b01
-      - 4Sarina-f1df6f9ca4
 rules:
   - MATCH,Proxy

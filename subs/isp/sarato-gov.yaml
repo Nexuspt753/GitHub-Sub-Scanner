@@ -1,0 +1,30 @@
+proxies:
+  - type: vless
+    name: 4FreeIran-55508418a2
+    server: 89.19.221.63
+    port: 443
+    uuid: e75aa25b-774c-4631-80a1-7fa08a3ff95e
+    udp: true
+    tls: true
+    client-fingerprint: firefox
+    servername: kz.tsukicloud.com
+    reality-opts:
+      public-key: JCRDQwPABZcAXkCVRKG1KmXR_RccMXu-uEHzMs2_fAA
+      short-id: 3546d6dbe98ad15d
+    flow: xtls-rprx-vision
+    xudp: true
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4FreeIran-55508418a2
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4FreeIran-55508418a2
+rules:
+  - MATCH,Proxy

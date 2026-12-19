@@ -1,0 +1,38 @@
+proxies:
+  - type: vless
+    name: 4Mohsen-bc2b937796
+    server: 189.73.45.217
+    port: 2083
+    uuid: 730eb8ee-703a-4796-9794-fab68c82381e
+    udp: true
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+  - type: vless
+    name: 4Sarina-52d25cfefa
+    server: 200.138.37.191
+    port: 2083
+    uuid: 730eb8ee-703a-4796-9794-fab68c82381e
+    udp: true
+    xudp: true
+    network: grpc
+    grpc-opts:
+      grpc-service-name: /
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - 4Mohsen-bc2b937796
+      - 4Sarina-52d25cfefa
+  - name: Auto
+    type: url-test
+    url: https://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - 4Mohsen-bc2b937796
+      - 4Sarina-52d25cfefa
+rules:
+  - MATCH,Proxy
